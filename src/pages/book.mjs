@@ -90,15 +90,46 @@ BOOKS["de-handbuch-2027"] = {
   disclaimer: "Die Arbeitsmappen sind Organisationswerkzeuge und ersetzen keine Rechtsberatung. Gesetze, Fristen und Behördenpraxis ändern sich – prüfen Sie vor wichtigen Entscheidungen den aktuellen Stand."
 };
 
+BOOKS["en-incorporation-atlas"] = {
+  lang: "en",
+  slug: "incorporation-atlas/",
+  dir: "/downloads/incorporation-atlas/en/",
+  zip: "The_Incorporation_Atlas_2027_Companion_Workbook.xlsx",
+  fileType: "XLSX",
+  meta: { title: "Companion workbook — The Incorporation Atlas, 2027 Edition | Lexora Digital",
+          desc: "Free Excel companion workbook for readers of The Incorporation Atlas (2027 Edition) by Goran Kolouh: compare 20 jurisdictions on eligibility, banking, running costs, tax and closure over three years." },
+  label: "Book companion",
+  h1: "The Incorporation Atlas: companion *workbook*",
+  lead: "Free for readers of **The Incorporation Atlas: Where to Register, What It Costs and How Tax Works — 2027 Edition**. Run your own three-year comparison of your current setup against two finalists, with the same sourced and dated figures as the book.",
+  zipCta: "Download the workbook (XLSX)",
+  listH: "",
+  listLead: "",
+  insideH: "What's inside the workbook",
+  inside: [
+    "**Founder Inputs**: your revenue, expenses, payout share, eligibility answers and your home baseline. Blue cells on yellow are the only ones you change.",
+    "**Jurisdiction Data**: every rate and fee from the book, with its source, status (*Known*, *Estimate*, *Unknown*) and date. An unknown is never treated as zero.",
+    "**Three-Year Comparison**: your baseline and two finalists side by side, including the cash left if you close after year 1.",
+    "**One sheet per chapter** for the 20 jurisdictions: EU base, US options, UAE free zones, Asian hubs, Latin America and international structures.",
+    "**The four worked cases** from Chapter 13 and the **what-if log** from Chapter 14, live.",
+    "**Sources and tests**: the full research ledger and every calculation check. Opens in Excel, LibreOffice Calc and Google Sheets."
+  ],
+  chapters: [],
+  bandH: "Forming a company to sell into Europe?",
+  bandLead: "Lexora Digital builds multilingual, GDPR-compliant websites for new companies entering the European market, and handles legal translation in five languages.",
+  bandCta: "Contact us",
+  bandAlt: "EU compliance kits",
+  disclaimer: "The book and workbook are educational tools and do not replace tax, legal or banking advice. Research cut-off 28 November 2026: fees and rules change, so confirm every figure with the issuing authority and a qualified adviser before you act. Corrections: info@lexoradigital.com."
+};
+
 export function bookPage(t, key, sizes) {
   const b = BOOKS[key];
   const crumbs = [[path(t, "home"), t.ui.home], [null, b.label]];
   const zipHref = `${b.dir}${b.zip}`;
   return [
     pageHero({ label: b.label, glyph: "§", h1: b.h1, lead: b.lead, crumbs,
-      extra: `<div class="hero-cta rise d4"><a class="btn btn-lime" href="${zipHref}" download>${icon("download", 16, 2)}<span>${esc(b.zipCta)}</span></a></div><p class="small dim rise d4">ZIP · ${kb(sizes[b.zip] || 0)}</p>` }),
-    sec(`${head({ h2: b.listH, lead: b.listLead, id: "b1" })}
-      <ul class="kit-others reveal">${b.chapters.map(([file, title, sub]) => `<li><a class="link" href="${b.dir}${file}" download>${icon("download", 15, 1.8)} ${esc(title)}</a><span class="small dim">${esc(sub)} · XLSX · ${kb(sizes[file] || 0)}</span></li>`).join("")}</ul>`, "rule", "b1"),
+      extra: `<div class="hero-cta rise d4"><a class="btn btn-lime" href="${zipHref}" download>${icon("download", 16, 2)}<span>${esc(b.zipCta)}</span></a></div><p class="small dim rise d4">${b.fileType || "ZIP"} · ${kb(sizes[b.zip] || 0)}</p>` }),
+    b.chapters.length ? sec(`${head({ h2: b.listH, lead: b.listLead, id: "b1" })}
+      <ul class="kit-others reveal">${b.chapters.map(([file, title, sub]) => `<li><a class="link" href="${b.dir}${file}" download>${icon("download", 15, 1.8)} ${esc(title)}</a><span class="small dim">${esc(sub)} · XLSX · ${kb(sizes[file] || 0)}</span></li>`).join("")}</ul>`, "rule", "b1") : "",
     sec(`${head({ h2: b.insideH, id: "b2" })}
       <ul class="kit-inside reveal">${b.inside.map((l) => `<li>${icon("check", 16, 2)}<span>${fmt(l)}</span></li>`).join("")}</ul>`, "rule", "b2"),
     band({ h2: b.bandH, lead: b.bandLead, actions: [{ href: path(t, "contact"), label: b.bandCta, primary: true }, { href: path(t, "shop"), label: b.bandAlt }] }),
