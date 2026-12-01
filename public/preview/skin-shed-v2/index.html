@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Skin Shed by FMZ · Advanced Skin Treatments in Kildare</title>
-<meta name="description" content="Skin Shed by FMZ — results-driven Dermalogica PRO skin treatments in Osberstown, Co. Kildare: microneedling, chemical peels, advanced facials and skin consultations. 089 273 0882.">
+<meta name="description" content="Skin Shed by FMZ — results-driven Dermalogica PRO skin treatments in Sallins, Co. Kildare: microneedling, chemical peels, advanced facials and skin consultations. 089 273 0882.">
 <link rel="icon" href="assets/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -24,6 +24,23 @@ a{color:#025053}a:hover{color:#013638}
 @supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+.gal-stage{position:relative}
+.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-slide{flex:0 0 100%;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center;display:block}
+.gal-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#025053;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.gal-prev{left:12px}.gal-next{right:12px}
+.gal-btn[disabled]{opacity:.35;cursor:default}
+.gal-count{position:absolute;right:12px;bottom:12px;background:rgba(1,54,56,.78);color:#fff;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px}
+.gal-thumbs{position:relative;display:flex;gap:8px;padding:12px 16px;overflow-x:auto;scrollbar-width:none;background:#fff}
+.gal-thumbs::-webkit-scrollbar{display:none}
+.gal-thumb{flex:0 0 56px;width:56px;height:56px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;opacity:.7}
+.gal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-thumb[aria-current="true"]{border-color:#025053;opacity:1}
+.gal-btn:focus-visible,.gal-thumb:focus-visible,.gal-track:focus-visible{outline:2px solid #025053;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.gal-track{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10262A; background: #FFFFFF; min-width: 0">
@@ -37,7 +54,9 @@ a{color:#025053}a:hover{color:#013638}
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 500">
 <a href="#treatments" style="color: #2C4A4D; text-decoration: none">Treatments</a>
 <a href="#products" style="color: #2C4A4D; text-decoration: none">Dermalogica</a>
+<a href="#shop" style="color: #2C4A4D; text-decoration: none">Shop</a>
 <a href="#results" style="color: #2C4A4D; text-decoration: none">Results</a>
+<a href="#packages" style="color: #2C4A4D; text-decoration: none">Packages</a>
 <a href="#about" style="color: #2C4A4D; text-decoration: none">About</a>
 <a href="#journey" style="color: #2C4A4D; text-decoration: none">Your visit</a>
 <a href="#contact" style="color: #2C4A4D; text-decoration: none">Contact</a>
@@ -51,14 +70,14 @@ a{color:#025053}a:hover{color:#013638}
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(270deg, #013638F2 0%, #013638D9 32%, #01363880 52%, #01363833 70%, #01363814 100%)"></div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 120px 24px 128px; min-height: 560px; display: flex; justify-content: flex-end; align-items: center">
 <div style="flex: 0 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px; text-shadow: 0 2px 24px #01363899">
-<span class="in1" style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 0.24em; color: #A9D3CF">DERMALOGICA PRO SKIN TREATMENTS · OSBERSTOWN, CO. KILDARE</span>
+<span class="in1" style="font-family: Cinzel, serif; font-size: 14px; letter-spacing: 0.24em; color: #A9D3CF">DERMALOGICA PRO SKIN TREATMENTS · SALLINS, CO. KILDARE</span>
 <h1 class="in2" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(48px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.01em">Shed the old.<br><em style="color: #BFE3DF">Reveal your best skin.</em></h1>
 <p class="in3" style="margin: 0; font-size: 19px; line-height: 1.6; color: #E3F0EE">Results-driven treatments and honest, one-to-one advice — so your skin looks clearer, brighter and healthier, visit after visit.</p>
 <div class="in4" style="display: flex; flex-wrap: wrap; gap: 14px; text-shadow: none">
 <a href="#contact" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; border-radius: 999px; background: #FFFFFF; color: #025053; font-weight: 600; font-size: 16px; text-decoration: none">Book your skin consultation</a>
-<a href="tel:+353892730882" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
-089 273 0882</a>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I%27d%20like%20to%20ask%20about%20a%20consultation." target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+Message us on WhatsApp</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; padding-top: 6px; font-size: 14px; color: #D6E9E7">
 
@@ -66,7 +85,7 @@ a{color:#025053}a:hover{color:#013638}
 
 <span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9D3CF" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Personal skin analysis</span>
 
-<span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9D3CF" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Osberstown, near Naas</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9D3CF" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Sallins, Co. Kildare</span>
 
 </div>
 </div>
@@ -83,7 +102,7 @@ a{color:#025053}a:hover{color:#013638}
 <img src="assets/logo.png" alt="Skin Shed by FMZ — Advanced Treatments logo" class="breathe" style="flex: 1 1 320px; min-width: 0; max-width: 440px; height: auto">
 <div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.24em; color: #025053">WELCOME TO SKIN SHED</span>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 38px); line-height: 1.25; color: #10262A">A calm, private skin clinic in Osberstown, where advanced treatments meet honest advice — and every plan is built around <em style="color: #025053">your</em> skin.</p>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 38px); line-height: 1.25; color: #10262A">A calm, private skin clinic in Sallins, where advanced treatments meet honest advice — and every plan is built around <em style="color: #025053">your</em> skin.</p>
 </div>
 </section>
 
@@ -101,42 +120,42 @@ a{color:#025053}a:hover{color:#013638}
 <span style="font-family: Cinzel, serif; font-size: 15px; font-weight: 600; color: #025053; letter-spacing: 0.1em">01</span>
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Microneedling</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">Our signature treatment. Stimulates natural collagen to soften fine lines, refine pores and smooth scarring over time.</p>
-<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">[FROM €PRICE]</span>
+<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">From €125</span>
 </article>
 
 <article class="lift" style="background: #F2F7F6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: Cinzel, serif; font-size: 15px; font-weight: 600; color: #025053; letter-spacing: 0.1em">02</span>
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Skin consultation</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">An in-depth look at your skin, your routine and your goals, with a clear plan you can follow at home.</p>
-<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">[FROM €PRICE]</span>
+<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">From €125</span>
 </article>
 
 <article class="lift" style="background: #F2F7F6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: Cinzel, serif; font-size: 15px; font-weight: 600; color: #025053; letter-spacing: 0.1em">03</span>
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Dermalogica chemical peels</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">Dermalogica PRO Power Peels, from medium to xtra strength, lift away dull, tired skin to reveal a smoother, more even tone.</p>
-<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">[FROM €PRICE]</span>
+<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">From €125</span>
 </article>
 
 <article class="lift" style="background: #F2F7F6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: Cinzel, serif; font-size: 15px; font-weight: 600; color: #025053; letter-spacing: 0.1em">04</span>
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Advanced facials</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">Deep cleansing, hydrating and brightening facials tailored to how your skin is on the day.</p>
-<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">[FROM €PRICE]</span>
+<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">From €125</span>
 </article>
 
 <article class="lift" style="background: #F2F7F6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: Cinzel, serif; font-size: 15px; font-weight: 600; color: #025053; letter-spacing: 0.1em">05</span>
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Dermaplaning</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">Gently removes dead skin and fine hair for an instant glow and a flawless make-up finish.</p>
-<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">[FROM €PRICE]</span>
+<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">From €125</span>
 </article>
 
 <article class="lift" style="background: #F2F7F6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: Cinzel, serif; font-size: 15px; font-weight: 600; color: #025053; letter-spacing: 0.1em">06</span>
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">LED light therapy</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">A calming, non-invasive boost that supports healing, clarity and skin renewal.</p>
-<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">[FROM €PRICE]</span>
+<span style="margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: #025053">From €125</span>
 </article>
 
 </div>
@@ -161,6 +180,55 @@ a{color:#025053}a:hover{color:#013638}
 </div>
 </section>
 
+<section id="shop" class="rv" style="max-width: 1240px; margin: 0 auto; padding: 104px 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px; max-width: 680px">
+<span style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.24em; color: #025053">HOME CARE SHOP</span>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.04">Take the clinic <em style="color: #025053">home with you</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3E5456">Two Dermalogica favourites, available to buy from Skin Shed. Tap Buy and we'll confirm stock and arrange your order on WhatsApp.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px">
+
+<article class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E3; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
+<div class="gal" data-gal style="background: #F2F7F6"><div class="gal-stage"><div class="gal-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Exosome Exfoliant photos"><img class="gal-slide" src="assets/shop-exosome-1-product.webp" alt="Phyto Nature E² Exosome Exfoliant, 100 ml bottle" width="900" height="900"><img class="gal-slide" src="assets/shop-exosome-2-benefits.webp" alt="Key benefits: accelerates skin&#x27;s natural cellular renewal, diminishes the look of fine lines and wrinkles, resurfaces for brighter, smoother skin" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-exosome-3-clinical-forehead.webp" alt="Clinical proof: forehead before, after 1 use and after 2 weeks, based on a 32-subject independent study" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-exosome-4-exosomes-enzymes.webp" alt="Exosomes and enzymes: how the treatment supports skin renewal" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-exosome-5-turn-back-clock.webp" alt="Turn back the clock on skin ageing, with the 8-week study footnote" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-exosome-6-regeneration.webp" alt="Clinical proof: improves natural regeneration by 86% versus untreated skin in vitro, and diminishes fine lines and wrinkles in 2 weeks" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-exosome-7-one-use.webp" alt="Clinical proof: consumer perception that skin looks and acts younger after 1 use" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-exosome-8-texture.webp" alt="Lightweight, silky leave-on texture that layers with your serum" width="900" height="900" loading="lazy"></div><button type="button" class="gal-btn gal-prev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><button type="button" class="gal-btn gal-next" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button><span class="gal-count" aria-live="polite">1 / 8</span></div><div class="gal-thumbs"><button type="button" class="gal-thumb" aria-label="Show photo 1 of 8"><img src="assets/shop-exosome-1-product.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 2 of 8"><img src="assets/shop-exosome-2-benefits.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 3 of 8"><img src="assets/shop-exosome-3-clinical-forehead.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 4 of 8"><img src="assets/shop-exosome-4-exosomes-enzymes.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 5 of 8"><img src="assets/shop-exosome-5-turn-back-clock.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 6 of 8"><img src="assets/shop-exosome-6-regeneration.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 7 of 8"><img src="assets/shop-exosome-7-one-use.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 8 of 8"><img src="assets/shop-exosome-8-texture.webp" alt="" width="56" height="56" loading="lazy"></button></div></div>
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+<span style="font-family: Cinzel, serif; font-size: 12px; letter-spacing: 0.2em; color: #025053">RENEW + RESURFACE · 100 ML</span>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Phyto Nature E² Exosome Exfoliant</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">A daily leave-on treatment that pairs a plant-derived exosome blend with gentle exfoliating enzymes. It helps smooth the look of fine lines and clears dulling surface cells for brighter, more even-looking skin.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #10262A">
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Plant-derived, vegan exosome blend</li>
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Pumpkin enzyme and lactic acid to exfoliate</li>
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Used morning and night, before serums and moisturiser</li>
+</ul>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E5456">New to exfoliating or have reactive skin? Start once a day or every other day, and patch test first. Always wear SPF in the morning.</p>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; color: #025053">€176</span>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I%27d%20like%20to%20buy%20the%20Phyto%20Nature%20E%C2%B2%20Exosome%20Exfoliant%20(100%20ml%2C%20%E2%82%AC176).%20Is%20it%20in%20stock%3F" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Buy on WhatsApp</a>
+</div>
+</div>
+</article>
+
+<article class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E3; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
+<div class="gal" data-gal style="background: #F2F7F6"><div class="gal-stage"><div class="gal-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Daily Microfoliant photos"><img class="gal-slide" src="assets/shop-microfoliant-1-product.webp" alt="Dermalogica Daily Microfoliant, 74 g jar" width="900" height="900"><img class="gal-slide" src="assets/shop-microfoliant-2-benefits.webp" alt="Daily Microfoliant benefits: brightens for a healthy glow, gentle enough for daily use, balances uneven skin tone" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-microfoliant-3-smoother.webp" alt="Clinical proof: 100% felt their skin was smoother, softer and completely clean, in a 35-subject study" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-microfoliant-4-blackheads.webp" alt="Before and after one week: smoother skin and fewer visible blackheads, 35 volunteers over 4 weeks" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-microfoliant-5-dark-spots.webp" alt="Before and after four weeks: brighter skin and less visible dark spots, 35 volunteers over 4 weeks" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-microfoliant-6-powder-to-foam.webp" alt="Powder to foam: the rice-based powder turns into a creamy foam when you add water" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-microfoliant-7-foam-face.webp" alt="Gently exfoliating the face with Daily Microfoliant foam" width="900" height="900" loading="lazy"><img class="gal-slide" src="assets/shop-microfoliant-8-pro-tip.webp" alt="Pro tip: use Daily Microfoliant on rough, bumpy areas of the body" width="900" height="900" loading="lazy"></div><button type="button" class="gal-btn gal-prev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><button type="button" class="gal-btn gal-next" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button><span class="gal-count" aria-live="polite">1 / 8</span></div><div class="gal-thumbs"><button type="button" class="gal-thumb" aria-label="Show photo 1 of 8"><img src="assets/shop-microfoliant-1-product.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 2 of 8"><img src="assets/shop-microfoliant-2-benefits.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 3 of 8"><img src="assets/shop-microfoliant-3-smoother.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 4 of 8"><img src="assets/shop-microfoliant-4-blackheads.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 5 of 8"><img src="assets/shop-microfoliant-5-dark-spots.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 6 of 8"><img src="assets/shop-microfoliant-6-powder-to-foam.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 7 of 8"><img src="assets/shop-microfoliant-7-foam-face.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" class="gal-thumb" aria-label="Show photo 8 of 8"><img src="assets/shop-microfoliant-8-pro-tip.webp" alt="" width="56" height="56" loading="lazy"></button></div></div>
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+<span style="font-family: Cinzel, serif; font-size: 12px; letter-spacing: 0.2em; color: #025053">GENTLE DAILY EXFOLIATOR · 74 G</span>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Daily Microfoliant</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">A rice-based exfoliating powder that turns into a creamy paste with water. It polishes away dulling debris and helps even out skin tone, leaving skin smoother and brighter. Gentle enough for daily use.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #10262A">
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Rice bran, papain and salicylic acid to exfoliate</li>
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Colloidal oatmeal and allantoin to soothe</li>
+<li style="display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Suitable for all skin types</li>
+</ul>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E5456">Mix half a teaspoon with wet hands, massage onto the face for one minute, then rinse. Very reactive or compromised skin? Ask us first.</p>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; color: #025053">€77</span>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I%27d%20like%20to%20buy%20the%20Daily%20Microfoliant%20(74%20g%2C%20%E2%82%AC77).%20Is%20it%20in%20stock%3F" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Buy on WhatsApp</a>
+</div>
+</div>
+</article>
+
+</div>
+</section>
+
 <section id="results" style="background: #F2F7F6">
 <div class="rv" style="max-width: 1240px; margin: 0 auto; padding: 104px 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 44px">
@@ -174,32 +242,26 @@ a{color:#025053}a:hover{color:#013638}
 
 <figure class="lift" style="margin: 0 0 24px; break-inside: avoid; background: #FFFFFF; border-radius: 22px; overflow: hidden; display: inline-block; width: 100%">
 <img src="assets/result-1.webp" alt="Before and after: client skin on day 1 and day 3, brighter and smoother" style="width: 100%; height: auto; display: block">
-<figcaption style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px">Glow &amp; texture</span><span style="font-size: 14px; color: #3E5456">Day 1 to day 3 · [TREATMENT]</span></figcaption>
 </figure>
 
 <figure class="lift" style="margin: 0 0 24px; break-inside: avoid; background: #FFFFFF; border-radius: 22px; overflow: hidden; display: inline-block; width: 100%">
 <img src="assets/result-2.webp" alt="Before and after a peel on the neck, with softer lines and smoother skin" style="width: 100%; height: auto; display: block">
-<figcaption style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px">Neck &amp; décolleté peel</span><span style="font-size: 14px; color: #3E5456">Before and after a Dermalogica PRO peel</span></figcaption>
 </figure>
 
 <figure class="lift" style="margin: 0 0 24px; break-inside: avoid; background: #FFFFFF; border-radius: 22px; overflow: hidden; display: inline-block; width: 100%">
 <img src="assets/result-3.webp" alt="Before and after treatment around the mouth, with softer fine lines" style="width: 100%; height: auto; display: block">
-<figcaption style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px">Lines around the mouth</span><span style="font-size: 14px; color: #3E5456">[TREATMENT]</span></figcaption>
 </figure>
 
 <figure class="lift" style="margin: 0 0 24px; break-inside: avoid; background: #FFFFFF; border-radius: 22px; overflow: hidden; display: inline-block; width: 100%">
 <img src="assets/result-4.webp" alt="Before and after treatment on the eye area, with softer crow’s feet" style="width: 100%; height: auto; display: block">
-<figcaption style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px">Eye area</span><span style="font-size: 14px; color: #3E5456">[TREATMENT]</span></figcaption>
 </figure>
 
 <figure class="lift" style="margin: 0 0 24px; break-inside: avoid; background: #FFFFFF; border-radius: 22px; overflow: hidden; display: inline-block; width: 100%">
 <img src="assets/result-5.webp" alt="Before and after acne treatment, with far fewer breakouts and calmer skin" style="width: 100%; height: auto; display: block">
-<figcaption style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px">Acne breakouts</span><span style="font-size: 14px; color: #3E5456">[TREATMENT]</span></figcaption>
 </figure>
 
 <figure class="lift" style="margin: 0 0 24px; break-inside: avoid; background: #FFFFFF; border-radius: 22px; overflow: hidden; display: inline-block; width: 100%">
 <img src="assets/result-6.webp" alt="Before and after full-face result, with a more even tone" style="width: 100%; height: auto; display: block">
-<figcaption style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px">Tone &amp; radiance</span><span style="font-size: 14px; color: #3E5456">[TREATMENT]</span></figcaption>
 </figure>
 
 </div>
@@ -207,16 +269,81 @@ a{color:#025053}a:hover{color:#013638}
 </div>
 </section>
 
+<section id="packages" class="rv" style="max-width: 1240px; margin: 0 auto; padding: 104px 24px">
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px; max-width: 680px">
+<span style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.24em; color: #025053">PACKAGES</span>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.04">Choose your <em style="color: #025053">treatment</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3E5456">Every package starts from €125. Tap Book and we'll agree the right plan for your skin on WhatsApp. By appointment only.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px">
+
+<article class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E3; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Microneedling</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">Our signature treatment. Stimulates natural collagen to soften fine lines, refine pores and smooth scarring over time.</p>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 13px; color: #3E5456">From</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; color: #025053">€125</span></span>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I'd%20like%20to%20book%20a%20package%3A%20Microneedling%20(from%20%E2%82%AC125).%20What%20availability%20do%20you%20have%3F" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Book on WhatsApp</a>
+</div>
+</article>
+
+<article class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E3; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Skin consultation</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">An in-depth look at your skin, your routine and your goals, with a clear plan you can follow at home.</p>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 13px; color: #3E5456">From</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; color: #025053">€125</span></span>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I'd%20like%20to%20book%20a%20package%3A%20Skin%20consultation%20(from%20%E2%82%AC125).%20What%20availability%20do%20you%20have%3F" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Book on WhatsApp</a>
+</div>
+</article>
+
+<article class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E3; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Dermalogica chemical peels</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">Dermalogica PRO Power Peels, from medium to xtra strength, lift away dull, tired skin to reveal a smoother, more even tone.</p>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 13px; color: #3E5456">From</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; color: #025053">€125</span></span>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I'd%20like%20to%20book%20a%20package%3A%20Dermalogica%20chemical%20peels%20(from%20%E2%82%AC125).%20What%20availability%20do%20you%20have%3F" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Book on WhatsApp</a>
+</div>
+</article>
+
+<article class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E3; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Advanced facials</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">Deep cleansing, hydrating and brightening facials tailored to how your skin is on the day.</p>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 13px; color: #3E5456">From</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; color: #025053">€125</span></span>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I'd%20like%20to%20book%20a%20package%3A%20Advanced%20facials%20(from%20%E2%82%AC125).%20What%20availability%20do%20you%20have%3F" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Book on WhatsApp</a>
+</div>
+</article>
+
+<article class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E3; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Dermaplaning</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">Gently removes dead skin and fine hair for an instant glow and a flawless make-up finish.</p>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 13px; color: #3E5456">From</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; color: #025053">€125</span></span>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I'd%20like%20to%20book%20a%20package%3A%20Dermaplaning%20(from%20%E2%82%AC125).%20What%20availability%20do%20you%20have%3F" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Book on WhatsApp</a>
+</div>
+</article>
+
+<article class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E3; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">LED light therapy</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E5456">A calming, non-invasive boost that supports healing, clarity and skin renewal.</p>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 13px; color: #3E5456">From</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; color: #025053">€125</span></span>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I'd%20like%20to%20book%20a%20package%3A%20LED%20light%20therapy%20(from%20%E2%82%AC125).%20What%20availability%20do%20you%20have%3F" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Book on WhatsApp</a>
+</div>
+</article>
+
+</div>
+</section>
+
 <section id="about" style="background: #025053; color: #FFFFFF">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 360px; min-width: 0; max-width: 460px">
-<img src="assets/owner.webp" alt="[OWNER NAME], founder of Skin Shed by FMZ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 220px 220px 24px 24px; display: block" class="drift">
+<img src="assets/owner.webp" alt="Fiona Zunabovic, founder of Skin Shed by FMZ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 220px 220px 24px 24px; display: block" class="drift">
 </div>
 <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <span style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 0.24em; color: #A9D3CF">MEET YOUR SKIN SPECIALIST</span>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.04">Hi, I'm [OWNER NAME] — the FMZ behind Skin Shed.</h2>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.04">Hi, I'm Fiona — the FMZ behind Skin Shed.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #D6E9E7">I started Skin Shed to give people in Kildare advanced skin treatments with a personal touch. Every client gets my full attention, an honest assessment and a plan that fits their skin and their life.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #D6E9E7">[YOUR QUALIFICATIONS &amp; YEARS OF EXPERIENCE]</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #D6E9E7">18 years of experience. Diploma in ITEC and CIBTAC, advanced microneedling training and Dermalogica certified.</p>
 <a href="#contact" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; color: #025053; font-weight: 600; font-size: 16px; text-decoration: none">Book a consultation with me</a>
 </div>
 </div>
@@ -284,7 +411,7 @@ a{color:#025053}a:hover{color:#013638}
 <section style="background: #F2F7F6">
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
 <h2 style="margin: 0; max-width: 700px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.08">Your skin, renewed. <em style="color: #025053">Book your first consultation today.</em></h2>
-<a href="tel:+353892730882" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: none">Call 089 273 0882</a>
+<a href="https://wa.me/353892730882?text=Hi%20Skin%20Shed%20by%20FMZ%2C%20I%27d%20like%20to%20ask%20about%20a%20consultation." target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: #025053; color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: none">Message us on WhatsApp</a>
 </div>
 </section>
 
@@ -295,34 +422,93 @@ a{color:#025053}a:hover{color:#013638}
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.04">Visit the clinic</h2>
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px; font-size: 17px; line-height: 1.5">
-<div style="display: flex; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><strong>Skin Shed by FMZ</strong><br>Oldbridge Station, Osberstown<br>Co. Kildare, W9 HHN2</span></div>
+<div style="display: flex; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><strong>Skin Shed by FMZ</strong><br>Sallins, Co. Kildare<br><span style="color: #3E5456; font-size: 15px">Also by appointment in Swords and Ranelagh.<br>A private, home-based clinic: message us on WhatsApp or Instagram for the full address and Eircode when you book.</span></span></div>
 <div style="display: flex; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><a href="tel:+353892730882" style="font-weight: 600">+353 89 273 0882</a></div>
-<div style="display: flex; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span>[YOUR OPENING HOURS]<br><span style="color: #3E5456; font-size: 15px">By appointment</span></span></div>
+<div style="display: flex; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><a href="https://wa.me/353892730882" target="_blank" rel="noopener" style="font-weight: 600">Message us on WhatsApp</a></div>
+<div style="display: flex; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="#025053" stroke="none"></circle></svg><a href="https://www.instagram.com/skin_shed/" target="_blank" rel="noopener" style="font-weight: 600">@skin_shed on Instagram</a></div>
+<div style="display: flex; gap: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#025053" stroke-width="2" style="flex: none; margin-top: 2px" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span>By appointment only<br><span style="color: #3E5456; font-size: 15px">Message us on WhatsApp to arrange a time</span></span></div>
 </div>
-<div style="aspect-ratio: 16 / 9; border-radius: 24px; background: #E2EEEC; display: flex; align-items: center; justify-content: center; color: #3E5456; font-size: 14px">[Google Map — Osberstown, Co. Kildare]</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><iframe title="Map of Sallins, Co. Kildare" src="https://www.google.com/maps?q=Sallins,+Co.+Kildare,+Ireland&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 24px; background: #E2EEEC"></iframe><span style="font-size: 13px; color: #3E5456">Map shows the Sallins area. The exact address is shared when you book.</span></div>
 </div>
-<form style="flex: 1 1 420px; min-width: 0; background: #F2F7F6; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 18px">
+<form id="wa-form" data-wa-number="353892730882" style="flex: 1 1 420px; min-width: 0; background: #F2F7F6; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 18px">
 <h3 style="margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px">Request a consultation</h3>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Full name<input type="text" style="min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #A9C2C0; font: inherit; font-weight: 400; font-size: 16px; background: #FFFFFF"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Phone<input type="tel" style="min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #A9C2C0; font: inherit; font-weight: 400; font-size: 16px; background: #FFFFFF"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Treatment of interest<select style="min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #A9C2C0; font: inherit; font-weight: 400; font-size: 16px; background: #FFFFFF"><option>Skin consultation</option><option>Microneedling</option><option>Chemical peel</option><option>Advanced facial</option><option>Not sure yet</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Tell us about your skin<textarea rows="4" style="padding: 14px 16px; border-radius: 12px; border: 1px solid #A9C2C0; font: inherit; font-weight: 400; font-size: 16px; resize: vertical; background: #FFFFFF"></textarea></label>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #3E5456; font-weight: 400"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 1px; flex: none">I agree that Skin Shed by FMZ may use these details to contact me about my appointment, as set out in the privacy notice.</label>
-<button type="button" style="min-height: 52px; border: none; border-radius: 999px; background: #025053; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Send request</button>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Full name<input type="text" name="name" required autocomplete="name" style="min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #A9C2C0; font: inherit; font-weight: 400; font-size: 16px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Phone<input type="tel" name="phone" required autocomplete="tel" style="min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid #A9C2C0; font: inherit; font-weight: 400; font-size: 16px; background: #FFFFFF"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Treatment of interest<select name="treatment" style="min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #A9C2C0; font: inherit; font-weight: 400; font-size: 16px; background: #FFFFFF"><option>Skin consultation</option><option>Microneedling</option><option>Chemical peel</option><option>Advanced facial</option><option>Not sure yet</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Tell us about your skin<textarea rows="4" name="message" style="padding: 14px 16px; border-radius: 12px; border: 1px solid #A9C2C0; font: inherit; font-weight: 400; font-size: 16px; resize: vertical; background: #FFFFFF"></textarea></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #3E5456; font-weight: 400"><input type="checkbox" name="consent" required style="width: 18px; height: 18px; margin-top: 1px; flex: none">I agree that Skin Shed by FMZ may use these details to contact me about my appointment, as set out in the privacy notice.</label>
+<button type="submit" style="min-height: 52px; border: none; border-radius: 999px; background: #025053; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Send on WhatsApp</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3E5456; text-align: center">This opens WhatsApp with your message ready to send. Nothing is sent until you tap Send there.</p>
 </form>
 </section>
 
 <footer style="background: #013638; color: #A9D3CF">
 <div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px">
 <span style="font-family: Cinzel, serif; letter-spacing: 0.18em; color: #FFFFFF">SKIN SHED BY FMZ</span>
-<span>Oldbridge Station, Osberstown, Co. Kildare · 089 273 0882</span>
-<span style="display: flex; gap: 20px"><a href="#" style="color: #D6E9E7">Privacy notice</a><a href="#" style="color: #D6E9E7">Cookie settings</a></span>
+<span>Sallins, Co. Kildare · By appointment · WhatsApp 089 273 0882</span>
+<span style="display: flex; gap: 20px"><a href="https://www.instagram.com/skin_shed/" target="_blank" rel="noopener" style="color: #D6E9E7">Instagram</a><a href="#" style="color: #D6E9E7">Privacy notice</a><a href="#" style="color: #D6E9E7">Cookie settings</a></span>
 </div>
 </footer>
 </div>
 <script>
 document.querySelectorAll('video').forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
-document.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+(function () {
+  var f = document.getElementById('wa-form');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(f);
+    var lines = [
+      "Hi Skin Shed by FMZ, I'd like to request a consultation.",
+      '',
+      'Name: ' + String(d.get('name') || '').trim(),
+      'Phone: ' + String(d.get('phone') || '').trim(),
+      'Treatment: ' + String(d.get('treatment') || '')
+    ];
+    var m = String(d.get('message') || '').trim();
+    if (m) lines.push('About my skin: ' + m);
+    var a = document.createElement('a');
+    a.href = 'https://wa.me/' + f.getAttribute('data-wa-number') + '?text=' + encodeURIComponent(lines.join('\n'));
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+})();
+(function () {
+  document.querySelectorAll('[data-gal]').forEach(function (g) {
+    var track = g.querySelector('.gal-track'), n = track.children.length;
+    var prev = g.querySelector('.gal-prev'), next = g.querySelector('.gal-next');
+    var count = g.querySelector('.gal-count'), thumbs = g.querySelectorAll('.gal-thumb'), cur = 0, timer;
+    function show(i) {
+      cur = i;
+      count.textContent = (i + 1) + ' / ' + n;
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+      thumbs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      var th = thumbs[i], box = th && th.parentNode;
+      if (box && box.scrollTo) box.scrollTo({ left: th.offsetLeft - box.clientWidth / 2 + th.clientWidth / 2, behavior: 'smooth' });
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(n - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+      show(i);
+    }
+    prev.addEventListener('click', function () { go(cur - 1); });
+    next.addEventListener('click', function () { go(cur + 1); });
+    thumbs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
+    track.addEventListener('scroll', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { var i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) show(i); }, 60);
+    }, { passive: true });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
