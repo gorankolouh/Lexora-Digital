@@ -95,6 +95,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;c
 .panel h2{font-size:clamp(36px,5.6vw,78px);max-width:15ch}
 .panel p{max-width:540px;font-size:clamp(18px,1.8vw,22px);color:var(--mute)}
 
+/* panel numerals + staged reveal */
+.panel .num{position:absolute;z-index:0;top:clamp(84px,13svh,120px);left:max(clamp(20px,5vw,56px),calc((100vw - 1240px)/2 + clamp(20px,5vw,56px)));font-family:var(--serif);font-style:italic;font-size:clamp(110px,min(34vw,190px),190px);line-height:.8;color:rgba(138,82,160,.17);letter-spacing:-.02em;animation:floaty 9s ease-in-out infinite alternate;pointer-events:none}
+.panel .wrap{position:relative;z-index:1}
+.panel .wrap>*:nth-child(2){transition-delay:.12s}
+.panel .wrap>*:nth-child(3){transition-delay:.26s}
+@keyframes floaty{from{transform:translateY(-8px)}to{transform:translateY(14px)}}
+
 /* treatments */
 .sec{position:relative;background:#fff;padding:clamp(90px,12vw,150px) 0}
 .sec h2.big{font-size:clamp(36px,5vw,68px);max-width:16ch;margin:16px 0 clamp(40px,6vw,70px)}
@@ -173,12 +180,34 @@ footer a{text-underline-offset:4px}
 }
 @media (max-width:860px){
   .nav a:not(.tel){display:none}
-  .row{grid-template-columns:44px 1fr}
+  .hdr .wrap{padding-top:18px;padding-bottom:18px}
+  /* hero fits exactly one screen */
+  .hero{min-height:100vh;min-height:100svh;justify-content:flex-start}
+  .hero .wrap{display:flex;flex-direction:column;padding-top:84px;padding-bottom:64px}
+  .heromark{order:-1;width:auto;height:min(30svh,250px);margin:0 auto 14px}
+  .heromark video{height:100%;width:auto;aspect-ratio:768/554}
+  .hero .eyebrow{margin-bottom:12px;font-size:12px;letter-spacing:.2em}
+  .hero h1{font-size:clamp(42px,12.2vw,56px)}
+  .hero p.lead{margin-top:14px;font-size:17px;line-height:1.5}
+  .hero .cta{margin-top:22px;gap:10px}
+  .btn{min-height:52px}
+  .cue{display:none}
+  /* story panels: full-screen cards that slide over each other */
+  .panel{min-height:100vh;min-height:100svh;border-radius:30px 30px 0 0;box-shadow:0 -26px 50px -22px rgba(75,20,82,.28)}
+  .panel .wrap{padding-top:40px;padding-bottom:clamp(52px,12svh,110px);gap:16px}
+  .panel h2{font-size:clamp(36px,10.6vw,52px)}
+  .panel p{font-size:18px}
+  /* breathing room */
+  .sec{padding:84px 0}
+  .sec h2.big{margin-bottom:36px}
+  .row{grid-template-columns:40px 1fr;gap:6px 16px;align-items:start;padding:26px 0}
+  .row .n{padding-top:2px;line-height:1.1}
   .row p{grid-column:2}
-  .contact .wrap{grid-template-columns:1fr}
-  .panel{min-height:100vh;min-height:100svh}
-  .panel .wrap{padding-bottom:clamp(56px,14svh,120px)}
-  .hero .wrap{padding-top:130px;padding-bottom:110px}
+  .studio{padding:20px 0 84px}
+  .who{padding:72px 0}
+  .close{padding:96px 0}
+  .contact{padding:84px 0}
+  .contact .wrap{grid-template-columns:1fr;gap:48px}
 }
 @media (max-width:480px){
   .btn{width:100%}
@@ -248,6 +277,7 @@ footer a{text-underline-offset:4px}
 
 <div class="story" id="story">
   <section class="panel p1" aria-labelledby="s1">
+    <span class="num" aria-hidden="true">01</span>
     <div class="wrap">
       <span class="eyebrow rv">The ache</span>
       <h2 id="s1" class="rv">Legs like concrete after Sunday’s long run.</h2>
@@ -255,6 +285,7 @@ footer a{text-underline-offset:4px}
     </div>
   </section>
   <section class="panel p2" aria-labelledby="s2">
+    <span class="num" aria-hidden="true">02</span>
     <div class="wrap">
       <span class="eyebrow rv">The work</span>
       <h2 id="s2" class="rv">Focused hands, right where you need them.</h2>
@@ -262,6 +293,7 @@ footer a{text-underline-offset:4px}
     </div>
   </section>
   <section class="panel p3" aria-labelledby="s3">
+    <span class="num" aria-hidden="true">03</span>
     <div class="wrap">
       <span class="eyebrow rv">The return</span>
       <h2 id="s3" class="rv">Back to the road, the pitch, the bar.</h2>
