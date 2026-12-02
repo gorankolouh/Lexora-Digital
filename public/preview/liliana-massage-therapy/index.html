@@ -142,9 +142,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 footer a{text-underline-offset:4px}
 
 /* hero logo mark */
-.heromark{position:absolute;right:clamp(20px,5vw,72px);top:50%;translate:0 -46%;width:min(38vw,540px)}
-.heromark::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 68%)}
-.heromark img{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(75,20,82,.14))}
+.heromark{position:absolute;right:clamp(16px,3vw,48px);top:0;bottom:0;margin:auto 0;height:fit-content;width:min(40vw,580px)}
+.heromark video{opacity:0;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) .6s forwards;display:block;width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
 
 /* studio */
 .studio{background:#fff;padding:clamp(40px,6vw,80px) 0 clamp(90px,12vw,150px)}
@@ -168,7 +167,7 @@ footer a{text-underline-offset:4px}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
 
 @media (max-width:980px){
-  .heromark{position:relative;right:auto;top:auto;translate:none;width:min(66vw,340px);margin:46px auto 0}
+  .heromark{position:relative;right:auto;top:auto;bottom:auto;height:auto;width:min(86vw,460px);margin:46px auto 0}
   .studio .wrap{grid-template-columns:1fr}
   .studio figure{max-width:520px;aspect-ratio:4/4.6}
 }
@@ -186,7 +185,7 @@ footer a{text-underline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rise,.js .rv{opacity:1!important;transform:none!important}
+  .rise,.js .rv,.heromark video{opacity:1!important;transform:none!important}
   html{scroll-behavior:auto}
   .panel{position:relative}
 }
@@ -234,7 +233,7 @@ footer a{text-underline-offset:4px}
       <a class="btn btn-primary" href="#contact">Book a session →</a>
       <a class="btn btn-ghost" href="tel:+353874793208">Call 087 479 3208</a>
     </div>
-    <div class="heromark rise d3"><img src="/preview/liliana-massage-therapy/assets/logo-mark.png" alt="Illustration of a back and spine inside a circle with a leaf branch, the Liliana Therapy logo" width="755" height="732"></div>
+    <div class="heromark"><video id="markvid" src="/preview/liliana-massage-therapy/assets/hero-logo.mp4" poster="/preview/liliana-massage-therapy/assets/hero-logo-poster.jpg" autoplay muted loop playsinline preload="auto" width="768" height="554" aria-label="Animated illustration of a back and spine inside a circle with a leaf branch, from the Liliana Therapy logo" role="img"></video></div>
   </div>
   <div class="cue" aria-hidden="true"><i></i></div>
 </section>
@@ -362,6 +361,8 @@ footer a{text-underline-offset:4px}
     }, { threshold: 0.12 });
     els.forEach(function(e){ io.observe(e); });
   }
+  var mv = document.getElementById('markvid');
+  if (mv && reduce) { mv.removeAttribute('autoplay'); mv.pause(); }
   var form = document.getElementById('enquiry'), note = document.getElementById('formnote');
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
