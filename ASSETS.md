@@ -9,6 +9,7 @@
 | Sora (variable) | Google Fonts / github.com/google/fonts | SIL Open Font License 1.1 |
 | Inter | rsms.me/inter | SIL Open Font License 1.1 |
 | Instrument Serif Italic | Google Fonts / github.com/google/fonts | SIL Open Font License 1.1 |
+| Cormorant Garamond (B&S Therapy preview) | Google Fonts via @fontsource/cormorant-garamond | SIL Open Font License 1.1 |
 | IBM Plex Mono | Google Fonts / github.com/google/fonts | SIL Open Font License 1.1 |
 | Portfolio covers (`public/assets/img/work/*`) | Screenshots of websites built by Lexora Digital (EqualFaith Europe, Production Hub, VisaBridge) | Owned by Lexora Digital |
 | Journal artwork | Original inline SVG | Owned by Lexora Digital |
