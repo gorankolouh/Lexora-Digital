@@ -133,7 +133,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold-d
 .studio{background:var(--soft);padding:clamp(70px,10vw,130px) 0}
 .studio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,100px);align-items:center}
 .studio figure{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(30,30,40,.55);aspect-ratio:1080/1284;background:var(--deep2)}
-.studio figure img{width:100%;height:100%;object-fit:cover}
+.studio figure img{width:100%;height:100%;object-fit:cover;transform:translate3d(0,var(--py,0px),0) scale(1.1);will-change:transform}
 .studio h2{font-size:clamp(40px,5vw,70px);max-width:13ch;margin:16px 0 22px}
 .studio p.body{max-width:480px;color:var(--mute);font-size:20px}
 .hours{margin-top:30px;border-top:1px solid var(--gold);max-width:420px}
@@ -149,7 +149,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold-d
 .who h2{font-size:clamp(38px,4.6vw,64px);max-width:16ch;margin-top:14px}
 .who .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,90px);align-items:center}
 .who figure{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(60,50,30,.5);aspect-ratio:4/4.4;background:var(--sand)}
-.who figure img{width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.who figure img{width:100%;height:100%;object-fit:cover;object-position:38% 50%;transform:translate3d(0,var(--py,0px),0) scale(1.14);will-change:transform}
 
 /* closing */
 .close{background:var(--sand);color:var(--ink);text-align:center;padding:clamp(100px,14vw,170px) 0;position:relative;overflow:hidden}
@@ -179,10 +179,40 @@ footer{background:var(--deep);padding:30px 0;font-size:15px;color:#c9c4b4}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{text-underline-offset:4px}
 
+/* hero life: drifting light motes + shimmering line */
+.motes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(201,176,110,.9),rgba(201,176,110,0) 70%);opacity:0;animation:mote var(--t) linear var(--d) infinite}
+.hero h1 em{background:linear-gradient(100deg,#6b5b31 20%,#a68e48 46%,#6b5b31 72%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 7s ease-in-out infinite}
+.heromark img.mk{will-change:transform}
+
+/* pause banner (parallax photo) */
+.banner{position:relative;min-height:clamp(440px,60vw,640px);display:flex;align-items:center;overflow:hidden;isolation:isolate;background:var(--deep2);color:#faf8f3}
+.banner .bimg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.banner .bimg img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:50% 50%;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(29,30,36,.72) 0%,rgba(29,30,36,.4) 42%,rgba(29,30,36,0) 75%)}
+.banner .wrap{padding-top:90px;padding-bottom:90px}
+.banner .eyebrow{color:#d9c98f}
+.banner h2{font-size:clamp(46px,6.4vw,96px);max-width:12ch;margin-top:18px;line-height:.96}
+.banner h2 em{color:#e3d49a}
+.banner p.sub{margin-top:22px;max-width:420px;font-size:20px;color:#e6e0d0}
+
+/* gallery strip */
+.gallery{background:var(--bg);padding:clamp(60px,8vw,100px) 0 clamp(70px,9vw,120px);overflow:hidden}
+.gallery .head{margin-bottom:34px}
+.gtrack{display:flex;gap:22px;width:max-content;animation:gscroll 70s linear infinite;padding:20px 0}
+.gallery:hover .gtrack{animation-play-state:paused}
+.gtrack figure{flex:none;width:clamp(260px,30vw,440px);aspect-ratio:4/3.1;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -38px rgba(60,50,30,.55);background:var(--sand)}
+.gtrack figure:nth-child(even){transform:translateY(26px)}
+.gtrack figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.gtrack figure:hover img{transform:scale(1.08)}
+
 /* reveal */
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 
+@keyframes mote{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}80%{opacity:.5}100%{transform:translate3d(var(--dx,20px),-92vh,0);opacity:0}}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes gscroll{to{transform:translateX(calc(-50% - 11px))}}
 @keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -223,6 +253,10 @@ footer a{text-underline-offset:4px}
   .tx{gap:14px;padding:24px 22px;border-radius:24px}
   .panel h2{font-size:clamp(40px,11.6vw,54px)}
   .panel p{font-size:18px}
+  .banner{min-height:520px}
+  .banner::after{background:linear-gradient(0deg,rgba(29,30,36,.78) 0%,rgba(29,30,36,.35) 55%,rgba(29,30,36,.1) 100%)}
+  .banner .wrap{padding-top:70px;padding-bottom:56px;align-self:flex-end}
+  .gtrack{gap:16px}
   .sec{padding:84px 0}
   .sec .intro{margin-bottom:34px}
   .studio{padding:72px 0}
@@ -239,6 +273,10 @@ footer a{text-underline-offset:4px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise,.js .rv,.heromark img.mk{opacity:1!important;transform:none!important;filter:none!important}
   .spark{opacity:.7!important}
+  .motes{display:none}
+  .hero h1 em{background-position:50% 0}
+  .gallery{overflow-x:auto}
+  .banner .bimg img,.who figure img,.studio figure img{transform:none!important}
   html{scroll-behavior:auto}
   .panel{position:relative}
 }
@@ -269,6 +307,7 @@ footer a{text-underline-offset:4px}
 <main id="top">
 <section class="hero">
   <div class="bg" aria-hidden="true"></div>
+  <div class="motes" aria-hidden="true"><i style="--x:6%;--s:6px;--t:16s;--d:-2s;--dx:30px"></i><i style="--x:14%;--s:4px;--t:20s;--d:-9s;--dx:-20px"></i><i style="--x:23%;--s:8px;--t:18s;--d:-5s;--dx:40px"></i><i style="--x:31%;--s:5px;--t:22s;--d:-13s;--dx:-30px"></i><i style="--x:40%;--s:6px;--t:17s;--d:-7s;--dx:25px"></i><i style="--x:48%;--s:4px;--t:24s;--d:-3s;--dx:-15px"></i><i style="--x:56%;--s:7px;--t:19s;--d:-11s;--dx:35px"></i><i style="--x:63%;--s:5px;--t:21s;--d:-1s;--dx:-25px"></i><i style="--x:71%;--s:6px;--t:18s;--d:-8s;--dx:20px"></i><i style="--x:78%;--s:4px;--t:23s;--d:-14s;--dx:-35px"></i><i style="--x:85%;--s:8px;--t:17s;--d:-4s;--dx:30px"></i><i style="--x:91%;--s:5px;--t:20s;--d:-10s;--dx:-20px"></i><i style="--x:96%;--s:6px;--t:22s;--d:-6s;--dx:15px"></i><i style="--x:35%;--s:4px;--t:26s;--d:-15s;--dx:-10px"></i></div>
   <div class="wrap">
     <p class="eyebrow rise d1">Massage therapy · Rathmines, Dublin 6</p>
     <h1 class="rise d2"><span>Relax.</span> <span>Recharge.</span> <span><em>Feel amazing.</em></span></h1>
@@ -371,6 +410,15 @@ footer a{text-underline-offset:4px}
   </div>
 </section>
 
+<section class="banner" aria-labelledby="bn">
+  <div class="bimg"><img src="/preview/bs-therapy/assets/robe.webp" data-par=".16" alt="A folded cream robe beside a cup of herbal tea on a wooden table in warm window light" width="1536" height="1024" loading="lazy"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Your time</p>
+    <h2 id="bn" class="rv">An hour that’s <em>just yours.</em></h2>
+    <p class="sub rv">From a quick 20 minutes to a full 90. No rush, no phone, no list.</p>
+  </div>
+</section>
+
 <section class="studio" id="find" aria-labelledby="st">
   <div class="wrap">
     <figure class="rv"><img src="/preview/bs-therapy/assets/shopfront.webp" alt="The B&amp;S Therapy shopfront on Wynnefield Road: a dark front with a B&amp;S Therapy sign in each window and a black door between them, number 6" width="1080" height="1284" loading="lazy"></figure>
@@ -399,7 +447,19 @@ footer a{text-underline-offset:4px}
   </div>
 </section>
 
+<section class="gallery" aria-label="Moments of calm">
+  <div class="wrap head"><p class="eyebrow rv">The feeling</p></div>
+  <div class="gtrack">
+    <figure><img src="/preview/bs-therapy/assets/story-1.webp" alt="Stacked cream towels beside a bowl of dark smooth stones and a eucalyptus sprig" width="800" height="620" loading="lazy"></figure><figure><img src="/preview/bs-therapy/assets/feel.webp" alt="Hands gently massaging a foot resting on a cream towel, with a bowl of water and a white flower" width="800" height="620" loading="lazy"></figure><figure><img src="/preview/bs-therapy/assets/story-2.webp" alt="A massage table made up with cream linen and a charcoal towel, with a candle and brass vase on a shelf" width="800" height="620" loading="lazy"></figure><figure><img src="/preview/bs-therapy/assets/robe.webp" alt="A folded cream robe beside a cup of herbal tea in warm window light" width="800" height="620" loading="lazy"></figure><figure><img src="/preview/bs-therapy/assets/story-3.webp" alt="A folded cream robe and a cup of chamomile tea on a round wooden table by a sunny window" width="800" height="620" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="/preview/bs-therapy/assets/story-1.webp" alt="" width="800" height="620" loading="lazy"></figure><figure aria-hidden="true"><img src="/preview/bs-therapy/assets/feel.webp" alt="" width="800" height="620" loading="lazy"></figure><figure aria-hidden="true"><img src="/preview/bs-therapy/assets/story-2.webp" alt="" width="800" height="620" loading="lazy"></figure><figure aria-hidden="true"><img src="/preview/bs-therapy/assets/robe.webp" alt="" width="800" height="620" loading="lazy"></figure><figure aria-hidden="true"><img src="/preview/bs-therapy/assets/story-3.webp" alt="" width="800" height="620" loading="lazy"></figure>
+  </div>
+</section>
+
 <section class="close" aria-label="Our promise">
+  <span class="spark" style="--s:18px;--t:5s;--d:0s;left:7%;top:16%" aria-hidden="true"><svg><use href="#star"/></svg></span>
+  <span class="spark" style="--s:12px;--t:4s;--d:1.4s;left:92%;top:24%" aria-hidden="true"><svg><use href="#star"/></svg></span>
+  <span class="spark" style="--s:22px;--t:6s;--d:2.6s;left:89%;top:80%" aria-hidden="true"><svg><use href="#star"/></svg></span>
+  <span class="spark" style="--s:14px;--t:4.5s;--d:.8s;left:9%;top:84%" aria-hidden="true"><svg><use href="#star"/></svg></span>
   <div class="wrap">
     <img class="logo-sign rv" src="/preview/bs-therapy/assets/logo-full.webp" alt="B&amp;S Therapy logo" width="890" height="898" loading="lazy">
     <div class="lines">
@@ -448,7 +508,7 @@ footer a{text-underline-offset:4px}
 <footer>
   <div class="wrap">
     <span>B&amp;S Therapy · 6 Wynnefield Rd, Rathmines, Dublin 6</span>
-    <span>Website preview by <a href="https://lexoradigital.com/">Lexora Digital</a> · not yet live · photos are illustrative</span>
+    <span>Website preview by <a href="https://lexoradigital.com/">Lexora Digital</a> · not yet live</span>
   </div>
 </footer>
 
@@ -462,6 +522,24 @@ footer a{text-underline-offset:4px}
       entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
     els.forEach(function(e){ io.observe(e); });
+  }
+  if (!reduce) {
+    var pars = [].slice.call(document.querySelectorAll('.banner .bimg img, .who figure img, .studio figure img'));
+    var fac = function(el){ return el.closest('.banner') ? .16 : .07; };
+    var ticking = false;
+    var run = function(){
+      ticking = false;
+      var vh = window.innerHeight;
+      pars.forEach(function(el){
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        var off = (r.top + r.height / 2 - vh / 2) * -fac(el);
+        el.style.setProperty('--py', off.toFixed(1) + 'px');
+      });
+    };
+    window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    window.addEventListener('resize', run);
+    run();
   }
   var form = document.getElementById('enquiry'), note = document.getElementById('formnote');
   form.addEventListener('submit', function(ev){
