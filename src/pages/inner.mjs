@@ -293,16 +293,23 @@ export function newKitCards(t) {
 /* Books: the two print handbooks, linking to Amazon. The cover is drawn in HTML/CSS unless a cover image is set. */
 export function bookCards(t) {
   const b = t.pages.shop.books;
-  const list = t.lang === "de" ? [...BOOKS].reverse() : BOOKS;
+  const SOON = { en: "Coming soon", de: "Demnächst erhältlich", nl: "Binnenkort verkrijgbaar", es: "Próximamente", hr: "Uskoro u prodaji" };
+  const bl = (x) => x.lang || x.key;
+  // German page: German-language titles first; elsewhere config order
+  const list = t.lang === "de" ? [...BOOKS.filter((x) => bl(x) === "de"), ...BOOKS.filter((x) => bl(x) !== "de")] : BOOKS;
   return `<div class="books">${list.map((x, i) => {
-    const it = b.items[x.key], u = bookUrl(x, t.lang);
+    const it = b.items[x.key], soon = x.soon && !x.asin && !x.url, u = soon ? "" : bookUrl(x, t.lang);
     const cover = x.img
-      ? `<img src="/assets/img/books/${x.img}-600.webp" srcset="/assets/img/books/${x.img}-600.webp 600w, /assets/img/books/${x.img}-1200.webp 1200w" sizes="(max-width:520px) 40vw, (max-width:960px) 42vw, 22vw" width="600" height="848" alt="${esc(it.t)}" loading="lazy" decoding="async">`
+      ? `<img src="/assets/img/books/${x.img}-600.webp" srcset="/assets/img/books/${x.img}-600.webp 600w, /assets/img/books/${x.img}-1200.webp 1200w" sizes="(max-width:520px) 40vw, (max-width:960px) 42vw, 22vw" width="600" height="${x.h || 848}" alt="${esc(it.t)}" loading="lazy" decoding="async">`
       : `<div class="book-cover" aria-hidden="true"><span class="bc-ed">${esc(it.ed)}</span><span class="bc-t">${esc(it.cover)}</span><span class="bc-s">${esc(it.s)}</span><span class="bc-a">${esc(FOUNDER.name)}<i>Lexora Digital</i></span></div>`;
-    return `<article class="book reveal${i ? " d1" : ""}">
-        <a class="book-media" href="${u}" rel="noopener" tabindex="-1">${cover}</a>
+    const media = soon ? `<div class="book-media">${cover}</div>` : `<a class="book-media" href="${u}" rel="noopener" tabindex="-1">${cover}</a>`;
+    const cta = soon
+      ? `<span class="btn btn-sm book-soon">${esc(SOON[t.lang] || SOON.en)}</span>`
+      : `<a class="btn btn-lime btn-sm" href="${u}" rel="noopener" aria-label="${esc(`${b.buy}: ${it.t}`)}">${icon("arrow", 16, 2)}${esc(b.buy)}</a>`;
+    return `<article class="book reveal${i % 2 ? " d1" : ""}">
+        ${media}
         <div class="book-body"><p class="cat">${esc(it.lang)} · ${esc(b.format)}</p><h3 class="h3">${esc(it.t)}</h3><p class="small dim" style="margin-top:10px;max-width:52ch">${fmt(it.p)}</p>
-        <div class="eds"><a class="btn btn-lime btn-sm" href="${u}" rel="noopener" aria-label="${esc(`${b.buy}: ${it.t}`)}">${icon("arrow", 16, 2)}${esc(b.buy)}</a></div></div>
+        <div class="eds">${cta}</div></div>
       </article>`;
   }).join("")}</div>`;
 }
