@@ -259,7 +259,7 @@ export function shopPrices(t) {
   return (s) => s.replace("{bundle}", money(t, bundle.price)).replace("{full}", money(t, full));
 }
 /* Kit cards (bundle feature + five kits), each with its two edition buttons. Used on the Templates page and the landing page. */
-export function kitCards(t) {
+export function kitCards(t, withCountry = false) {
   const p = t.pages.shop, vs = shopPrices(t);
   const [bundle, ...kits] = SHOP, b = p.items.bundle;
   const buyLabel = (x, it, ed) => `${p.buy}: ${it.t}, ${ed} (${money(t, x.price)})`;
@@ -277,18 +277,18 @@ export function kitCards(t) {
       </article>`;
   }).join("");
   return `${feat}
-      <div class="strip">${cards}</div>`;
+      <div class="strip">${cards}${withCountry ? countryCards(t, kits.length) : ""}</div>`;
 }
-/* Country-edition kits (Notion only): each language page links to that country's product. */
-export function newKitCards(t) {
+/* Country-edition kits (Notion only): each language page links to that country's product. Shown in the same grid as the core kits. */
+function countryCards(t, offset = 0) {
   const p = t.pages.shop;
-  return `<div class="strip">${SHOP_NEW.map((x, i) => {
-    const it = p.items[x.key], u = kitUrl(x, t.lang);
+  return SHOP_NEW.map((x, k) => {
+    const i = k + offset, it = p.items[x.key], u = kitUrl(x, t.lang);
     return `<article class="proj s reveal${i % 3 ? ` d${i % 3}` : ""}">
-        <div class="media">${shopCover(x, it.t, "(max-width:960px) 100vw, 33vw")}</div>
+        <div class="media">${shopCover(x, it.t, "(max-width:960px) 100vw, 33vw")}<span class="ctag">${esc(p.countryTag)}</span></div>
         <div class="meta"><div><p class="cat">${esc(it.s)}</p><h3 class="h3">${esc(it.t)}</h3><p class="small dim" style="margin-top:8px;max-width:46ch">${fmt(it.p)}</p><p class="price-line"><b>${esc(money(t, x.price))}</b> · ${esc(p.buy)}</p><div class="eds"><a class="btn btn-lime btn-sm" href="${u}" rel="noopener" aria-label="${esc(`${p.buy}: ${it.t}, ${p.edNotion} (${money(t, x.price)})`)}"><img src="/assets/img/shop/notion-64.png" width="62" height="64" alt="">${esc(p.edNotion)}</a></div>${kitHref(t, x.key) ? `<a class="link kit-more" href="${kitHref(t, x.key)}">${esc(KIT_PAGES_UI(t).details)}<span class="sr">: ${esc(it.t)}</span> ${icon("arrow", 15, 1.8)}</a>` : ""}</div></div>
       </article>`;
-  }).join("")}</div>`;
+  }).join("");
 }
 /* Books: the two print handbooks, linking to Amazon. The cover is drawn in HTML/CSS unless a cover image is set. */
 export function bookCards(t) {
@@ -318,15 +318,11 @@ export function shop(t) {
   const [bundle] = SHOP;
   return [
     pageHero({ label: p.hero.label, glyph: "§", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.shop),
-      actions: [{ href: "#bundle", label: `${p.hero.cta1} · ${money(t, bundle.price)}`, primary: true }, { href: "#kits", label: p.hero.cta2 }],
+      actions: [{ href: "#bundle", label: `${p.hero.cta1} · ${money(t, bundle.price)}`, primary: true }, { href: "#kits", label: p.hero.cta2 }, { href: "#books", label: p.hero.cta3 }],
       extra: `<p class="notion-badge rise d4"><img src="/assets/img/shop/notion-128.png" width="123" height="128" alt="">${esc(p.notion)}</p><ul class="points rise d4">${p.hero.points.map((x) => `<li>${icon("check", 16, 2)}${esc(x)}</li>`).join("")}</ul>` }),
     `<section class="section rule shop-kits" id="kits" aria-labelledby="s1"><div class="wrap">
       ${head({ label: p.kits.label, h2: p.kits.h2, lead: p.kits.lead, id: "s1" })}
-      ${kitCards(t)}
-    </div></section>`,
-    `<section class="section rule shop-kits" id="country-kits" aria-labelledby="s1b"><div class="wrap">
-      ${head({ label: p.more.label, h2: p.more.h2, lead: p.more.lead, id: "s1b" })}
-      ${newKitCards(t)}
+      ${kitCards(t, true)}
     </div></section>`,
     `<section class="section rule shop-kits" id="books" aria-labelledby="s1c"><div class="wrap">
       ${head({ label: p.books.label, h2: p.books.h2, lead: p.books.lead, id: "s1c" })}

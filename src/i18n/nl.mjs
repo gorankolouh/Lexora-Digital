@@ -5,14 +5,14 @@ export default {
   slugs: {
     home: "", web: "webdesign/", compliance: "digitale-compliance/", check: "avg-cookie-check/", language: "vertalingen/",
     creative: "creatieve-diensten/", work: "werk/", journal: "journal/", about: "over-ons/", contact: "contact/",
-    privacy: "privacy/", cookies: "cookies/", imprint: "juridische-informatie/", accessibility: "toegankelijkheid/", shop: "templates/"
+    privacy: "privacy/", cookies: "cookies/", imprint: "juridische-informatie/", accessibility: "toegankelijkheid/", shop: "shop/"
   },
   ui: {
     skip: "Naar de inhoud", home: "Home", mainNav: "Hoofdnavigatie", contents: "Inhoud",
     menu: "Menu", language: "Taal", soon: "binnenkort", services: "Diensten", startProject: "Project starten"
   },
   nav: {
-    work: "Werk", journal: "Journal", about: "Over ons", contact: "Contact", shop: "Templates",
+    work: "Werk", journal: "Journal", about: "Over ons", contact: "Contact", shop: "Shop",
     web: ["Webdesign & ontwikkeling", "Websites, landingspagina's, lancering", "</>"],
     compliance: ["Digitale compliance", "AVG, cookies, Europese digitale regels", "§"],
     check: ["AVG- & cookiecheck", "Gratis check · opgelost vanaf € 99", "✓"],
@@ -34,8 +34,8 @@ export default {
     cookies: { title: "Cookiebeleid — Lexora Digital", desc: "Deze website gebruikt geen tracking- of advertentiecookies. Hier staat precies wat er wordt opgeslagen en waarom." },
     imprint: { title: "Juridische informatie — Lexora Digital", desc: "Aanbiedersinformatie voor lexoradigital.com." },
     shop: {
-      title: "AVG- & AI Act-templates voor Notion en Word — Lexora Digital",
-      desc: "Kits voor de AVG, de EU AI Act, AI-beleid, loontransparantie en leverancierscontroles — als Notion-template of Word, Excel en pdf, in vijf talen."
+      title: "Shop — AVG- & AI Act-kits en praktijkhandboeken",
+      desc: "Kant-en-klare compliancekits voor de AVG, AI Act, NIS2, e-facturatie en meer — in Notion of als Word, Excel en pdf — plus praktijkhandboeken op papier. In vijf talen."
     },
     accessibility: { title: "Toegankelijkheidsverklaring — Lexora Digital", desc: "Onze toegankelijkheidsdoelen voor deze website, bekende beperkingen en hoe u feedback geeft." }
   },
@@ -461,14 +461,16 @@ export default {
 
     shop: {
       hero: {
-        label: "Compliancetemplates",
-        h1: "EU-compliancekits, *in Notion of Word & Excel.*",
-        lead: "Praktische kits voor de AVG, de EU AI Act, loontransparantie en leverancierscontroles — voor het mkb, in vijf talen. Als Notion-template of als Word-, Excel- en pdf-bestanden om te downloaden. Nieuw: landedities voor NIS2, e-facturatie, klokkenluiders en toegankelijkheid.",
+        label: "Shop",
+        h1: "Compliancekits en boeken, *voor Europese bedrijven.*",
+        lead: "Praktische hulpmiddelen voor de regels waar kleine en middelgrote bedrijven vandaag mee werken: negen kant-en-klare kits voor de AVG, de EU AI Act, NIS2, e-facturatie en meer, plus handboeken op papier. In vijf talen, eenmalige betaling.",
         cta1: "Naar de bundel",
         cta2: "Alle kits bekijken",
+        cta3: "Bekijk de boeken",
         points: ["Nederlands, Engels, Duits, Spaans, Kroatisch", "Notion-template of Word, Excel & pdf", "Direct toegang na aankoop", "Eenmalige betaling, geen abonnement"]
       },
-      kits: { label: "De kits", h2: "Vijf kits. *Eén bundel.*", lead: "Elke kit is er in twee edities met dezelfde inhoud en prijs: een kant-en-klare Notion-workspace, of Word-, Excel- en pdf-bestanden om te downloaden, af te drukken of zonder Notion te gebruiken. U kiest de taal bij het afrekenen." },
+      kits: { label: "Compliancekits", h2: "Negen kits. *Eén bundel om te beginnen.*", lead: "Elke kit behandelt één EU-wet, met kant-en-klare checklists, registers, beleidsteksten en sjablonen. De vijf basiskits zijn er als Notion-werkruimte of als Word-, Excel- en pdf-bestanden, en ook samen als bundel. De vier landenkits zijn er als Notion-template, in een editie die is afgestemd op het recht van uw land." },
+      countryTag: "Landeneditie",
       cat: "Notion-template",
       notion: "Gemaakt voor Notion · ook als Word, Excel & pdf",
       edNotion: "Notion-template",
@@ -478,7 +480,7 @@ export default {
       vs: "{bundle} in plaats van {full}",
       buy: "Kopen via Gumroad",
       more: { label: "Landedities", h2: "Vier nieuwe kits, *gemaakt voor uw land.*", lead: "NIS2, e-facturatie, klokkenluiders en toegankelijkheid. Deze kits zijn er als Notion-template, met een eigen editie per land: de Nederlandse editie volgens Nederlands recht, plus een Engelse EU-editie en edities voor Duitsland & Oostenrijk, Spanje en Kroatië. Ze worden los verkocht en zitten niet in de bundel." },
-      books: { label: "Boeken", h2: "De handboeken, *op papier.*", lead: "Alles achter de kits, uitgelegd in één boek: de EU-regels waar kleine en middelgrote bedrijven vandaag mee werken, met checklists, formulieren en sjablonen. Als paperback bij Amazon.", format: "Paperback", buy: "Kopen bij Amazon",
+      books: { label: "Boeken", h2: "Handboeken, *op papier.*", lead: "Diepgaande gidsen voor kleine en middelgrote bedrijven: EU-compliance, AI op het werk, bedrijfsoprichting en import, met checklists, sjablonen en uitgewerkte voorbeelden. Paperback, verkrijgbaar bij Amazon.", format: "Paperback", buy: "Kopen bij Amazon",
         items: {
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "Engels", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Tien hoofdstukken, van de AVG en de AI-verordening tot NIS2 en e-facturatie, met 52 praktische registers, checklists en modelteksten voor bedrijven in heel Europa." },
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "Duits", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "De Duitse editie voor bedrijven in **Duitsland en Oostenrijk**: dezelfde onderwerpen, uitgelegd naar nationaal recht." },

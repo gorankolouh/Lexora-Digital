@@ -6,14 +6,14 @@ export default {
   slugs: {
     home: "", web: "web-design/", compliance: "digital-compliance/", check: "gdpr-cookie-check/", language: "translation/",
     creative: "creative-services/", work: "work/", journal: "journal/", about: "about/", contact: "contact/",
-    privacy: "privacy/", cookies: "cookies/", imprint: "legal-notice/", accessibility: "accessibility/", shop: "templates/"
+    privacy: "privacy/", cookies: "cookies/", imprint: "legal-notice/", accessibility: "accessibility/", shop: "shop/"
   },
   ui: {
     skip: "Skip to content", home: "Home", mainNav: "Main", contents: "Contents",
     menu: "Menu", language: "Language", soon: "soon", services: "Services", startProject: "Start a project"
   },
   nav: {
-    work: "Work", journal: "Journal", about: "About", contact: "Contact", shop: "Templates",
+    work: "Work", journal: "Journal", about: "About", contact: "Contact", shop: "Shop",
     web: ["Web Design & Development", "Websites, landing pages, launch", "</>"],
     compliance: ["Digital Compliance", "GDPR, cookies, EU digital rules", "§"],
     check: ["GDPR & Cookie Check", "Free check · fix from €99", "✓"],
@@ -35,8 +35,8 @@ export default {
     cookies: { title: "Cookie Policy — Lexora Digital", desc: "This website uses no tracking or advertising cookies. Here is exactly what is stored and why." },
     imprint: { title: "Legal Notice — Lexora Digital", desc: "Provider information for lexoradigital.com." },
     shop: {
-      title: "GDPR & AI Act Templates for Notion, Word & Excel",
-      desc: "Ready-to-use kits for the GDPR, EU AI Act, AI workplace policies, pay transparency and supplier checks — Notion or Word, Excel & PDF, in five languages."
+      title: "Shop — GDPR & AI Act Kits and Compliance Books",
+      desc: "Ready-to-use EU compliance kits for the GDPR, AI Act, NIS2, e-invoicing and more — in Notion or Word, Excel & PDF — plus practical handbooks in print. Five languages."
     },
     accessibility: { title: "Accessibility Statement — Lexora Digital", desc: "Our accessibility goals for this website, known limitations and how to give feedback." }
   },
@@ -462,14 +462,16 @@ export default {
 
     shop: {
       hero: {
-        label: "Compliance templates",
-        h1: "EU compliance kits, *in Notion or Word & Excel.*",
-        lead: "Practical kits for the GDPR, the EU AI Act, pay transparency and supplier checks — built for small and medium-sized businesses, in five languages. As a Notion template, or as Word, Excel and PDF files to download. New: country editions for NIS2, e-invoicing, whistleblowing and accessibility.",
+        label: "Shop",
+        h1: "Compliance kits and books, *for European businesses.*",
+        lead: "Practical tools for the rules small and medium-sized businesses deal with today: nine ready-to-use kits for the GDPR, the EU AI Act, NIS2, e-invoicing and more, plus handbooks in print. In five languages, one-time payment.",
         cta1: "Get the bundle",
         cta2: "See all kits",
+        cta3: "See the books",
         points: ["English, German, Dutch, Spanish, Croatian", "Notion template or Word, Excel & PDF", "Instant access after purchase", "One-time payment, no subscription"]
       },
-      kits: { label: "The kits", h2: "Five kits. *One bundle.*", lead: "Every kit comes in two editions with the same content and price: a ready-to-use Notion workspace, or Word, Excel and PDF files to download, print or use without Notion. You choose your language at checkout." },
+      kits: { label: "Compliance kits", h2: "Nine kits. *One bundle to start.*", lead: "Each kit covers one EU law with ready-made checklists, registers, policies and templates. The five core kits come as a Notion workspace or as Word, Excel and PDF files, and are also sold together as a bundle. The four country kits come as Notion templates, in an edition adapted to your country's law." },
+      countryTag: "Country edition",
       cat: "Notion template",
       notion: "Made for Notion · also as Word, Excel & PDF",
       edNotion: "Notion template",
@@ -479,7 +481,7 @@ export default {
       vs: "{bundle} instead of {full}",
       buy: "Buy on Gumroad",
       more: { label: "Country editions", h2: "Four more kits, *built for your country.*", lead: "NIS2, e-invoicing, whistleblowing and the European Accessibility Act. These kits come as Notion templates, with one edition per country: the EU edition in English, plus German (Germany & Austria), Dutch, Spanish and Croatian editions adapted to national law. They are sold separately and are not part of the bundle." },
-      books: { label: "Books", h2: "The handbooks, *in print.*", lead: "Everything behind the kits, explained in one book: the EU rules small and medium-sized businesses deal with today, with checklists, forms and templates. Paperback, available on Amazon.", format: "Paperback", buy: "Buy on Amazon",
+      books: { label: "Books", h2: "Handbooks, *in print.*", lead: "In-depth guides for small and medium-sized businesses: EU compliance, AI at work, company formation and importing, with checklists, templates and worked examples. Paperback, available on Amazon.", format: "Paperback", buy: "Buy on Amazon",
         items: {
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "English", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Ten chapters, from the GDPR and the AI Act to NIS2 and e-invoicing, with 52 practical records, checklists and model texts for businesses across Europe." },
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "German", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "The German edition, written for businesses in **Germany and Austria**: the same topics, explained against national law, with checklists, forms and model texts." },

@@ -40,6 +40,56 @@
   ],
   "redirects": [
     {
+      "source": "/en/templates/",
+      "destination": "/en/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/en/templates/:path*",
+      "destination": "/en/shop/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/de/vorlagen/",
+      "destination": "/de/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/de/vorlagen/:path*",
+      "destination": "/de/shop/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/nl/templates/",
+      "destination": "/nl/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/templates/:path*",
+      "destination": "/nl/shop/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/es/plantillas/",
+      "destination": "/es/tienda/",
+      "permanent": true
+    },
+    {
+      "source": "/es/plantillas/:path*",
+      "destination": "/es/tienda/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/hr/predlosci/",
+      "destination": "/hr/trgovina/",
+      "permanent": true
+    },
+    {
+      "source": "/hr/predlosci/:path*",
+      "destination": "/hr/trgovina/:path*",
+      "permanent": true
+    },
+    {
       "source": "/",
       "has": [
         {

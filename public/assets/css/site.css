@@ -999,6 +999,8 @@ html.js.seen :is(.rise,.lni,.hero-globe){animation:none;opacity:1;transform:none
 .book-cover .bc-a{margin-top:auto;font-size:clamp(9px,.85vw,12px);font-weight:600;color:var(--text)}
 .book-cover .bc-a i{display:block;font-style:normal;font-family:var(--f-mono);font-weight:400;font-size:.8em;color:var(--lime);margin-top:3px}
 .book-body .eds{margin-top:20px}
+.shop-kits .media{position:relative}
+.ctag{position:absolute;top:12px;left:12px;z-index:2;padding:5px 10px;border-radius:999px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);background:rgba(0,0,0,.72);border:1px solid var(--line-lime);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .book-soon{cursor:default;border:1px solid var(--line-lime);color:var(--lime);background:rgba(183,255,0,.06)}
 @media (max-width:960px){.books{grid-template-columns:1fr}}
 @media (max-width:520px){.book{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}}

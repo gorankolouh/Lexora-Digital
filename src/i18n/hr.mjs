@@ -5,14 +5,14 @@ export default {
   slugs: {
     home: "", web: "izrada-web-stranica/", compliance: "digitalna-uskladenost/", check: "gdpr-provjera-kolacica/", language: "prijevodi/",
     creative: "kreativne-usluge/", work: "radovi/", journal: "journal/", about: "o-nama/", contact: "kontakt/",
-    privacy: "privatnost/", cookies: "kolacici/", imprint: "impresum/", accessibility: "pristupacnost/", shop: "predlosci/"
+    privacy: "privatnost/", cookies: "kolacici/", imprint: "impresum/", accessibility: "pristupacnost/", shop: "trgovina/"
   },
   ui: {
     skip: "Preskoči na sadržaj", home: "Početna", mainNav: "Glavna navigacija", contents: "Sadržaj",
     menu: "Izbornik", language: "Jezik", soon: "uskoro", services: "Usluge", startProject: "Pokrenite projekt"
   },
   nav: {
-    work: "Radovi", journal: "Journal", about: "O nama", contact: "Kontakt", shop: "Predlošci",
+    work: "Radovi", journal: "Journal", about: "O nama", contact: "Kontakt", shop: "Trgovina",
     web: ["Web dizajn i razvoj", "Web stranice, landing stranice, objava", "</>"],
     compliance: ["Digitalna usklađenost", "GDPR, kolačići, digitalna pravila EU-a", "§"],
     check: ["GDPR i provjera kolačića", "Besplatna provjera · ispravak od 99 €", "✓"],
@@ -34,8 +34,8 @@ export default {
     cookies: { title: "Politika kolačića — Lexora Digital", desc: "Ova web stranica ne koristi kolačiće za praćenje ni oglašavanje. Ovdje točno piše što se sprema i zašto." },
     imprint: { title: "Impresum — Lexora Digital", desc: "Podaci o pružatelju usluge za lexoradigital.com." },
     shop: {
-      title: "Predlošci za GDPR i Akt o UI za Notion i Word — Lexora Digital",
-      desc: "Kitovi za GDPR, Akt o UI, politike korištenja UI, transparentnost plaća i provjeru dobavljača — u Notionu ili kao Word, Excel i PDF, na pet jezika."
+      title: "Trgovina — kitovi za GDPR i Akt o UI te praktični priručnici",
+      desc: "Gotovi kitovi za usklađenost s GDPR-om, Aktom o UI, NIS2, e-računima i drugim propisima — u Notionu ili kao Word, Excel i PDF — te praktični priručnici u tisku. Na pet jezika."
     },
     accessibility: { title: "Izjava o pristupačnosti — Lexora Digital", desc: "Naši ciljevi pristupačnosti za ovu web stranicu, poznata ograničenja i kako nam poslati povratnu informaciju." }
   },
@@ -461,14 +461,16 @@ export default {
 
     shop: {
       hero: {
-        label: "Predlošci za usklađenost",
-        h1: "Kitovi za EU usklađenost, *u Notionu ili Wordu i Excelu.*",
-        lead: "Praktični kitovi za GDPR, EU Akt o umjetnoj inteligenciji, transparentnost plaća i provjeru dobavljača — za mala i srednja poduzeća, na pet jezika. Kao Notion predložak ili kao Word, Excel i PDF datoteke za preuzimanje. Novo: nacionalna izdanja za NIS2, eRačun, prijavu nepravilnosti i pristupačnost.",
+        label: "Trgovina",
+        h1: "Kitovi za usklađenost i knjige, *za europska poduzeća.*",
+        lead: "Praktični alati za pravila s kojima mala i srednja poduzeća danas rade: devet gotovih kitova za GDPR, EU Akt o umjetnoj inteligenciji, NIS2, e-račune i drugo, te priručnici u tisku. Na pet jezika, jednokratno plaćanje.",
         cta1: "Paket svih kitova",
         cta2: "Pogledajte sve kitove",
+        cta3: "Pogledajte knjige",
         points: ["Hrvatski, engleski, njemački, nizozemski, španjolski", "Notion predložak ili Word, Excel i PDF", "Pristup odmah nakon kupnje", "Jednokratno plaćanje, bez pretplate"]
       },
-      kits: { label: "Kitovi", h2: "Pet kitova. *Jedan paket.*", lead: "Svaki kit postoji u dvije verzije s istim sadržajem i cijenom: kao Notion workspace spreman za rad ili kao Word, Excel i PDF datoteke za preuzimanje, ispis ili rad bez Notiona. Jezik birate pri plaćanju." },
+      kits: { label: "Kitovi za usklađenost", h2: "Devet kitova. *Jedan paket za početak.*", lead: "Svaki kit pokriva jedan propis EU-a, s gotovim kontrolnim popisima, evidencijama, politikama i predlošcima. Pet osnovnih kitova dostupno je kao Notion radni prostor ili kao Word, Excel i PDF datoteke, a i zajedno u paketu. Četiri nacionalna kita dolaze kao Notion predlošci, u izdanju prilagođenom pravu vaše zemlje." },
+      countryTag: "Nacionalno izdanje",
       cat: "Notion predložak",
       notion: "Izrađeno za Notion · i kao Word, Excel i PDF",
       edNotion: "Notion predložak",
@@ -478,7 +480,7 @@ export default {
       vs: "{bundle} umjesto {full}",
       buy: "Kupi na Gumroadu",
       more: { label: "Nacionalna izdanja", h2: "Još četiri kita, *izrađena za Vašu zemlju.*", lead: "NIS2, eRačun, prijava nepravilnosti i pristupačnost. Ovi kitovi su Notion predlošci, s posebnim izdanjem za svaku zemlju: hrvatsko izdanje usklađeno s domaćim propisima, uz englesko EU izdanje te izdanja za Njemačku i Austriju, Nizozemsku i Španjolsku. Prodaju se zasebno i nisu dio paketa." },
-      books: { label: "Knjige", h2: "Priručnici, *u tisku.*", lead: "Sve što stoji iza kitova, objašnjeno u jednoj knjizi: pravila EU-a s kojima mala i srednja poduzeća danas rade, s kontrolnim popisima, obrascima i predlošcima. Meki uvez, na Amazonu.", format: "Meki uvez", buy: "Kupi na Amazonu",
+      books: { label: "Knjige", h2: "Priručnici, *u tisku.*", lead: "Temeljiti vodiči za mala i srednja poduzeća: usklađenost s pravom EU-a, UI na radnom mjestu, osnivanje tvrtke i uvoz, s kontrolnim popisima, predlošcima i razrađenim primjerima. Meki uvez, dostupno na Amazonu.", format: "Meki uvez", buy: "Kupi na Amazonu",
         items: {
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "Engleski", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Deset poglavlja, od GDPR-a i Akta o umjetnoj inteligenciji do NIS2 i eRačuna, s 52 praktične evidencije, kontrolnim popisima i oglednim tekstovima za poduzeća diljem Europe." },
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "Njemački", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "Njemačko izdanje za poduzeća u **Njemačkoj i Austriji**: iste teme, objašnjene prema nacionalnom pravu." },

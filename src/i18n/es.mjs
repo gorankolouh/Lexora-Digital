@@ -5,14 +5,14 @@ export default {
   slugs: {
     home: "", web: "diseno-web/", compliance: "cumplimiento-digital/", check: "revision-rgpd-cookies/", language: "traducciones/",
     creative: "servicios-creativos/", work: "proyectos/", journal: "journal/", about: "sobre-nosotros/", contact: "contacto/",
-    privacy: "privacidad/", cookies: "cookies/", imprint: "aviso-legal/", accessibility: "accesibilidad/", shop: "plantillas/"
+    privacy: "privacidad/", cookies: "cookies/", imprint: "aviso-legal/", accessibility: "accesibilidad/", shop: "tienda/"
   },
   ui: {
     skip: "Saltar al contenido", home: "Inicio", mainNav: "Navegación principal", contents: "Contenido",
     menu: "Menú", language: "Idioma", soon: "pronto", services: "Servicios", startProject: "Iniciar un proyecto"
   },
   nav: {
-    work: "Proyectos", journal: "Journal", about: "Sobre nosotros", contact: "Contacto", shop: "Plantillas",
+    work: "Proyectos", journal: "Journal", about: "Sobre nosotros", contact: "Contacto", shop: "Tienda",
     web: ["Diseño y desarrollo web", "Webs, landing pages, lanzamiento", "</>"],
     compliance: ["Cumplimiento digital", "RGPD, cookies, normas digitales de la UE", "§"],
     check: ["Revisión RGPD y cookies", "Revisión gratuita · corrección desde 99 €", "✓"],
@@ -34,8 +34,8 @@ export default {
     cookies: { title: "Política de cookies — Lexora Digital", desc: "Esta web no utiliza cookies de seguimiento ni de publicidad. Aquí se explica exactamente qué se guarda y por qué." },
     imprint: { title: "Aviso legal — Lexora Digital", desc: "Información del titular de lexoradigital.com." },
     shop: {
-      title: "Plantillas RGPD y Ley de IA para Notion y Word — Lexora Digital",
-      desc: "Kits para el RGPD, la Ley de IA, políticas de IA, transparencia retributiva y evaluación de proveedores — en Notion o Word, Excel y PDF, en cinco idiomas."
+      title: "Tienda — Kits de RGPD y Ley de IA y manuales prácticos",
+      desc: "Kits de cumplimiento listos para usar para el RGPD, la Ley de IA, NIS2, la factura electrónica y más — en Notion o Word, Excel y PDF — y manuales prácticos en papel. En cinco idiomas."
     },
     accessibility: { title: "Declaración de accesibilidad — Lexora Digital", desc: "Nuestros objetivos de accesibilidad para esta web, limitaciones conocidas y cómo enviarnos comentarios." }
   },
@@ -461,14 +461,16 @@ export default {
 
     shop: {
       hero: {
-        label: "Plantillas de cumplimiento",
-        h1: "Kits de cumplimiento UE, *en Notion o Word y Excel.*",
-        lead: "Kits prácticos para el RGPD, el Reglamento de IA de la UE, la transparencia retributiva y la evaluación de proveedores — para pymes, en cinco idiomas. Como plantilla de Notion o como archivos Word, Excel y PDF para descargar. Nuevo: ediciones por país para NIS2, factura electrónica, canal de denuncias y accesibilidad.",
+        label: "Tienda",
+        h1: "Kits de cumplimiento y libros, *para empresas europeas.*",
+        lead: "Herramientas prácticas para las normas con las que trabajan hoy las pequeñas y medianas empresas: nueve kits listos para usar para el RGPD, la Ley de IA de la UE, NIS2, la factura electrónica y más, además de manuales en papel. En cinco idiomas, pago único.",
         cta1: "Ver el pack",
         cta2: "Ver todos los kits",
+        cta3: "Ver los libros",
         points: ["Español, inglés, alemán, neerlandés, croata", "Plantilla de Notion o Word, Excel y PDF", "Acceso inmediato tras la compra", "Pago único, sin suscripción"]
       },
-      kits: { label: "Los kits", h2: "Cinco kits. *Un pack.*", lead: "Cada kit tiene dos ediciones con el mismo contenido y precio: un espacio de Notion listo para usar, o archivos Word, Excel y PDF para descargar, imprimir o usar sin Notion. Usted elige el idioma al pagar." },
+      kits: { label: "Kits de cumplimiento", h2: "Nueve kits. *Un paquete para empezar.*", lead: "Cada kit cubre una ley de la UE con listas de control, registros, políticas y plantillas listas para usar. Los cinco kits principales están disponibles como espacio de trabajo de Notion o como archivos Word, Excel y PDF, y también juntos en un paquete. Los cuatro kits nacionales son plantillas de Notion, en una edición adaptada a la ley de su país." },
+      countryTag: "Edición nacional",
       cat: "Plantilla de Notion",
       notion: "Hecho para Notion · también en Word, Excel y PDF",
       edNotion: "Plantilla de Notion",
@@ -478,7 +480,7 @@ export default {
       vs: "{bundle} en lugar de {full}",
       buy: "Comprar en Gumroad",
       more: { label: "Ediciones por país", h2: "Cuatro kits más, *hechos para su país.*", lead: "NIS2, factura electrónica, canal de denuncias y accesibilidad. Estos kits son plantillas de Notion, con una edición por país: la edición española adaptada a la normativa nacional, además de una edición europea en inglés y ediciones para Alemania y Austria, Países Bajos y Croacia. Se venden por separado y no forman parte del pack." },
-      books: { label: "Libros", h2: "Los manuales, *en papel.*", lead: "Todo lo que hay detrás de los kits, explicado en un libro: las normas de la UE con las que trabajan hoy las pequeñas y medianas empresas, con listas de control, formularios y plantillas. En tapa blanda, en Amazon.", format: "Tapa blanda", buy: "Comprar en Amazon",
+      books: { label: "Libros", h2: "Manuales, *en papel.*", lead: "Guías completas para pequeñas y medianas empresas: cumplimiento en la UE, IA en el trabajo, creación de empresas e importación, con listas de control, plantillas y ejemplos prácticos. Tapa blanda, disponible en Amazon.", format: "Tapa blanda", buy: "Comprar en Amazon",
         items: {
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "Inglés", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Diez capítulos, del RGPD y el Reglamento de IA a NIS2 y la factura electrónica, con 52 registros prácticos, listas de control y modelos para empresas de toda Europa." },
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "Alemán", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "La edición alemana para empresas en **Alemania y Austria**: los mismos temas, explicados según el derecho nacional." },

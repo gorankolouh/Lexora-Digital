@@ -5,14 +5,14 @@ export default {
   slugs: {
     home: "", web: "webdesign/", compliance: "digitale-compliance/", check: "dsgvo-cookie-check/", language: "uebersetzungen/",
     creative: "kreativleistungen/", work: "arbeiten/", journal: "journal/", about: "ueber-uns/", contact: "kontakt/",
-    privacy: "datenschutz/", cookies: "cookies/", imprint: "impressum/", accessibility: "barrierefreiheit/", shop: "vorlagen/"
+    privacy: "datenschutz/", cookies: "cookies/", imprint: "impressum/", accessibility: "barrierefreiheit/", shop: "shop/"
   },
   ui: {
     skip: "Zum Inhalt springen", home: "Startseite", mainNav: "Hauptnavigation", contents: "Inhalt",
     menu: "Menü", language: "Sprache", soon: "bald", services: "Leistungen", startProject: "Projekt starten"
   },
   nav: {
-    work: "Arbeiten", journal: "Journal", about: "Über uns", contact: "Kontakt", shop: "Vorlagen",
+    work: "Arbeiten", journal: "Journal", about: "Über uns", contact: "Kontakt", shop: "Shop",
     web: ["Webdesign & Entwicklung", "Websites, Landingpages, Launch", "</>"],
     compliance: ["Digitale Compliance", "DSGVO, Cookies, EU-Digitalrecht", "§"],
     check: ["DSGVO- & Cookie-Check", "Kostenloser Check · Behebung ab 99 €", "✓"],
@@ -34,8 +34,8 @@ export default {
     cookies: { title: "Cookie-Richtlinie — Lexora Digital", desc: "Diese Website verwendet keine Tracking- oder Werbe-Cookies. Hier steht genau, was gespeichert wird und warum." },
     imprint: { title: "Impressum — Lexora Digital", desc: "Anbieterkennzeichnung für lexoradigital.com." },
     shop: {
-      title: "DSGVO- & AI-Act-Vorlagen für Notion, Word & Excel",
-      desc: "Vorlagen für DSGVO, AI Act, KI-Richtlinien, Entgelttransparenz und Lieferantenprüfung — als Notion-Vorlage oder Word, Excel & PDF, in fünf Sprachen."
+      title: "Shop — DSGVO- & AI-Act-Vorlagen und Praxis-Handbücher",
+      desc: "Sofort einsetzbare Compliance-Kits für DSGVO, AI Act, NIS2, E-Rechnung und mehr — als Notion-Vorlage oder Word, Excel & PDF — dazu Praxis-Handbücher als Taschenbuch. In fünf Sprachen."
     },
     accessibility: { title: "Erklärung zur Barrierefreiheit — Lexora Digital", desc: "Unsere Ziele zur Barrierefreiheit dieser Website, bekannte Einschränkungen und wie Sie uns Rückmeldung geben." }
   },
@@ -461,18 +461,16 @@ export default {
 
     shop: {
       hero: {
-        label: "Compliance-Vorlagen",
-        h1: "EU-Compliance-Kits, *in Notion oder Word & Excel.*",
-        lead: "Praxisnahe Kits für DSGVO, EU AI Act, Entgelttransparenz und Lieferantenprüfung — für kleine und mittlere Unternehmen, in fünf Sprachen. Als Notion-Vorlage oder als Word-, Excel- und PDF-Dateien zum Herunterladen. Neu: Länderausgaben für NIS2, E-Rechnung, Hinweisgeberschutz und Barrierefreiheit.",
+        label: "Shop",
+        h1: "Compliance-Kits und Bücher, *für Unternehmen in Europa.*",
+        lead: "Praktische Werkzeuge für die Regeln, mit denen kleine und mittlere Unternehmen heute arbeiten: neun sofort einsetzbare Kits für DSGVO, EU AI Act, NIS2, E-Rechnung und mehr, dazu Handbücher als Taschenbuch. In fünf Sprachen, einmalige Zahlung.",
         cta1: "Zum Bundle",
         cta2: "Alle Kits ansehen",
+        cta3: "Zu den Büchern",
         points: ["Deutsch, Englisch, Niederländisch, Spanisch, Kroatisch", "Notion-Vorlage oder Word, Excel & PDF", "Sofortiger Zugang nach dem Kauf", "Einmalzahlung, kein Abo"]
       },
-      kits: {
-        label: "Die Kits",
-        h2: "Fünf Kits. *Ein Bundle.*",
-        lead: "Jedes Kit gibt es in zwei Ausgaben mit gleichem Inhalt und Preis: als einsatzbereiten Notion-Workspace oder als Word-, Excel- und PDF-Dateien zum Herunterladen, Ausdrucken oder Nutzen ohne Notion. Die Sprachversion wählen Sie beim Kauf."
-      },
+      kits: { label: "Compliance-Kits", h2: "Neun Kits. *Ein Bundle für den Einstieg.*", lead: "Jedes Kit deckt ein EU-Gesetz ab, mit fertigen Checklisten, Verzeichnissen, Richtlinien und Vorlagen. Die fünf Basis-Kits gibt es als Notion-Workspace oder als Word-, Excel- und PDF-Dateien, auch gemeinsam als Bundle. Die vier Länder-Kits gibt es als Notion-Vorlage, in einer Ausgabe für das Recht Ihres Landes." },
+      countryTag: "Länderausgabe",
       cat: "Notion-Vorlage",
       notion: "Gemacht für Notion · auch als Word, Excel & PDF",
       edNotion: "Notion-Vorlage",
@@ -482,7 +480,7 @@ export default {
       vs: "{bundle} statt {full}",
       buy: "Bei Gumroad kaufen",
       more: { label: "Länderausgaben", h2: "Vier weitere Kits, *für Ihr Land gebaut.*", lead: "NIS2, E-Rechnung, Hinweisgeberschutz und Barrierefreiheit. Diese Kits gibt es als Notion-Vorlage, mit einer eigenen Ausgabe je Land: die deutschsprachige Ausgabe für Deutschland und Österreich, dazu eine englische EU-Ausgabe sowie Ausgaben für die Niederlande, Spanien und Kroatien. Sie werden einzeln verkauft und sind nicht Teil des Bundles." },
-      books: { label: "Bücher", h2: "Die Handbücher, *gedruckt.*", lead: "Alles hinter den Kits, erklärt in einem Buch: die EU-Regeln, mit denen kleine und mittlere Unternehmen heute arbeiten, mit Checklisten, Formularen und Vorlagen. Als Taschenbuch bei Amazon.", format: "Taschenbuch", buy: "Bei Amazon kaufen",
+      books: { label: "Bücher", h2: "Handbücher, *gedruckt.*", lead: "Fundierte Leitfäden für kleine und mittlere Unternehmen: EU-Compliance, KI im Betrieb, Firmengründung und Import, mit Checklisten, Vorlagen und durchgerechneten Beispielen. Als Taschenbuch bei Amazon.", format: "Taschenbuch", buy: "Bei Amazon kaufen",
         items: {
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "Deutsch", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "Für Unternehmen in **Deutschland und Österreich**: die wichtigsten Pflichten, erklärt mit Blick auf das nationale Recht, mit Checklisten, Formularen und Mustertexten." },
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "Englisch", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Die englische Ausgabe für Unternehmen in ganz Europa: zehn Kapitel von DSGVO und KI-Verordnung bis NIS2 und E-Rechnung, mit 52 Praxisvorlagen, Checklisten und Mustertexten." },

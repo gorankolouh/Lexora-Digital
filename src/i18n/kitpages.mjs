@@ -1,4 +1,4 @@
-// One detail page per kit: /<lang>/<templates slug>/<kit slug>/  (e.g. /en/templates/gdpr-compliance-kit/)
+// One detail page per kit: /<lang>/<shop slug>/<kit slug>/  (e.g. /en/shop/gdpr-compliance-kit/)
 // A language only gets kit pages once it has an entry here; the Templates page shows a "Details" link only where a page exists.
 // "inside" mirrors the product descriptions on Gumroad — keep both in step when a kit changes.
 export default {
