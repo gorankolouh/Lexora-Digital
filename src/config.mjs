@@ -60,7 +60,7 @@ export const BOOKS = [
   { key: "en", img: "handbook-en", asin: "B0HQBT2PTY", year: "2027", store: { en: "com", de: "de", nl: "nl", es: "es", hr: "de" } },
   { key: "de", img: "handbook-de", asin: "B0HQ12K5GF", year: "2027", store: { en: "de", de: "de", nl: "de", es: "de", hr: "de" } },
   // newer titles: h = cover height at 600 px wide; soon: true shows "Coming soon" until an asin (or url) is set
-  { key: "atlas", lang: "en", img: "atlas-en", h: 857, asin: "B0HS3QZFQK", year: "2027", store: { en: "com", de: "de", nl: "nl", es: "es", hr: "de" } },
+  { key: "atlas", lang: "en", img: "atlas-en", h: 857, asin: "B0HT9K86ZT", year: "2027", store: { en: "com", de: "de", nl: "nl", es: "es", hr: "de" } },
   { key: "ki", lang: "de", img: "ki-unternehmen-de", h: 900, asin: "", soon: true, year: "2027", store: { en: "de", de: "de", nl: "de", es: "de", hr: "de" } },
   { key: "china", lang: "de", img: "import-china-de", h: 900, asin: "", soon: true, year: "2027", store: { en: "de", de: "de", nl: "de", es: "de", hr: "de" } }
 ];
