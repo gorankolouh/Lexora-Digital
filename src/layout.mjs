@@ -159,11 +159,11 @@ function pageRaw({ t, key, title, desc, body, globe = false, noindex = false, al
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<style>html,body{background:#050605}</style>
+<style>html,body{background:#000000}</style>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : canonical ? `<link rel="canonical" href="${abs(canonical)}">` : `<link rel="canonical" href="${abs(selfPath)}">\n${alts}${xdef}`}
-<meta name="theme-color" content="#050605">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${BRAND}">
 <meta property="og:title" content="${esc(title)}">
