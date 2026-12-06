@@ -121,6 +121,50 @@ BOOKS["en-incorporation-atlas"] = {
   disclaimer: "The book and workbook are educational tools and do not replace tax, legal or banking advice. Research cut-off 28 November 2026: fees and rules change, so confirm every figure with the issuing authority and a qualified adviser before you act. Corrections: info@lexoradigital.com."
 };
 
+BOOKS["de-import-china-2027"] = {
+  lang: "de",
+  slug: "import-china-2027/",
+  dir: "/downloads/import-china-2027/de/",
+  zip: "Import-aus-China-2027_Downloads.zip",
+  meta: { title: "Downloads zum Buch Import aus China – Das Praxishandbuch 2027 | Lexora Digital",
+          desc: "Kostenlose Arbeitsmittel für Leserinnen und Leser von „Import aus China – Das Praxishandbuch 2027“: Excel-Kalkulation, Word-Vorlagen für Lieferanten und druckbare Checklisten." },
+  label: "Zum Buch",
+  h1: "Import aus China: *Arbeitsmittel* zum Buch",
+  lead: "Kostenlos für Leserinnen und Leser von **Import aus China – Das Praxishandbuch 2027**. Die Excel-Kalkulation, die bearbeitbaren Word-Vorlagen und die Checklisten zum Ausdrucken, mit denselben Nummern und Zahlen wie im Buch.",
+  zipCta: "Alle Dateien herunterladen (ZIP)",
+  listH: "Einzeln herunterladen",
+  listLead: "Excel und Word öffnen sich in Microsoft Office oder LibreOffice, die Checklisten sind PDFs im Format A4. Ohne Anmeldung, ohne Tracking.",
+  insideH: "Das steckt im Paket",
+  inside: [
+    "**Excel-Arbeitsmappe**: Importkosten-Kalkulation (Vorlage 17), Abverkaufsszenarien, Break-even, Liquiditätsplanung, Projektplan (Vorlage 19), Nachkalkulation und die fünf Rechenbeispiele aus Kapitel 20. Vorbelegt mit dem Fall KlarKabel aus dem Buch.",
+    "**Sechs Word-Vorlagen** zum Ausfüllen, jeweils mit Beispiel: Lieferantenanfrage (RFQ), Produktspezifikation, Musterbestellung, Einkaufsbestellung, Qualitätskontrolle, Reklamation. Mit englischen Textbausteinen für Lieferanten.",
+    "**Sechs Checklisten zum Ausdrucken**: Lieferantenprüfung, Bestell- und Zahlungsfreigabe, Versandunterlagen, Zollvorbereitung, Produkt-Compliance und die letzte Prüfung vor dem ersten Verkauf.",
+    "Eine **Übersicht aller 20 Vorlagen** aus Kapitel 22 mit dem Hinweis, in welcher Datei Sie welche Vorlage finden.",
+    "Alle Beispielzahlen sind **fiktive Rechenannahmen** aus dem Buch: Ersetzen Sie sie durch Ihre eigenen, belegten Angaben."
+  ],
+  chapters: [
+    ["Import_aus_China_Arbeitsmappe.xlsx", "Excel-Arbeitsmappe", "Kalkulation, Szenarien, Liquidität, Projektplan, Beispiele", "XLSX"],
+    ["Vorlage_02_Lieferantenanfrage_RFQ.docx", "Vorlage 2 · Lieferantenanfrage (RFQ)", "Kapitel 3 · Deutsch/Englisch", "DOCX"],
+    ["Vorlage_03_Produktspezifikation.docx", "Vorlage 3 · Produkt-Spezifikationsblatt", "Kapitel 3 und 12 · Deutsch/Englisch", "DOCX"],
+    ["Vorlage_04_Musterbestellung.docx", "Vorlage 4 · Musterbestellung", "Kapitel 3 · Deutsch/Englisch", "DOCX"],
+    ["Vorlage_05_Einkaufsbestellung.docx", "Vorlage 5 · Einkaufsbestellung (Purchase Order)", "Kapitel 5 · Deutsch/Englisch", "DOCX"],
+    ["Vorlage_15_Qualitaetskontrollformular.docx", "Vorlage 15 · Qualitätskontrollformular", "Kapitel 18 · Deutsch/Englisch", "DOCX"],
+    ["Vorlage_16_Reklamation.docx", "Vorlage 16 · Reklamation", "Kapitel 18 · Deutsch/Englisch", "DOCX"],
+    ["Checkliste_1_Lieferantenpruefung.pdf", "Checkliste 1 · Lieferantenprüfung", "Vorlage 1 · Kapitel 4", "PDF"],
+    ["Checkliste_2_Bestell_und_Zahlungsfreigabe.pdf", "Checkliste 2 · Bestell- und Zahlungsfreigabe", "Vorlagen 7 und 8 · Kapitel 5 und 6", "PDF"],
+    ["Checkliste_3_Versandunterlagen.pdf", "Checkliste 3 · Versandunterlagen", "Vorlage 10 · Kapitel 8 und 9", "PDF"],
+    ["Checkliste_4_Zollvorbereitung.pdf", "Checkliste 4 · Zollvorbereitung", "Vorlage 11 · Kapitel 9 und 10", "PDF"],
+    ["Checkliste_5_Produkt_Compliance.pdf", "Checkliste 5 · Produkt-Compliance", "Vorlage 12 · Kapitel 12 bis 15", "PDF"],
+    ["Checkliste_6_Letzte_Pruefung_vor_dem_ersten_Verkauf.pdf", "Checkliste 6 · Letzte Prüfung vor dem ersten Verkauf", "Vorlage 20 · Kapitel 16 und 17", "PDF"],
+    ["00_Download_Uebersicht.pdf", "Übersicht aller 20 Vorlagen", "Kapitel 22", "PDF"]
+  ],
+  bandH: "Sie verkaufen bald in der EU?",
+  bandLead: "Lexora Digital erstellt DSGVO-konforme Websites und Online-Shops, prüft Cookie-Banner und Rechtstexte technisch und übersetzt Produkt- und Vertragstexte in fünf Sprachen.",
+  bandCta: "Kontakt aufnehmen",
+  bandAlt: "Compliance-Kits",
+  disclaimer: "Die Vorlagen und Berechnungen sind Arbeitsmittel und ersetzen keine Rechts-, Steuer- oder Zollberatung. Zollsätze, Gebühren und Vorschriften ändern sich – prüfen Sie vor jeder Bestellung den aktuellen Stand."
+};
+
 export function bookPage(t, key, sizes) {
   const b = BOOKS[key];
   const crumbs = [[path(t, "home"), t.ui.home], [null, b.label]];
@@ -129,7 +173,7 @@ export function bookPage(t, key, sizes) {
     pageHero({ label: b.label, glyph: "§", h1: b.h1, lead: b.lead, crumbs,
       extra: `<div class="hero-cta rise d4"><a class="btn btn-lime" href="${zipHref}" download>${icon("download", 16, 2)}<span>${esc(b.zipCta)}</span></a></div><p class="small dim rise d4">${b.fileType || "ZIP"} · ${kb(sizes[b.zip] || 0)}</p>` }),
     b.chapters.length ? sec(`${head({ h2: b.listH, lead: b.listLead, id: "b1" })}
-      <ul class="kit-others reveal">${b.chapters.map(([file, title, sub]) => `<li><a class="link" href="${b.dir}${file}" download>${icon("download", 15, 1.8)} ${esc(title)}</a><span class="small dim">${esc(sub)} · XLSX · ${kb(sizes[file] || 0)}</span></li>`).join("")}</ul>`, "rule", "b1") : "",
+      <ul class="kit-others reveal">${b.chapters.map(([file, title, sub, type]) => `<li><a class="link" href="${b.dir}${file}" download>${icon("download", 15, 1.8)} ${esc(title)}</a><span class="small dim">${esc(sub)} · ${type || "XLSX"} · ${kb(sizes[file] || 0)}</span></li>`).join("")}</ul>`, "rule", "b1") : "",
     sec(`${head({ h2: b.insideH, id: "b2" })}
       <ul class="kit-inside reveal">${b.inside.map((l) => `<li>${icon("check", 16, 2)}<span>${fmt(l)}</span></li>`).join("")}</ul>`, "rule", "b2"),
     band({ h2: b.bandH, lead: b.bandLead, actions: [{ href: path(t, "contact"), label: b.bandCta, primary: true }, { href: path(t, "shop"), label: b.bandAlt }] }),
