@@ -5,55 +5,64 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio · Lexora Digital</title>
-<meta name="description" content="Website designs by Lexora Digital for salons, clinics, massage studios, trades and shops.">
+<meta name="description" content="Websites designed and built by Lexora Digital. Open each one and scroll through the full site.">
 <link rel="icon" href="/assets/img/lexora-logo-512.png">
 <style>
-:root{--bg:#07090a;--card:#101413;--line:#1f2624;--ink:#eef3ef;--mute:#9aa6a0;--lime:#b6f23a}
+:root{--bg:#07090a;--card:#0f1312;--line:#1f2624;--ink:#eef3ef;--mute:#9aa6a0;--lime:#b6f23a}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-header{padding:24px 0;border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:18px}
 .brand img{width:30px;height:30px}
 .brand b{color:var(--lime)}
 .tag{font-size:12px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
-.intro{padding:68px 0 36px}
+.intro{padding:64px 0 28px}
 .eyebrow{color:var(--lime);font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
-h1{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.02em;max-width:860px}
-.intro p{color:var(--mute);font-size:18px;max-width:680px;margin-top:20px}
-.stats{display:flex;gap:36px;margin-top:32px;flex-wrap:wrap}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.02em;max-width:880px}
+.intro p{color:var(--mute);font-size:18px;max-width:700px;margin-top:20px}
+.stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
 .stats div{font-size:13px;color:var(--mute)}
 .stats b{display:block;font-size:30px;color:var(--ink);letter-spacing:-.02em}
-.filters{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 28px;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);z-index:5}
-.filters button{font:inherit;font-size:14px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:.2s}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 18px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);margin-bottom:8px}
+.filters button{font:inherit;font-size:14px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;transition:.2s}
 .filters button:hover{color:var(--ink);border-color:#3a4642}
 .filters button.on{background:var(--lime);color:#07090a;border-color:var(--lime);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:72px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,border-color .35s ease}
-.card:hover{transform:translateY(-6px);border-color:var(--lime)}
-.card.hide{display:none}
-.shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#000}
+.group{padding-top:40px}
+.group>h2{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);font-weight:600;margin-bottom:4px}
+.group>p{color:var(--mute);font-size:15px;margin-bottom:8px}
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start}
+.proj.hide{display:none}
+.shot{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;aspect-ratio:16/10}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s ease}
-.card:hover .shot img{transform:scale(1.04)}
-.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
-.body h2{font-size:22px;letter-spacing:-.01em;line-height:1.2}
-.loc{font-size:13px;color:var(--mute)}
-.body p{color:#c4cdc8;font-size:15px;flex:1}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
-.go{color:var(--lime);font-weight:600;font-size:15px;margin-right:6px}
-.go::after{content:" →"}
-.v{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--mute);transition:.2s}
-.v:hover{border-color:var(--lime);color:var(--ink)}
-.cta{border-top:1px solid var(--line);padding:56px 0 64px;text-align:center}
+.shot:hover img{transform:scale(1.03)}
+.shot span{position:absolute;left:14px;bottom:14px;background:rgba(7,9,10,.82);color:var(--ink);font-size:12px;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.meta{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.info h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.015em;line-height:1.15;margin:6px 0 2px}
+.loc{font-size:14px;color:var(--mute)}
+.desc{color:#cfd7d2;font-size:16px;margin:14px 0 18px}
+.row{display:grid;grid-template-columns:92px 1fr;gap:12px;font-size:14px;padding:10px 0;border-top:1px solid var(--line)}
+.row dt{color:var(--mute)}
+.pal{display:flex;flex-wrap:wrap;gap:10px}
+.sw{display:flex;align-items:center;gap:6px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mute)}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:inline-block}
+.feats{display:flex;flex-wrap:wrap;gap:6px}
+.feats span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#c4cdc8}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.open{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#07090a;font-weight:700;padding:12px 22px;border-radius:999px;font-size:15px}
+.open::after{content:"↗"}
+.alt{font-size:14px;border:1px solid #33403c;border-radius:999px;padding:10px 16px;color:var(--ink);transition:.2s}
+.alt:hover{border-color:var(--lime)}
+.alt small{color:var(--mute);margin-left:4px}
+.cta{padding:64px 0 72px;text-align:center}
 .cta h3{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
 .cta p{color:var(--mute);margin-bottom:24px}
 .btn{display:inline-block;background:var(--lime);color:#07090a;font-weight:700;padding:14px 26px;border-radius:999px}
-@media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.grid{grid-template-columns:1fr}.intro{padding:48px 0 28px}.tag{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:860px){.proj{grid-template-columns:1fr;gap:20px}.tag{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -65,17 +74,18 @@ h1{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.02em;max-wid
 <main class="wrap">
   <section class="intro">
     <div class="eyebrow">Portfolio</div>
-    <h1>Websites we've designed for real businesses.</h1>
-    <p>Salons, clinics, massage studios, trades and shops in Ireland, the UK, the Netherlands, the US and Australia. Every site is custom-designed, mobile-first, fast and built with GDPR in mind. Tap any project to open the full website.</p>
+    <h1>Websites we've designed and built.</h1>
+    <p>Every project below is a real, working website. Press <b style="color:var(--ink)">Open website</b> to scroll through the full site, on your phone or computer. Each one has its own colours, fonts and structure, made for that business.</p>
     <div class="stats">
-      <div><b id="n-biz">21</b>businesses</div>
-      <div><b id="n-des">33</b>designs</div>
+      <div><b id="n-biz">0</b>projects</div>
+      <div><b id="n-des">0</b>designs</div>
       <div><b>5</b>countries</div>
     </div>
   </section>
 
   <nav class="filters" id="filters">
     <button class="on" data-f="all">All</button>
+    <button data-f="work">Featured work</button>
     <button data-f="beauty">Beauty &amp; hair</button>
     <button data-f="massage">Massage &amp; wellness</button>
     <button data-f="health">Clinics</button>
@@ -83,7 +93,7 @@ h1{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.02em;max-wid
     <button data-f="shops">Shops &amp; cafés</button>
   </nav>
 
-  <section class="grid" id="grid"></section>
+  <div id="list"></div>
 </main>
 
 <section class="cta"><div class="wrap">
@@ -93,47 +103,156 @@ h1{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.02em;max-wid
 </div></section>
 
 <script>
-var P=[
- {c:'beauty',n:"About Your Beauty",l:"Nail studio · Dublin 1, Ireland",d:"Bold pink and black with a moving treatment ticker, for a nail studio on Foley Street.",s:"about-your-beauty",v:[]},
- {c:'beauty',n:"DL Hair Salon",l:"Hair salon · Dublin 1, Ireland",d:"Warm, elegant salon site with WhatsApp booking. Three different design directions.",s:"dl-hair-salon",v:[["Version 2","dl-hair-salon-v2"],["Version 3","dl-hair-salon-v3"]]},
- {c:'beauty',n:"Grazielle D'Carvalho",l:"Hair extensions · Dublin 8, Ireland",d:"Luxury black and gold, in English and Spanish, with a light and a dark theme.",s:"grazielle-dcarvalho",v:[["Dark theme","grazielle-dcarvalho/dark"]]},
- {c:'beauty',n:"The Mask Bar",l:"Health & beauty · Dublin 5, Ireland",d:"Soft blush and plum with a video header. Calm, and made for booking a moment to pause.",s:"the-mask-bar",v:[]},
- {c:'beauty',n:"Skin Shed by FMZ",l:"Skin care clinic · Co. Kildare, Ireland",d:"Clean clinical teal built around the owner, with signature packages and real results.",s:"skin-shed-v3",i:"skin-shed",v:[["Version 1","skin-shed"],["Version 2","skin-shed-v2"]]},
- {c:'beauty',n:"Beauty by Rachel",l:"Beauty studio · Port Douglas, Australia",d:"A relaxed tropical feel with soft serif type. Comes in two colourways.",s:"beauty-by-rachel",v:[["Taupe","beauty-by-rachel/taupe"]]},
- {c:'beauty',n:"Dorset Street Barbershop",l:"Barbershop · Dublin 1, Ireland",d:"Gritty, high-contrast barber style with a video header and walk-in hours.",s:"dorset-street-barbershop",v:[]},
- {c:'massage',n:"Asian Massage",l:"Massage studio · Dublin 2, Ireland",d:"Light and calm, with a clear price list and call-to-book buttons.",s:"asian-massage-fitzwilliam",v:[]},
- {c:'massage',n:"B&S Therapy",l:"Massage therapy · Dublin 6, Ireland",d:"Soft cream and bronze with a lotus emblem, for a studio in Rathmines.",s:"bs-therapy",v:[]},
- {c:'massage',n:"Element Studio Massage",l:"Massage studio · Dublin 2, Ireland",d:"Editorial serif type and a quiet palette. Release, recharge, unplug.",s:"element-studio-massage",v:[]},
- {c:'massage',n:"Hands of Nature",l:"Holistic massage · Donabate, Ireland",d:"Earthy greens and nature video for a holistic therapist.",s:"hands-of-nature",v:[]},
- {c:'massage',n:"Liliana Massage Therapy",l:"Sport massage · Dublin 15, Ireland",d:"Energetic purple for a sport and recovery massage therapist.",s:"liliana-massage-therapy",v:[]},
- {c:'massage',n:"Lotus Massage",l:"Massage studio · Dublin 6W, Ireland",d:"Wine and gold with a spa feel, a room tour and a photo gallery.",s:"lotus-massage",v:[]},
- {c:'massage',n:"Boyne Body Clinic",l:"Therapy clinic · Drogheda, Ireland",d:"Warm, human and full of gentle motion, with an animated logo intro. Three versions.",s:"boyne-body-clinic-v3",i:"boyne-body-clinic",v:[["Version 1","boyne-body-clinic"],["Version 2","boyne-body-clinic-v2"]]},
- {c:'massage',n:"Conscious Journey Center",l:"Retreats & courses · Zaandam, Netherlands",d:"A spiritual Dutch-language site with events, an academy and a mycelium hero video.",s:"conscious-journey-center",v:[]},
- {c:'health',n:"Riverpoint Specialist Dental",l:"Dental clinic · Limerick, Ireland",d:"A trustworthy redesign concept with treatments, team and patient info.",s:"riverpoint",v:[]},
- {c:'trades',n:"O'Reilly Motors",l:"Crash repair · Dublin 1, Ireland",d:"Loud and confident red and black for a body shop. Two versions.",s:"oreilly-motors",v:[["Version 2","oreilly-motors-2"]]},
- {c:'trades',n:"Prestige MS Construction",l:"Construction & maintenance · PA, DE, NJ, USA",d:"Quote form, WhatsApp chat and every service. Three colour versions.",s:"prestige-ms-construction",v:[["Version 2","prestige-ms-construction-v2"],["Version 3","prestige-ms-construction-v3"]]},
- {c:'trades',n:"Alterations by Jillian",l:"Dressmaking & alterations · Glasgow, UK",d:"Classic and refined, with bridal fittings front and centre. Two versions.",s:"alterations-by-jillian",v:[["Version 2","alterations-by-jillian-v2"]]},
- {c:'shops',n:"Barber Supply Shop",l:"Online shop · retail & wholesale",d:"A full web shop with product catalogue, cart and wholesale access.",s:"barber-supply",v:[]},
- {c:'shops',n:"Cushy Coffee",l:"Café · Clontarf, Dublin 3, Ireland",d:"Bright and playful, with the neon sign front and centre and the menu a tap away.",s:"cushy",v:[]}
+var G=[
+ {k:'work',t:'Featured work',p:'Full websites live for organisations and companies.'},
+ {k:'beauty',t:'Beauty & hair',p:'Nail studios, hair salons, skin clinics and barbers.'},
+ {k:'massage',t:'Massage & wellness',p:'Massage studios, therapists and wellbeing centres.'},
+ {k:'health',t:'Clinics',p:'Healthcare websites built for trust.'},
+ {k:'trades',t:'Trades & services',p:'Garages, builders and tailors.'},
+ {k:'shops',t:'Shops & cafés',p:'Online shops and local food spots.'}
 ];
-var cats={beauty:"Beauty & hair",massage:"Massage & wellness",health:"Clinic",trades:"Trades & services",shops:"Shops & cafés"};
-function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-var g=document.getElementById('grid'),h='',des=0;
-P.forEach(function(p){
-  var u='../'+p.s+'/';des+=1+p.v.length;
-  var vs=p.v.map(function(v){return '<a class="v" href="../'+v[1]+'/">'+esc(v[0])+'</a>'}).join('');
-  h+='<article class="card" data-c="'+p.c+'"><a class="shot" href="'+u+'"><img loading="lazy" src="assets/'+(p.i||p.s)+'.webp" alt="'+esc(p.n)+' website"></a>'+
-     '<div class="body"><span class="cat">'+cats[p.c]+'</span><h2>'+esc(p.n)+'</h2><div class="loc">'+esc(p.l)+'</div><p>'+esc(p.d)+'</p>'+
-     '<div class="links"><a class="go" href="'+u+'">View website</a>'+vs+'</div></div></article>';
+/* n name, l location, d description, c colours, f fonts, h highlights, u url (relative to /preview/ unless http), i image, v other versions [label, url, note] */
+var P=[
+ {g:'work',n:"EqualFaith Europe",l:"Legal research NGO · Europe",u:"https://equalfaitheurope.org/",i:"equalfaith-europe",
+  d:"A serious, editorial multi-page website for a civil-society initiative on EU anti-discrimination law. Built so long legal work is easy to find, read and cite, and so it looks credible to regulators and the press at first glance.",
+  c:["#161B2E","#F3F4EF","#C9A15C","#8B3A3A","#232A45"],f:"Libre Caslon Text (headings), IBM Plex Sans (text), IBM Plex Mono (references)",
+  h:["Publications library","Legal filings with status","Articles","Book page","Transparency & governance","Donation page"]},
+ {g:'work',n:"Production Hub",l:"Production agency · London, UK",u:"production-hub",i:"production-hub",
+  d:"A bold, cinematic one-page site for a full-service production agency. Ten services, from video and podcasts to web and marketing, presented as one confident offer. It moves like a showreel.",
+  c:["#0A0A0B","#C8102E","#1C3FAE","#012169","#F2F1EE"],f:"Archivo (headlines), Inter (text)",
+  h:["Studio portrait hero","Key figures","10-service grid","Why choose us","Project process","Enquiry form"]},
+ {g:'work',n:"VisaBridge",l:"Visa & relocation service · Europe & Asia",u:"visabridge",i:"visabridge",
+  d:"A clear, reassuring website that turns a stressful visa question into one simple request. Plain language, a five-step process and a visible fixed-price promise before any commitment.",
+  c:["#0B2A55","#0B5CAD","#0384A3","#F2F6FB","#FFFFFF"],f:"Clean system sans-serif, for speed and readability",
+  h:["5-step process","Fixed price promise","Countries covered","Request form","WhatsApp shortcut","Privacy, cookies & terms pages"]},
+
+ {g:'beauty',n:"About Your Beauty",l:"Nail studio · Dublin 1, Ireland",u:"about-your-beauty",
+  d:"A bold, glamorous site for a nail studio on Foley Street. Deep black with hot pink, a hand-script logo and a moving ticker of treatments.",
+  c:["#09060A","#E43E8A","#A8245F","#F5B9D3","#D8B57A"],f:"Bodoni Moda (headings), Albert Sans (text), Great Vibes (script)",
+  h:["Hero video","Treatment ticker","Treatments & prices","Gallery","Reviews","Booking form","Map"]},
+ {g:'beauty',n:"DL Hair Salon",l:"Hair salon · Dublin 1, Ireland",u:"dl-hair-salon",
+  d:"Three design directions for one salon. Version 1 is warm ivory, espresso and terracotta with an elegant serif. Version 2 is dark and moody with amber glow. Version 3 is calm and minimal with sage accents.",
+  c:["#F7F1E8","#2B1D16","#B4664A","#E2D3BE","#E8C9B8"],f:"Cormorant Garamond & Jost (v1) · Syne & DM Sans (v2) · Marcellus & Hanken Grotesk (v3)",
+  h:["Hero video","Price list","WhatsApp booking","Client reviews","Find us map"],
+  v:[["Version 2","dl-hair-salon-v2","dark & amber"],["Version 3","dl-hair-salon-v3","calm sage"]]},
+ {g:'beauty',n:"Grazielle D'Carvalho",l:"Hair extensions · Dublin 8, Ireland",u:"grazielle-dcarvalho",
+  d:"A luxury site for a hair-extensions artist with 28+ years of experience, in English and Spanish. Black, ivory and gold, built around the owner herself. Comes in a light and a dark theme.",
+  c:["#14100C","#C9A24A","#F7F1E8","#2B1D16","#E2D3BE"],f:"Cormorant Garamond (headings), Jost (text)",
+  h:["English / Spanish","Meet the owner","Shade matching","Creative studio (makeup)","4-step process","WhatsApp booking"],
+  v:[["Dark theme","grazielle-dcarvalho/dark",""]]},
+ {g:'beauty',n:"The Mask Bar",l:"Health & beauty shop · Dublin 5, Ireland",u:"the-mask-bar",
+  d:"Soft blush, ivory and deep plum with a calm video header. The site sells a feeling: fifteen minutes, one mask, a moment to pause.",
+  c:["#FAF6F0","#E8C7CC","#B77D8C","#35252F","#7A1D3D"],f:"Cormorant Garamond (headings), Jost (text)",
+  h:["Hero video","Skincare rituals","Products to take home","Booking via WhatsApp","Visit us"]},
+ {g:'beauty',n:"Skin Shed by FMZ",l:"Skin care clinic · Co. Kildare, Ireland",u:"skin-shed-v3",i:"skin-shed",
+  d:"A clinical but warm site built around the owner, in deep teal with a wine accent. Three versions with different structure and motion: product focus, results gallery, and signature packages.",
+  c:["#025053","#10262A","#F6F1EA","#8A3B4A","#B9D3D1"],f:"Cinzel (logo), Cormorant Garamond (headings), Inter (text)",
+  h:["Owner introduction","Dermalogica PRO","Signature packages","Skin check guide","3-step treatment","Book a consultation"],
+  v:[["Version 1","skin-shed","video & products"],["Version 2","skin-shed-v2","results gallery"]]},
+ {g:'beauty',n:"Beauty by Rachel",l:"Beauty studio · Port Douglas, Australia",u:"beauty-by-rachel",
+  d:"A relaxed, tropical-calm studio site with soft serif type. Warm clay tones in the main version and a cooler taupe colourway.",
+  c:["#FAF7F2","#A65F45","#CDBBA4","#2E241E","#C9A57A"],f:"Cormorant Garamond (headings), Jost (text)",
+  h:["Hero video","Skin, brows, hands & feet","Brow before & after","Meet Rachel","Appointment request form"],
+  v:[["Taupe colourway","beauty-by-rachel/taupe",""]]},
+ {g:'beauty',n:"Dorset Street Barbershop",l:"Barbershop · Dublin 1, Ireland",u:"dorset-street-barbershop",
+  d:"A sharp, high-contrast barber site with a video header: black, gold and red, with a classic Bodoni headline. Built for walk-ins near the Rotunda.",
+  c:["#000000","#C49A3F","#D7262C","#FBF9F4","#16130F"],f:"Bodoni Moda (headings), Hanken Grotesk (text)",
+  h:["Hero video","Clear price list","Haircut gallery","Opening hours","Instagram link","WhatsApp booking"]},
+
+ {g:'massage',n:"Asian Massage",l:"Massage studio · Fitzwilliam St, Dublin 2, Ireland",u:"asian-massage-fitzwilliam",
+  d:"Light and airy in forest and sage green with soft daylight photos. Calm and clean for a city-centre studio, with a guide to pressure points.",
+  c:["#1D352E","#2F5D4B","#8FAE9A","#F8F6F0","#C8A779"],f:"Newsreader (headings), DM Sans (text)",
+  h:["Hero video","Pressure-point guide","Two sessions, clear prices","Gallery","Call to book","Map"]},
+ {g:'massage',n:"B&S Therapy",l:"Massage therapy · Rathmines, Dublin 6, Ireland",u:"bs-therapy",
+  d:"Cream, sand and bronze with a golden lotus emblem. A warm, quiet site that speaks to tired people who need to switch off.",
+  c:["#FAF8F3","#EBE3D0","#D6C0A0","#8A5A2B","#1D1E24"],f:"Cormorant Garamond (headings), Inter (text)",
+  h:["Treatments & prices","Time options","Gallery","Reviews","Booking form","Directions"]},
+ {g:'massage',n:"Element Studio Massage",l:"Massage studio · Dublin 2, Ireland",u:"element-studio-massage",
+  d:"Editorial and earthy: warm paper tones with a rust accent and large serif headlines. Release, recharge, unplug.",
+  c:["#F8F4EE","#E6DCCB","#7D3E27","#ECC3AA","#1F1815"],f:"Cormorant Garamond (headings), Inter (text)",
+  h:["Hero video","Choose your treatment","Prices","Booking form","WhatsApp","Map"]},
+ {g:'massage',n:"Hands of Nature",l:"Holistic massage · Donabate, Co. Dublin, Ireland",u:"hands-of-nature",
+  d:"Earthy sage, cream and bark brown with nature video. A gentle site for a holistic therapist who works in the studio and at home.",
+  c:["#F5F0E6","#7F8C6B","#B7BFA5","#2E3828","#7B4F2E"],f:"Cormorant (headings) with a clean sans-serif",
+  h:["Nature hero video","Treatments","Breathing exercise","Studio or home visits","About the therapist","Client stories"]},
+ {g:'massage',n:"Liliana Massage Therapy",l:"Sport massage · Clonsilla, Dublin 15, Ireland",u:"liliana-massage-therapy",
+  d:"Bright white with violet and lilac, plus a touch of leaf green. Energetic and clear, for runners, players and anyone who trains.",
+  c:["#FFFFFF","#8A52A0","#4B1452","#CFB3E3","#6A7D38"],f:"Instrument Serif (headings), Inter & Sora (text)",
+  h:["Sport & recovery focus","Treatments","The room","Who it's for","Book a session"]},
+ {g:'massage',n:"Lotus Massage",l:"Massage studio · Harold's Cross, Dublin 6W, Ireland",u:"lotus-massage",
+  d:"Deep green-black, cream and rose with lotus details. A spa feel with a room tour and a photo gallery.",
+  c:["#141A17","#F4EDE2","#9C3A62","#E8A0B6","#D8D1C2"],f:"Cormorant Garamond (headings), Jost (text)",
+  h:["Hero video","Two sessions, clear prices","Room tour","Gallery","Find us"]},
+ {g:'massage',n:"Boyne Body Clinic",l:"Therapy clinic · Drogheda, Co. Louth, Ireland",u:"boyne-body-clinic-v3",i:"boyne-body-clinic",
+  d:"Warm, human and full of gentle motion, for people in pain. Version 3 is plum and wine with an animated logo intro. Version 1 is a warm evening mood, Version 2 a light morning feel.",
+  c:["#1B1020","#86164A","#E3B6D0","#F4EAEC","#DECDD4"],f:"Cormorant Garamond (v3) · Newsreader (v1) · Manrope (v2)",
+  h:["Animated logo intro","Hero video","Story-led sections","First visit explained","Contact form","Map"],
+  v:[["Version 1","boyne-body-clinic","warm evening"],["Version 2","boyne-body-clinic-v2","morning light"]]},
+ {g:'massage',n:"Conscious Journey Center",l:"Ceremonies & courses · Zaandam, Netherlands",u:"conscious-journey-center",
+  d:"A spiritual Dutch-language site with a mycelium hero video, deep forest black and soft gold. Events, an online academy and webinars, all leading to the member platform.",
+  c:["#0C1410","#E6C47E","#F7DDA2","#F5EEE2","#CBBFA9"],f:"Cormorant Garamond (headings), Jost (text)",
+  h:["Dutch language","Mycelium hero video","Four paths","Breathing moment","Events & webinars","Testimonials"]},
+
+ {g:'health',n:"Riverpoint Specialist Dental",l:"Dental clinic · Limerick, Ireland",u:"riverpoint",
+  d:"A trustworthy redesign concept in navy, steel and ice blue. Patients find the right specialist fast and request an appointment in under a minute.",
+  c:["#021024","#052659","#5483B3","#C1E8FF","#F4F9FE"],f:"Fraunces (headings), Figtree (text)",
+  h:["Specialist finder","Treatments","Meet the team","For referring dentists","Appointment request","Map"]},
+
+ {g:'trades',n:"O'Reilly Motors",l:"Crash repair · Dublin 1, Ireland",u:"oreilly-motors",
+  d:"Loud and confident: black with signal red and heavy condensed type. Version 2 is a gunmetal and steel take on the same garage.",
+  c:["#0A0A0B","#E1262D","#1B1C20","#F4F2EE","#B3141B"],f:"Barlow Condensed (headlines), Barlow (text) · v2: Big Shoulders & Archivo",
+  h:["Services","Before & after work","4-step repair process","Inside the shop","Send photos for a quote"],
+  v:[["Version 2","oreilly-motors-2","gunmetal & steel"]]},
+ {g:'trades',n:"Prestige MS Construction",l:"Construction & maintenance · PA, DE & NJ, USA",u:"prestige-ms-construction",
+  d:"Built from the company's flyer: deep purple and gold with heavy Anton headlines. Every service is clickable, with a quote form and WhatsApp chat. Two calmer versions in charcoal & gold and light.",
+  c:["#0A0619","#5B2A9E","#8E4FE0","#F2B632","#FFFFFF"],f:"Anton (headlines), Barlow (text), Kaushan Script (accent)",
+  h:["15+ services","Why choose us","How it works","Request a quote","WhatsApp chat","FAQ"],
+  v:[["Version 2","prestige-ms-construction-v2","charcoal & gold"],["Version 3","prestige-ms-construction-v3","light"]]},
+ {g:'trades',n:"Alterations by Jillian",l:"Dressmaking & alterations · Glasgow, UK",u:"alterations-by-jillian",
+  d:"Classic and refined, with plum and deep green on warm paper. Bridal fittings come first. Version 2 is lighter and more minimal.",
+  c:["#F7F4EF","#7B4B6B","#2E4A3F","#1E2A28","#E8D9E2"],f:"Cormorant Garamond & Jost (v1) · Playfair Display & Manrope (v2)",
+  h:["Hero video","35 years of experience","Services","Bridal fittings","Opening hours","Map"],
+  v:[["Version 2","alterations-by-jillian-v2","light & minimal"]]},
+
+ {g:'shops',n:"Barber Supply Shop",l:"Online shop · retail & wholesale",u:"barber-supply",
+  d:"A complete web shop for barbering products: charcoal, warm paper and brass. Retail customers buy directly; salons apply for a wholesale account with their own prices.",
+  c:["#16181B","#F4F1EC","#B8893E","#D4A757","#1F7A4D"],f:"Oswald (headlines), Inter (text)",
+  h:["Product catalogue","Cart & checkout","Wholesale accounts","Own-label products","Order history","Reorder"]},
+ {g:'shops',n:"Cushy Coffee",l:"Café · Clontarf, Dublin 3, Ireland",u:"cushy",
+  d:"Bright and playful, with the café's yellow neon sign front and centre. The menu of toasties, coffee and açaí bowls is a tap away.",
+  c:["#060606","#FFD60A","#EEF0EF","#F7F8F7","#151616"],f:"Bricolage Grotesque (headlines), Figtree (text), DM Mono (details)",
+  h:["Neon hero","Toasties","Coffee","Açaí bowls","Find us"]}
+];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function link(u){return /^http/.test(u)?u:'../'+u+'/'}
+var L=document.getElementById('list'),h='',des=0;
+G.forEach(function(g){
+  var items=P.filter(function(p){return p.g===g.k});
+  h+='<section class="group" data-g="'+g.k+'"><h2>'+esc(g.t)+'</h2><p>'+esc(g.p)+'</p>';
+  items.forEach(function(p){
+    var u=link(p.u),ext=/^http/.test(p.u)?' target="_blank" rel="noopener"':'',v=p.v||[];des+=1+v.length;
+    var pal=p.c.map(function(c){return '<span class="sw"><i style="background:'+c+'"></i>'+c+'</span>'}).join('');
+    var ft=p.h.map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
+    var alts=v.map(function(x){return '<a class="alt" href="'+link(x[1])+'">'+esc(x[0])+(x[2]?'<small>· '+esc(x[2])+'</small>':'')+'</a>'}).join('');
+    h+='<article class="proj"><a class="shot" href="'+u+'"'+ext+'><img loading="lazy" src="assets/'+(p.i||p.u)+'.webp" alt="First screen of the '+esc(p.n)+' website"><span>First screen · open to scroll the full site</span></a>'+
+      '<div class="info"><div class="meta">'+esc(g.t)+'</div><h3>'+esc(p.n)+'</h3><div class="loc">'+esc(p.l)+'</div>'+
+      '<p class="desc">'+esc(p.d)+'</p><dl>'+
+      '<div class="row"><dt>Colours</dt><dd class="pal">'+pal+'</dd></div>'+
+      '<div class="row"><dt>Fonts</dt><dd>'+esc(p.f)+'</dd></div>'+
+      '<div class="row"><dt>On the page</dt><dd class="feats">'+ft+'</dd></div></dl>'+
+      '<div class="btns"><a class="open" href="'+u+'"'+ext+'>Open website</a>'+alts+'</div></div></article>';
+  });
+  h+='</section>';
 });
-g.innerHTML=h;
+L.innerHTML=h;
 document.getElementById('n-biz').textContent=P.length;
 document.getElementById('n-des').textContent=des;
 document.getElementById('filters').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
   [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
   var f=b.dataset.f;
-  [].forEach.call(g.children,function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f)});
+  [].forEach.call(L.children,function(s){s.style.display=(f==='all'||s.dataset.g===f)?'':'none'});
+  window.scrollTo({top:document.getElementById('filters').offsetTop,behavior:'smooth'});
 });
 </script>
 </body>
