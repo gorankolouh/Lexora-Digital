@@ -354,7 +354,7 @@ export function shopLd(t) {
       }
     })).concat(BOOKS.map((x, i) => ({
       "@type": "ListItem", position: SHOP.length + SHOP_NEW.length + i + 1,
-      item: { "@type": "Book", name: p.books.items[x.key].t, author: { "@type": "Person", name: FOUNDER.name }, bookFormat: "https://schema.org/Paperback", inLanguage: x.key, publisher: { "@type": "Organization", name: "Lexora Digital" }, url: bookUrl(x, t.lang) }
+      item: { "@type": "Book", name: p.books.items[x.key].t, author: { "@type": "Person", name: FOUNDER.name }, bookFormat: "https://schema.org/Paperback", inLanguage: x.lang || x.key, publisher: { "@type": "Organization", name: "Lexora Digital" }, url: bookUrl(x, t.lang) }
     })))
   };
 }
