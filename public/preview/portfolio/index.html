@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Lexora Digital</title>
+<meta name="description" content="Website designs by Lexora Digital for salons, clinics, massage studios, trades and shops.">
+<link rel="icon" href="/assets/img/lexora-logo-512.png">
+<style>
+:root{--bg:#07090a;--card:#101413;--line:#1f2624;--ink:#eef3ef;--mute:#9aa6a0;--lime:#b6f23a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:18px}
+.brand img{width:30px;height:30px}
+.brand b{color:var(--lime)}
+.tag{font-size:12px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.intro{padding:68px 0 36px}
+.eyebrow{color:var(--lime);font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.02em;max-width:860px}
+.intro p{color:var(--mute);font-size:18px;max-width:680px;margin-top:20px}
+.stats{display:flex;gap:36px;margin-top:32px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:30px;color:var(--ink);letter-spacing:-.02em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 28px;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);z-index:5}
+.filters button{font:inherit;font-size:14px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--ink);border-color:#3a4642}
+.filters button.on{background:var(--lime);color:#07090a;border-color:var(--lime);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:72px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,border-color .35s ease}
+.card:hover{transform:translateY(-6px);border-color:var(--lime)}
+.card.hide{display:none}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s ease}
+.card:hover .shot img{transform:scale(1.04)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.body h2{font-size:22px;letter-spacing:-.01em;line-height:1.2}
+.loc{font-size:13px;color:var(--mute)}
+.body p{color:#c4cdc8;font-size:15px;flex:1}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.go{color:var(--lime);font-weight:600;font-size:15px;margin-right:6px}
+.go::after{content:" →"}
+.v{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--mute);transition:.2s}
+.v:hover{border-color:var(--lime);color:var(--ink)}
+.cta{border-top:1px solid var(--line);padding:56px 0 64px;text-align:center}
+.cta h3{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+.cta p{color:var(--mute);margin-bottom:24px}
+.btn{display:inline-block;background:var(--lime);color:#07090a;font-weight:700;padding:14px 26px;border-radius:999px}
+@media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.intro{padding:48px 0 28px}.tag{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://lexoradigital.com/en/"><img src="/assets/img/lexora-logo-512.png" alt="">Lexora <b>Digital</b></a>
+  <span class="tag">Web • Law • Language • Design</span>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="eyebrow">Portfolio</div>
+    <h1>Websites we've designed for real businesses.</h1>
+    <p>Salons, clinics, massage studios, trades and shops in Ireland, the UK, the Netherlands, the US and Australia. Every site is custom-designed, mobile-first, fast and built with GDPR in mind. Tap any project to open the full website.</p>
+    <div class="stats">
+      <div><b id="n-biz">21</b>businesses</div>
+      <div><b id="n-des">33</b>designs</div>
+      <div><b>5</b>countries</div>
+    </div>
+  </section>
+
+  <nav class="filters" id="filters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="beauty">Beauty &amp; hair</button>
+    <button data-f="massage">Massage &amp; wellness</button>
+    <button data-f="health">Clinics</button>
+    <button data-f="trades">Trades &amp; services</button>
+    <button data-f="shops">Shops &amp; cafés</button>
+  </nav>
+
+  <section class="grid" id="grid"></section>
+</main>
+
+<section class="cta"><div class="wrap">
+  <h3>Want a website like these for your business?</h3>
+  <p>We'll make you a free preview first. You only pay once you're happy and it's live.</p>
+  <a class="btn" href="https://lexoradigital.com/en/contact/">Talk to Lexora Digital</a>
+</div></section>
+
+<script>
+var P=[
+ {c:'beauty',n:"About Your Beauty",l:"Nail studio · Dublin 1, Ireland",d:"Bold pink and black with a moving treatment ticker, for a nail studio on Foley Street.",s:"about-your-beauty",v:[]},
+ {c:'beauty',n:"DL Hair Salon",l:"Hair salon · Dublin 1, Ireland",d:"Warm, elegant salon site with WhatsApp booking. Three different design directions.",s:"dl-hair-salon",v:[["Version 2","dl-hair-salon-v2"],["Version 3","dl-hair-salon-v3"]]},
+ {c:'beauty',n:"Grazielle D'Carvalho",l:"Hair extensions · Dublin 8, Ireland",d:"Luxury black and gold, in English and Spanish, with a light and a dark theme.",s:"grazielle-dcarvalho",v:[["Dark theme","grazielle-dcarvalho/dark"]]},
+ {c:'beauty',n:"The Mask Bar",l:"Health & beauty · Dublin 5, Ireland",d:"Soft blush and plum with a video header. Calm, and made for booking a moment to pause.",s:"the-mask-bar",v:[]},
+ {c:'beauty',n:"Skin Shed by FMZ",l:"Skin care clinic · Co. Kildare, Ireland",d:"Clean clinical teal built around the owner, with signature packages and real results.",s:"skin-shed-v3",i:"skin-shed",v:[["Version 1","skin-shed"],["Version 2","skin-shed-v2"]]},
+ {c:'beauty',n:"Beauty by Rachel",l:"Beauty studio · Port Douglas, Australia",d:"A relaxed tropical feel with soft serif type. Comes in two colourways.",s:"beauty-by-rachel",v:[["Taupe","beauty-by-rachel/taupe"]]},
+ {c:'beauty',n:"Dorset Street Barbershop",l:"Barbershop · Dublin 1, Ireland",d:"Gritty, high-contrast barber style with a video header and walk-in hours.",s:"dorset-street-barbershop",v:[]},
+ {c:'massage',n:"Asian Massage",l:"Massage studio · Dublin 2, Ireland",d:"Light and calm, with a clear price list and call-to-book buttons.",s:"asian-massage-fitzwilliam",v:[]},
+ {c:'massage',n:"B&S Therapy",l:"Massage therapy · Dublin 6, Ireland",d:"Soft cream and bronze with a lotus emblem, for a studio in Rathmines.",s:"bs-therapy",v:[]},
+ {c:'massage',n:"Element Studio Massage",l:"Massage studio · Dublin 2, Ireland",d:"Editorial serif type and a quiet palette. Release, recharge, unplug.",s:"element-studio-massage",v:[]},
+ {c:'massage',n:"Hands of Nature",l:"Holistic massage · Donabate, Ireland",d:"Earthy greens and nature video for a holistic therapist.",s:"hands-of-nature",v:[]},
+ {c:'massage',n:"Liliana Massage Therapy",l:"Sport massage · Dublin 15, Ireland",d:"Energetic purple for a sport and recovery massage therapist.",s:"liliana-massage-therapy",v:[]},
+ {c:'massage',n:"Lotus Massage",l:"Massage studio · Dublin 6W, Ireland",d:"Wine and gold with a spa feel, a room tour and a photo gallery.",s:"lotus-massage",v:[]},
+ {c:'massage',n:"Boyne Body Clinic",l:"Therapy clinic · Drogheda, Ireland",d:"Warm, human and full of gentle motion, with an animated logo intro. Three versions.",s:"boyne-body-clinic-v3",i:"boyne-body-clinic",v:[["Version 1","boyne-body-clinic"],["Version 2","boyne-body-clinic-v2"]]},
+ {c:'massage',n:"Conscious Journey Center",l:"Retreats & courses · Zaandam, Netherlands",d:"A spiritual Dutch-language site with events, an academy and a mycelium hero video.",s:"conscious-journey-center",v:[]},
+ {c:'health',n:"Riverpoint Specialist Dental",l:"Dental clinic · Limerick, Ireland",d:"A trustworthy redesign concept with treatments, team and patient info.",s:"riverpoint",v:[]},
+ {c:'trades',n:"O'Reilly Motors",l:"Crash repair · Dublin 1, Ireland",d:"Loud and confident red and black for a body shop. Two versions.",s:"oreilly-motors",v:[["Version 2","oreilly-motors-2"]]},
+ {c:'trades',n:"Prestige MS Construction",l:"Construction & maintenance · PA, DE, NJ, USA",d:"Quote form, WhatsApp chat and every service. Three colour versions.",s:"prestige-ms-construction",v:[["Version 2","prestige-ms-construction-v2"],["Version 3","prestige-ms-construction-v3"]]},
+ {c:'trades',n:"Alterations by Jillian",l:"Dressmaking & alterations · Glasgow, UK",d:"Classic and refined, with bridal fittings front and centre. Two versions.",s:"alterations-by-jillian",v:[["Version 2","alterations-by-jillian-v2"]]},
+ {c:'shops',n:"Barber Supply Shop",l:"Online shop · retail & wholesale",d:"A full web shop with product catalogue, cart and wholesale access.",s:"barber-supply",v:[]},
+ {c:'shops',n:"Cushy Coffee",l:"Café · Clontarf, Dublin 3, Ireland",d:"Bright and playful, with the neon sign front and centre and the menu a tap away.",s:"cushy",v:[]}
+];
+var cats={beauty:"Beauty & hair",massage:"Massage & wellness",health:"Clinic",trades:"Trades & services",shops:"Shops & cafés"};
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var g=document.getElementById('grid'),h='',des=0;
+P.forEach(function(p){
+  var u='../'+p.s+'/';des+=1+p.v.length;
+  var vs=p.v.map(function(v){return '<a class="v" href="../'+v[1]+'/">'+esc(v[0])+'</a>'}).join('');
+  h+='<article class="card" data-c="'+p.c+'"><a class="shot" href="'+u+'"><img loading="lazy" src="assets/'+(p.i||p.s)+'.webp" alt="'+esc(p.n)+' website"></a>'+
+     '<div class="body"><span class="cat">'+cats[p.c]+'</span><h2>'+esc(p.n)+'</h2><div class="loc">'+esc(p.l)+'</div><p>'+esc(p.d)+'</p>'+
+     '<div class="links"><a class="go" href="'+u+'">View website</a>'+vs+'</div></div></article>';
+});
+g.innerHTML=h;
+document.getElementById('n-biz').textContent=P.length;
+document.getElementById('n-des').textContent=des;
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+  var f=b.dataset.f;
+  [].forEach.call(g.children,function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f)});
+});
+</script>
+</body>
+</html>
