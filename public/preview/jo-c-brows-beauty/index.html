@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JO C Brows and Beauty</title>
+<meta name="claude:search" content="One-page website for JO C Brows and Beauty, a semi-permanent makeup, brow and lash salon in Port Talbot, Wales. A full-screen looping video hero with an animated headline, a live open-now badge, scrolling treatment ticker, before-and-after photos that open full size, a recent-work gallery, a visit timeline and a booking section with phone, WhatsApp, Instagram, address and opening hours. Rosewood, blush and burgundy with an elegant serif.">
+<meta name="description" content="Semi-permanent makeup, brows and lashes with Jo in Port Talbot, Wales. Message on WhatsApp or call 07854 559632.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"JO C Brows and Beauty","telephone":"+447854559632","address":{"@type":"PostalAddress","streetAddress":"19 Lingfield Avenue","addressLocality":"Port Talbot","postalCode":"SA12 6NX","addressCountry":"GB"},"hasMap":"https://share.google/47RevpmGBiUh1kR8d","sameAs":["https://www.instagram.com/jocbrowsbeauty/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:30","closes":"15:00"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: full-bleed video hero, rounded sheets sliding up over it, rose-gold strokes and arches as the recurring motif */
+:root{
+  --paper:#FDF9F7; --blush:#F6E9E3; --ink:#3B1D1B; --deep:#2A1211; --rose:#8A4838; --gold:#B36F5C; --soft:#E7C9BD;
+  --rg:linear-gradient(100deg,#C98A76 0%,#E9BBA8 45%,#B36F5C 100%);
+  --display:'Bodoni Moda','Didot','Bodoni 72','Times New Roman',serif;
+  --body:'Jost','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--body);font-weight:400;font-size:1.0625rem;line-height:1.65;-webkit-text-size-adjust:100%;overflow-x:hidden}
+img,video,svg{max-width:100%}
+img{display:block}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--rose)}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.grad{background-image:linear-gradient(100deg,#7A3B2D 0%,#B36F5C 50%,#8A4838 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:.06em}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:var(--paper);font:500 .78rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:rgba(253,249,247,.65)}
+.btn.ghost::before{background:var(--paper)}
+.btn.ghost:hover{color:var(--ink)}
+.js .rv{opacity:0;transform:translateY(34px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;transform-origin:left;transform:scaleX(0);background:var(--rg)}
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,box-shadow .35s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{position:relative;display:block;width:98px;height:61px}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.logo .dark{opacity:0}
+.top .btn{min-height:42px;padding:0 22px;font-size:.7rem;background:rgba(253,249,247,.14);border-color:rgba(253,249,247,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.top.solid{background:rgba(253,249,247,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(138,72,56,.15)}
+.top.solid .logo .dark{opacity:1}.top.solid .logo .light{opacity:0}
+.top.solid .btn{background:var(--rose);border-color:var(--rose)}
+</style>
+<div class="bar" id="bar"></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="JO C Brows and Beauty, back to top"><img class="light" src="assets/logo-cream.png" width="900" height="563" alt=""><img class="dark" src="assets/logo-brown.png" width="900" height="563" alt="JO C Brows and Beauty"></a>
+    <a class="btn" href="#book">Book</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;color:var(--paper);overflow:hidden;background:var(--deep)}
+/* phone: the whole square-ish face stays in view, text sits on the dark fade beneath */
+.hero video{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 40%;will-change:transform}
+.hero .shade{position:absolute;left:0;right:0;top:0;height:100vw;background:linear-gradient(180deg,rgba(42,18,17,.6) 0%,rgba(42,18,17,0) 22%,rgba(42,18,17,0) 52%,#2A1211 100%)}
+.hero .in{position:relative;margin-top:-96px;padding:0 0 92px;width:min(1160px,100% - 40px);margin-inline:auto}
+.hero .grad,.visit .grad,.book .grad{background-image:var(--rg)}
+.hero .eyebrow{color:var(--soft);opacity:0;animation:fade 1s .3s forwards}
+.hero h1{font-size:clamp(2.7rem,12.4vw,6.6rem);margin:16px 0 8px;letter-spacing:-.015em}
+.hero h1 .ln{display:block;overflow:hidden;padding:.06em 0 .12em}
+.hero h1 .ln span{display:block;transform:translateY(115%);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .ln:nth-child(1) span{animation-delay:.45s}
+.hero h1 .ln:nth-child(2) span{animation-delay:.65s}
+.swoosh{display:block;width:min(240px,60%);height:auto;margin:2px 0 14px}
+.swoosh path{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.6s 1.1s cubic-bezier(.4,.1,.2,1) forwards}
+.hero p.lede{max-width:34ch;font-size:1.12rem;font-weight:300;color:#F6E9E3;opacity:0;animation:fade 1s 1.3s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;opacity:0;animation:fade 1s 1.5s forwards}
+.hero .status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:.92rem;color:#F1E2DB;opacity:0;animation:fade 1s 1.7s forwards}
+.status .dot{width:10px;height:10px;border-radius:50%;background:#aaa;flex:none}
+.status.open .dot{background:#5BC28A;animation:pulse 1.8s infinite}
+.status.closed .dot{background:#E0A096}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,194,138,.55)}100%{box-shadow:0 0 0 11px rgba(91,194,138,0)}}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:grid;justify-items:center;gap:8px;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);text-decoration:none}
+.cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--soft),transparent);transform-origin:top;animation:cue 2s ease-in-out infinite}
+@keyframes up{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (min-width:860px){
+  .hero{min-height:94svh;display:flex;align-items:flex-end}
+  .hero video{position:absolute;inset:-6% 0;width:100%;height:112%;aspect-ratio:auto;object-position:50% 34%}
+  .hero .in{margin-top:0}
+  .hero .shade{inset:0;height:auto;background:linear-gradient(90deg,rgba(42,18,17,.82) 0%,rgba(42,18,17,.35) 46%,rgba(42,18,17,0) 70%),linear-gradient(180deg,rgba(42,18,17,.5) 0%,rgba(42,18,17,0) 22%,rgba(42,18,17,0) 70%,rgba(42,18,17,.7) 100%)}
+  .hero .in{padding-bottom:120px}
+  .hero h1{font-size:clamp(3.4rem,5vw,5.6rem)}
+  .hero p.lede{font-size:1.2rem}
+}
+</style>
+<main id="home">
+<section class="hero">
+  <video id="heroVideo" src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Close-up of a client with softly shaped brows, smiling"></video>
+  <div class="shade"></div>
+  <div class="in">
+    <p class="eyebrow">Semi-permanent makeup · Port Talbot</p>
+    <h1><span class="ln"><span>Brows and lashes,</span></span><span class="ln"><span class="grad">shaped around you.</span></span></h1>
+    <svg class="swoosh" viewBox="0 0 240 30" fill="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#E9BBA8"/><stop offset="1" stop-color="#B36F5C"/></linearGradient></defs><path d="M3 24C58 6 128 -2 237 20" stroke="url(#sg)" stroke-width="4" stroke-linecap="round"/></svg>
+    <p class="lede">Semi-permanent brows, lip blush, lash lifts and lamination with Jo in Port Talbot, finished with a careful eye and a calm appointment.</p>
+    <div class="cta">
+      <a class="btn" href="#book">Book an appointment</a>
+      <a class="btn ghost" href="#results">See the results</a>
+    </div>
+    <p class="status" id="status"><span class="dot"></span><span id="statusText">Tue to Fri 9:30 am to 8 pm, Sat 9:30 am to 3 pm</span></p>
+  </div>
+  <a class="cue" href="#intro" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+</section>
+
+<style>
+.sheet{position:relative;z-index:2;margin-top:-30px;background:var(--paper);border-radius:30px 30px 0 0}
+.ticker{overflow:hidden;border-bottom:1px solid rgba(138,72,56,.18);padding:20px 0;border-radius:30px 30px 0 0}
+.ticker .track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker span{display:flex;align-items:center;gap:26px;padding-right:26px;font:italic 400 1.5rem/1 var(--display);color:var(--rose);white-space:nowrap}
+.ticker svg{width:46px;height:12px;flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="sheet">
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Semi-permanent brows<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Microblading<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lip blush<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lash lift and tint<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Brow lamination<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Dermaplaning<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+      <span>Semi-permanent brows<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Microblading<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lip blush<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Lash lift and tint<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Brow lamination<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Dermaplaning<svg viewBox="0 0 46 12"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+    </div>
+  </div>
+
+<style>
+.intro{position:relative;padding:84px 0 96px;overflow:hidden}
+.intro::after{content:"";position:absolute;right:-120px;top:40px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(233,187,168,.45),transparent 68%);pointer-events:none}
+.intro .wrap{position:relative;z-index:1;display:grid;gap:56px}
+.intro h2{font-size:clamp(2.2rem,8vw,3.8rem);margin:16px 0 18px}
+.intro .txt>p{color:#5a3a36;max-width:46ch}
+.vals{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:22px}
+.vals li{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start}
+.vals .ic{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--blush);color:var(--rose)}
+.vals svg{width:26px;height:26px}
+.vals h3{font-size:1.35rem;margin-bottom:2px;color:var(--ink)}
+.vals p{color:#5a3a36;font-size:.98rem}
+.photo{position:relative;justify-self:center;width:min(430px,88%);margin:0 14px 26px 0}
+.photo::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--gold);border-radius:22px}
+.photo img{position:relative;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px -30px rgba(59,29,27,.6)}
+.badge{position:absolute;right:-18px;bottom:-34px;width:118px;height:118px;border-radius:50%;background:var(--paper);box-shadow:0 12px 30px -12px rgba(59,29,27,.5);display:grid;place-items:center}
+.badge svg{width:100%;height:100%;animation:spin 20s linear infinite}
+.badge text{font:500 9.5px var(--body);fill:var(--rose);text-transform:uppercase}
+.badge b{position:absolute;width:34px;height:12px;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-width:860px){
+  .intro{padding:120px 0}
+  .intro .wrap{grid-template-columns:.95fr 1.05fr;gap:96px;align-items:center}
+  .photo{margin-right:20px}
+}
+</style>
+<section class="intro" id="intro">
+  <div class="wrap">
+    <figure class="photo rv" style="margin-top:0">
+      <img src="assets/visit.jpg" width="825" height="1100" loading="lazy" alt="The brow artist in a headlamp and gloves giving a thumbs up beside a relaxed client">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circ" textLength="272" lengthAdjust="spacing">Brows • Lashes • Beauty • Brows • Lashes •</textPath></text></svg>
+        <b><svg viewBox="0 0 46 12" style="animation:none"><path d="M2 9C12 2 28 1 44 7" stroke="#B36F5C" stroke-width="3" fill="none" stroke-linecap="round"/></svg></b>
+      </div>
+    </figure>
+    <div class="txt">
+      <p class="eyebrow rv">The studio</p>
+      <h2 class="rv" style="--d:.08s">Considered brows, <span class="grad">calm hands.</span></h2>
+      <p class="rv" style="--d:.16s">Every appointment starts with a conversation about the shape and finish you want. Then the work is done slowly and precisely, so the result looks like you on your best day.</p>
+      <ul class="vals">
+        <li class="rv" style="--d:.1s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Shaped to your face</h3><p>Every brow is mapped to your features, never copied from a template.</p></div></li>
+        <li class="rv" style="--d:.18s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 5 9 5 15c0 1.6.4 3 1 4 1-6 5-9 10-11-4 3-6.500 6.500-7.500 11.500C15 19.500 20 14 20 4Z"/></svg></span><div><h3>Gentle technique</h3><p>A relaxed, unhurried appointment with close-up lighting and a steady hand.</p></div></li>
+        <li class="rv" style="--d:.26s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900L12 3Z"/><path d="M19 17l.8 2.200L22 20l-2.200.8L19 23l-.8-2.200L16 20l2.200-.8L19 17Z"/></svg></span><div><h3>A natural, lasting finish</h3><p>Soft definition that grows out well and keeps looking polished.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.treat{background:var(--blush);padding:88px 0 96px;border-radius:30px;position:relative}
+.treat .head{display:grid;gap:14px;margin-bottom:38px}
+.treat h2{font-size:clamp(2.2rem,8vw,3.8rem)}
+.treat ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(138,72,56,.3)}
+.treat li{position:relative;overflow:hidden;display:grid;grid-template-columns:44px 1fr 26px;gap:14px;align-items:center;padding:26px 6px;border-bottom:1px solid rgba(138,72,56,.3);isolation:isolate;transition:color .4s,padding .4s}
+.treat li::before{content:"";position:absolute;inset:0;background:var(--rose);transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.treat .n{font:italic 400 1.1rem var(--display);color:var(--gold)}
+.treat h3{font-size:clamp(1.55rem,5.6vw,2.4rem);color:var(--rose);transition:color .4s}
+.treat li p{grid-column:2/3;color:#5a3a36;max-width:52ch;font-size:.98rem;transition:color .4s}
+.treat li svg{grid-column:3;grid-row:1;width:22px;height:22px;color:var(--rose);transition:transform .4s,color .4s}
+.treat li:active::before{transform:none}
+.treat li:active h3,.treat li:active p,.treat li:active svg,.treat li:active .n{color:var(--paper)}
+@media (hover:hover){
+  .treat li:hover{padding-left:20px;padding-right:20px}
+  .treat li:hover::before{transform:none}
+  .treat li:hover h3,.treat li:hover p,.treat li:hover .n,.treat li:hover svg{color:var(--paper)}
+  .treat li:hover svg{transform:translateX(6px)}
+}
+.treat .note{margin-top:16px;font-size:.82rem;color:#8a6a64}
+@media (min-width:860px){
+  .treat{padding:120px 0}
+  .treat li{grid-template-columns:70px 1fr 1.1fr 30px;padding:32px 10px}
+  .treat li p{grid-column:3;grid-row:1}
+  .treat li svg{grid-column:4}
+}
+</style>
+<section class="treat" id="treatments">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Treatments</p>
+      <h2 class="rv" style="--d:.08s">What we <span class="grad">do</span></h2>
+    </div>
+    <ol>
+      <li class="rv"><span class="n">01</span><h3>Semi-permanent brows</h3><p>Soft, natural brows with shape and colour designed to suit your face, from fine hair-strokes to a gentle powder finish.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li class="rv"><span class="n">02</span><h3>Microblading</h3><p>Hair-like strokes that fill sparse areas and shape your natural brow, with top-ups to keep the colour fresh.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li class="rv"><span class="n">03</span><h3>Lip blush</h3><p>A soft veil of colour that defines and freshens the lips, so you wake up looking put together.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li class="rv"><span class="n">04</span><h3>Lash lift and tint</h3><p>Curled, lifted and darkened lashes with no extensions and no daily curler.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li class="rv"><span class="n">05</span><h3>Brow lamination</h3><p>Brushed up, set and softly shaped for a fuller, groomed finish that lasts for weeks.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+      <li class="rv"><span class="n">06</span><h3>Dermaplaning</h3><p>Gently removes dead skin and fine hair for an instant glow and a smooth makeup finish.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+    </ol>
+    <p class="note">Ask Jo about prices and which treatment suits you at your consultation.</p>
+  </div>
+</section>
+
+<style>
+.results{padding:96px 0 40px}
+.results .head{display:grid;gap:14px;margin-bottom:40px}
+.results h2{font-size:clamp(2.2rem,8vw,3.8rem)}
+.results .sub{max-width:46ch;color:#5a3a36}
+.pairs{display:grid;gap:26px}
+.pairs figure{position:relative;margin:0}
+.pairs button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(59,29,27,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pairs img{width:100%;height:auto}
+.pairs .zoom{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;background:rgba(253,249,247,.92);color:var(--rose);display:grid;place-items:center;pointer-events:none;box-shadow:0 4px 14px -4px rgba(59,29,27,.5)}
+.pairs .zoom svg{width:18px;height:18px}
+@media (hover:hover){.pairs button:hover{transform:translateY(-6px);box-shadow:0 34px 60px -26px rgba(59,29,27,.7)}}
+@media (min-width:860px){.pairs{grid-template-columns:repeat(2,1fr);gap:34px;align-items:start}.pairs figure:nth-child(even){margin-top:56px}.results{padding:130px 0 60px}}
+</style>
+<section class="results" id="results">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Before and after</p>
+      <h2 class="rv" style="--d:.08s">Results that <span class="grad">speak</span></h2>
+      <p class="sub rv" style="--d:.14s">Recent transformations, photographed straight after the appointment. Tap any photo to see it full size.</p>
+    </div>
+    <div class="pairs">
+      <figure class="rv"><button type="button" data-lb="assets/ba-1.jpg" data-alt="Before and after: soft, defined brows on a client with curly grey hair" aria-label="Enlarge before and after photo"><img src="assets/ba-1.jpg" width="1100" height="731" loading="lazy" alt="Before and after: soft, defined brows on a client with curly grey hair"></button><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></figure>
+      <figure class="rv" style="--d:.1s"><button type="button" data-lb="assets/ba-2.jpg" data-alt="Before and after: lifted lashes and warm, natural brows on a blonde client" aria-label="Enlarge before and after photo"><img src="assets/ba-2.jpg" width="1100" height="793" loading="lazy" alt="Before and after: lifted lashes and warm, natural brows on a blonde client"></button><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></figure>
+      <figure class="rv"><button type="button" data-lb="assets/ba-3.jpg" data-alt="Laminated brows and lifted lashes, with the untreated result below" aria-label="Enlarge before and after photo"><img src="assets/ba-3.jpg" width="1100" height="1096" loading="lazy" alt="Laminated brows and lifted lashes, with the untreated result below"></button><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></figure>
+      <figure class="rv" style="--d:.1s"><button type="button" data-lb="assets/ba-4.jpg" data-alt="Before and after: faded brows replaced with full, shaded brows" aria-label="Enlarge before and after photo"><img src="assets/ba-4.jpg" width="1100" height="747" loading="lazy" alt="Before and after: faded brows replaced with full, shaded brows"></button><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{padding:72px 0 100px}
+.work .head{display:grid;gap:14px;margin-bottom:34px}
+.work h2{font-size:clamp(2.2rem,8vw,3.8rem)}
+.mason{columns:2;column-gap:14px}
+.mason button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 14px;border-radius:16px;overflow:hidden;cursor:zoom-in;break-inside:avoid;box-shadow:0 18px 40px -24px rgba(59,29,27,.6)}
+.mason img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.mason button:hover img{transform:scale(1.04)}}
+@media (min-width:860px){.mason{columns:3;column-gap:22px}.mason button{margin-bottom:22px}.work{padding:90px 0 130px}}
+</style>
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Recent work</p>
+      <h2 class="rv" style="--d:.08s">Finished, <span class="grad">never overdone</span></h2>
+    </div>
+    <div class="mason">
+      <button type="button" class="rv" data-lb="assets/work-1.jpg" data-alt="Client with defined brows and a full lash set" aria-label="Enlarge photo"><img src="assets/work-1.jpg" width="709" height="1100" loading="lazy" alt="Client with defined brows and a full lash set"></button>
+      <button type="button" class="rv" style="--d:.1s" data-lb="assets/work-3.jpg" data-alt="Client smiling with feathered brows and lifted lashes" aria-label="Enlarge photo"><img src="assets/work-3.jpg" width="1100" height="1100" loading="lazy" alt="Client smiling with feathered brows and lifted lashes"></button>
+      <button type="button" class="rv" style="--d:.18s" data-lb="assets/work-2.jpg" data-alt="Close-up of lifted lashes and shaped brows" aria-label="Enlarge photo"><img src="assets/work-2.jpg" width="965" height="1100" loading="lazy" alt="Close-up of lifted lashes and shaped brows"></button>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.visit{position:relative;z-index:2;background:var(--ink);color:#F6E9E3;padding:92px 0 100px;border-radius:30px 30px 0 0;margin-top:-30px}
+.visit .eyebrow{color:var(--soft)}
+.visit .head{display:grid;gap:14px;margin-bottom:46px}
+.visit h2{font-size:clamp(2.2rem,8vw,3.8rem)}
+.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:44px}
+.steps .line{position:absolute;left:27px;top:20px;bottom:20px;width:1px;background:rgba(231,201,189,.25)}
+.steps .line i{display:block;width:100%;height:100%;background:var(--rg);transform-origin:top;transform:scaleY(0);transition:transform 1.8s cubic-bezier(.3,.1,.2,1)}
+.steps.go .line i{transform:none}
+.steps li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:20px}
+.steps .num{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ink);border:1px solid var(--gold);font:italic 400 1.5rem var(--display);color:var(--soft)}
+.steps h3{font-size:1.8rem;margin:6px 0 6px}
+.steps p{color:#e2cbc2;max-width:42ch;font-weight:300}
+@media (min-width:860px){
+  .visit{padding:130px 0 140px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:40px}
+  .steps .line{left:28px;right:28px;top:27px;bottom:auto;width:auto;height:1px}
+  .steps .line i{transform-origin:left;transform:scaleX(0)}
+  .steps.go .line i{transform:none}
+  .steps li{grid-template-columns:1fr;gap:22px}
+}
+</style>
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Your visit</p>
+      <h2 class="rv" style="--d:.08s">A calm, <span class="grad">careful</span> appointment</h2>
+    </div>
+    <ol class="steps" id="steps">
+      <span class="line" aria-hidden="true"><i></i></span>
+      <li class="rv"><span class="num">1</span><div><h3>Consultation</h3><p>We talk through the shape, colour and finish you want, and what suits your face.</p></div></li>
+      <li class="rv" style="--d:.15s"><span class="num">2</span><div><h3>Treatment</h3><p>Relax while your brows or lashes are done slowly and precisely, with close-up lighting.</p></div></li>
+      <li class="rv" style="--d:.3s"><span class="num">3</span><div><h3>Aftercare</h3><p>You leave with simple instructions so the result looks its best for as long as possible.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.book{position:relative;z-index:3;overflow:hidden;background:linear-gradient(155deg,#9A5443 0%,#8A4838 45%,#6E3629 100%);color:var(--paper);padding:96px 0 104px;border-radius:30px 30px 0 0;margin-top:-30px;text-align:left}
+.book::before,.book::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(253,249,247,.18);pointer-events:none}
+.book::before{width:420px;height:420px;right:-160px;top:-110px;animation:float 9s ease-in-out infinite}
+.book::after{width:300px;height:300px;right:40px;bottom:-170px;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-18px)}}
+.book .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(253,249,247,.7)}
+.book .btn.ghost::before{background:var(--paper)}
+.book .btn.ghost:hover{color:var(--ink);border-color:var(--paper)}
+.book .btn::after{display:none}
+.book .btn:not(.ghost)::after{display:block}
+.book .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.book .cta .btn{margin-top:0}
+.book .rate{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:.95rem;color:#F6E9E3;text-decoration:none;border-bottom:1px solid rgba(253,249,247,.4);padding-bottom:3px}
+.book .rate b{letter-spacing:3px;color:#F6D7C8;font-weight:400}
+.book dd a{text-decoration:none;border-bottom:1px solid rgba(253,249,247,.4)}
+.hrs{margin-top:26px;border-top:1px solid rgba(253,249,247,.3)}
+.hrs div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(253,249,247,.2);font-size:.98rem}
+.hrs .c{color:var(--soft)}
+.hrs .today{font-weight:500;color:#fff}
+.hrs .today span:first-child::after{content:" · today";font-weight:300;font-size:.8rem;color:var(--soft)}
+.book .wrap{position:relative;z-index:1;display:grid;gap:44px}
+.book .eyebrow{color:var(--soft)}
+.book h2{font-size:clamp(2.4rem,9.4vw,4.8rem);margin:16px 0 16px}
+.book .lede{max-width:40ch;color:#F6E9E3;font-weight:300;font-size:1.1rem}
+.book .btn{background:var(--paper);color:var(--rose);border-color:var(--paper);margin-top:30px;min-height:58px;padding:0 38px}
+.book .btn::before{background:var(--ink)}
+.book .btn:hover{color:var(--paper);border-color:var(--ink)}
+.book .btn::after{content:"";position:absolute;inset:-1px;border-radius:999px;border:1px solid var(--paper);animation:ring 2.4s ease-out infinite;z-index:-2}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35,1.7);opacity:0}}
+.book dl{margin:0;border-top:1px solid rgba(253,249,247,.3)}
+.book dl div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid rgba(253,249,247,.3)}
+.book dt{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);padding-top:5px}
+.book dd{margin:0;text-align:right;font:italic 400 1.2rem var(--display);color:#F6E9E3}
+.book .note{margin-top:12px;font-size:.82rem;color:var(--soft)}
+@media (min-width:860px){.book{padding:130px 0 140px}.book .wrap{grid-template-columns:1.1fr .9fr;gap:90px;align-items:center}}
+</style>
+<section class="book" id="book">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow rv">Book now</p>
+      <h2 class="rv" style="--d:.08s">Ready for brows <span class="grad" style="background-image:linear-gradient(100deg,#F6D7C8,#FFF3EC,#E9BBA8)">you love?</span></h2>
+      <p class="lede rv" style="--d:.16s">Message Jo on WhatsApp or give her a call to book a consultation. Open Tuesday to Saturday, with late evenings from Tuesday to Friday.</p>
+      <div class="cta rv" style="--d:.24s">
+        <a class="btn" href="https://wa.me/447854559632?text=Hi%20Jo%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn ghost" href="tel:+447854559632">Call 07854 559632</a>
+      </div>
+      <a class="rate rv" style="--d:.3s" href="https://share.google/47RevpmGBiUh1kR8d" target="_blank" rel="noopener"><b>★★★★★</b> 5.0 from 21 Google reviews</a>
+    </div>
+    <div class="rv" style="--d:.2s">
+      <dl>
+        <div><dt>Address</dt><dd><a href="https://share.google/47RevpmGBiUh1kR8d" target="_blank" rel="noopener">19 Lingfield Avenue<br>Port Talbot SA12 6NX</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+447854559632">07854 559632</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/jocbrowsbeauty/" target="_blank" rel="noopener">@jocbrowsbeauty</a></dd></div>
+      </dl>
+      <div class="hrs" id="hoursTable" aria-label="Opening hours">
+        <div data-d="2"><span>Tuesday</span><span>9:30 am to 8:00 pm</span></div>
+        <div data-d="3"><span>Wednesday</span><span>9:30 am to 8:00 pm</span></div>
+        <div data-d="4"><span>Thursday</span><span>9:30 am to 8:00 pm</span></div>
+        <div data-d="5"><span>Friday</span><span>9:30 am to 8:00 pm</span></div>
+        <div data-d="6"><span>Saturday</span><span>9:30 am to 3:00 pm</span></div>
+        <div data-d="0"><span>Sunday</span><span class="c">Closed</span></div>
+        <div data-d="1"><span>Monday</span><span class="c">Closed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{position:relative;z-index:3;background:var(--deep);color:#d9bfb5;padding:52px 0 110px;text-align:center}
+.foot img{width:132px;height:auto;margin:0 auto 16px}
+.foot p{font-size:.88rem;margin-top:4px}
+.foot a{color:#F6E9E3}
+@media (min-width:860px){.foot{padding-bottom:56px}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/logo-cream.png" width="900" height="563" alt="JO C Brows and Beauty">
+    <p>19 Lingfield Avenue, Port Talbot SA12 6NX</p>
+    <p><a href="tel:+447854559632">07854 559632</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/jocbrowsbeauty/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://share.google/47RevpmGBiUh1kR8d" target="_blank" rel="noopener">Google Maps</a></p>
+    <p style="margin-top:10px">&copy; 2026 JO C Brows and Beauty</p>
+    <p style="font-size:.78rem;opacity:.75">Website preview by <a href="https://lexoradigital.com/">Lexora Digital</a> · not yet live</p>
+  </div>
+</footer>
+
+<style>
+.fab{position:fixed;left:50%;bottom:18px;z-index:40;width:max-content;white-space:nowrap;translate:-50% 140%;transition:translate .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 14px 30px -10px rgba(42,18,17,.6)}
+.fab.show{translate:-50% 0}
+@media (min-width:860px){.fab{display:none}}
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(30,12,12,.94);cursor:zoom-out}
+.lb.open{display:flex;animation:lbin .3s ease}
+.lb img{max-width:100%;max-height:92svh;width:auto;height:auto;object-fit:contain;border-radius:10px}
+.lb .x{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(253,249,247,.5);background:rgba(42,18,17,.6);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+@keyframes lbin{from{opacity:0}}
+</style>
+<a class="btn fab" id="fab" href="https://wa.me/447854559632?text=Hi%20Jo%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Book on WhatsApp</a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" type="button" id="lbx" aria-label="Close photo">&times;</button><img id="lbimg" src="" alt=""></div>
+
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s){return document.querySelector(s)};
+  var v=$('#heroVideo');
+  if(v){ if(rm){v.removeAttribute('autoplay');v.pause();} else{var p=v.play();if(p&&p.catch)p.catch(function(){});} }
+
+  var top=$('#top'),bar=$('#bar'),fab=$('#fab'),book=$('#book'),hero=$('.hero'),bookVisible=false;
+  function onScroll(){
+    var y=window.scrollY||0,h=document.documentElement.scrollHeight-window.innerHeight;
+    top.classList.toggle('solid',y>60);
+    bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    fab.classList.toggle('show',y>window.innerHeight*.7&&!bookVisible);
+    if(!rm&&v&&window.innerWidth>=860&&y<window.innerHeight*1.1){v.style.transform='translateY('+(y*.12)+'px)';}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){bookVisible=e[0].isIntersecting;onScroll();},{threshold:.15}).observe(book);
+
+    var els=[].slice.call(document.querySelectorAll('.rv'));
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el);});
+    var st=$('#steps');
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){st.classList.add('go');o.disconnect();}},{threshold:.25}).observe(st);
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){el.style.opacity=1;el.style.transform='none';});
+    $('#steps').classList.add('go');
+  }
+
+  var lb=$('#lb'),lbi=$('#lbimg'),last=null;
+  function open(src,alt,from){last=from;lbi.src=src;lbi.alt=alt||'';lb.classList.add('open');document.body.style.overflow='hidden';$('#lbx').focus();}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('[data-lb]').forEach(function(b){b.addEventListener('click',function(){open(b.getAttribute('data-lb'),b.getAttribute('data-alt'),b);});});
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+
+  var hrs={2:[9.5,20],3:[9.5,20],4:[9.5,20],5:[9.5,20],6:[9.5,15]};
+  var nm=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function fmt(x){var h=Math.floor(x),m=Math.round((x-h)*60),ap=h>=12?'pm':'am',h12=h%12||12;return h12+(m?':'+String(m).padStart(2,'0'):'')+' '+ap;}
+  try{
+    var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value;});
+    var d=nm.indexOf(o.weekday),t=(+o.hour%24)+(+o.minute)/60;
+    var row=document.querySelector('#hoursTable [data-d="'+d+'"]');if(row)row.classList.add('today');
+    var el=$('#status'),tx=$('#statusText'),h=hrs[d];
+    if(h&&t>=h[0]&&t<h[1]){el.classList.add('open');tx.textContent='Open now, until '+fmt(h[1]);}
+    else{el.classList.add('closed');var n=null,add=0;
+      if(h&&t<h[0]){n=d;}else{for(var i=1;i<=7;i++){var q=(d+i)%7;if(hrs[q]){n=q;add=i;break;}}}
+      tx.textContent='Closed now, opens '+(add===0?'today':add===1?'tomorrow':nm[n])+' at '+fmt(hrs[n][0]);}
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
