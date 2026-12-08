@@ -154,8 +154,8 @@ html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,tra
 .pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:36px}
 .pain{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:grid;gap:10px;position:relative;overflow:hidden}
 
-.map{height:150px;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,var(--bg2),transparent 70%);border-radius:16px}
-.map svg{height:140px;width:auto;color:#e6dccb;overflow:visible}
+.map{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--bg2)}
+.map img{width:100%;height:100%;object-fit:cover}
 .map .glow{transform-box:fill-box;transform-origin:center}
 @keyframes pulse{50%{transform:scale(1.25);opacity:.7}}
 .pain h3{font-size:26px}.pain p{margin:0;color:var(--soft);font-size:16px}
@@ -403,10 +403,10 @@ packages:[
  {n:'Couples Retreat',img:'images/couples.webp',d:{en:'Two 60 min massages side by side. A lovely gift.',tl:'Dalawang 60 min na massage nang magkatabi. Magandang regalo.'},m:[60],p:[190]},
  {n:'Head-to-Toe Reset',img:'images/foot.webp',d:{en:'Back, neck and shoulder massage with a foot massage.',tl:'Massage sa likod, leeg at balikat kasama ang foot massage.'},m:[75],p:[115]}]};
 const P=[
- {y:54,r:15,h:{en:'Upper back & shoulders',tl:'Upper back at balikat'},d:{en:'Hours at a desk knot the muscles between your shoulder blades.',tl:'Ilang oras sa harap ng laptop, naninigas na ang pagitan ng mga balikat.'},k:['massage',0]},
- {y:20,r:13,h:{en:'Tension headache',tl:'Sakit ng ulo'},d:{en:'A tight neck and shoulders can bring on a headache.',tl:'Pwedeng magdulot ng headache ang paninigas ng leeg at balikat.'},k:['massage',1]},
- {y:92,r:15,h:{en:'Lower back',tl:'Sakit ng lower back'},d:{en:'Long days standing or lifting settle into the lower back.',tl:'Matagal na pagtayo o pagbubuhat, sa lower back tumatama.'},k:['massage',2]},
- {y:136,r:14,h:{en:'Tired, aching feet',tl:'Pagod na paa'},d:{en:'On your feet all shift? A foot massage brings them back to life.',tl:'Buong shift nakatayo? Ipahinga mo sa foot massage.'},k:['massage',3]}];
+ {img:'images/pain-upperback.webp',alt:'Upper back and shoulder pain',y:54,r:15,h:{en:'Upper back & shoulders',tl:'Upper back at balikat'},d:{en:'Hours at a desk knot the muscles between your shoulder blades.',tl:'Ilang oras sa harap ng laptop, naninigas na ang pagitan ng mga balikat.'},k:['massage',0]},
+ {img:'images/pain-head.webp',alt:'Tension headache at the temple',y:20,r:13,h:{en:'Tension headache',tl:'Sakit ng ulo'},d:{en:'A tight neck and shoulders can bring on a headache.',tl:'Pwedeng magdulot ng headache ang paninigas ng leeg at balikat.'},k:['massage',1]},
+ {img:'images/pain-lowerback.webp',alt:'Lower back pain',y:92,r:15,h:{en:'Lower back',tl:'Sakit ng lower back'},d:{en:'Long days standing or lifting settle into the lower back.',tl:'Matagal na pagtayo o pagbubuhat, sa lower back tumatama.'},k:['massage',2]},
+ {img:'images/pain-feet.webp',alt:'Aching sole of the foot',y:136,r:14,h:{en:'Tired, aching feet',tl:'Pagod na paa'},d:{en:'On your feet all shift? A foot massage brings them back to life.',tl:'Buong shift nakatayo? Ipahinga mo sa foot massage.'},k:['massage',3]}];
 const tabs=[['massage','tM'],['beauty','tB'],['packages','tP']];
 const $=id=>document.getElementById(id);
 let L='en',cur='massage';
@@ -419,7 +419,7 @@ $('petals').innerHTML=pt.map(([x,s,d,w])=>`<svg class="petal" style="left:${x}%;
 
 function drawTabs(){$('tabs').innerHTML=tabs.map(([k,l])=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${t(l)}</button>`).join('')}
 function drawMenu(){$('menu').dataset.n=S[cur].length;$('menu').innerHTML=S[cur].map((it,i)=>`<article class="item${it.sig?' sig':''}"><img class="ph" src="${it.img}" alt="" loading="lazy"><div class="t"><h3>${it.n}</h3><span class="pr">${t('from')} $${Math.min(...it.p)}</span></div><p>${it.d[L]}</p><div class="meta">${it.m.map((m,j)=>`<span>${m} min · $${it.p[j]}</span>`).join('')}${it.sig?`<span class="sg">${t('sig')}</span>`:''}</div><button class="pick" data-v="${cur}|${i}|0">${t('bk')}</button></article>`).join('')}
-function drawPains(){$('pains').innerHTML=P.map(p=>{const it=S[p.k[0]][p.k[1]];return `<article class="pain rv in"><div class="map"><svg viewBox="0 0 100 150"><use href="#body"/><circle class="glow" cx="50" cy="${p.y}" r="${p.r}" fill="url(#ache)"/></svg></div><h3>${p.h[L]}</h3><p>${p.d[L]}</p><div class="rec"><span><small>${t('rec')}</small><b>${it.n}</b></span><button class="pick" data-v="${p.k[0]}|${p.k[1]}|0">${t('bk')}</button></div></article>`}).join('')}
+function drawPains(){$('pains').innerHTML=P.map(p=>{const it=S[p.k[0]][p.k[1]];return `<article class="pain rv in"><div class="map"><img src="${p.img}" alt="${p.alt}" loading="lazy"></div><h3>${p.h[L]}</h3><p>${p.d[L]}</p><div class="rec"><span><small>${t('rec')}</small><b>${it.n}</b></span><button class="pick" data-v="${p.k[0]}|${p.k[1]}|0">${t('bk')}</button></div></article>`}).join('')}
 function drawSvc(){const v=$('svc').value;$('svc').innerHTML=`<option value="">${t('choose')}</option>`+tabs.map(([k,l])=>`<optgroup label="${t(l)}">${S[k].map((it,i)=>it.m.map((m,j)=>`<option value="${k}|${i}|${j}">${it.n} · ${m} min · $${it.p[j]}</option>`).join('')).join('')}</optgroup>`).join('');$('svc').value=v}
 const days=()=>t('days');
 const today=new Date(),pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
