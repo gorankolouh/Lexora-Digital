@@ -165,6 +165,53 @@ BOOKS["de-import-china-2027"] = {
   disclaimer: "Die Vorlagen und Berechnungen sind Arbeitsmittel und ersetzen keine Rechts-, Steuer- oder Zollberatung. Zollsätze, Gebühren und Vorschriften ändern sich – prüfen Sie vor jeder Bestellung den aktuellen Stand."
 };
 
+BOOKS["de-importeur-pflichten-2027"] = {
+  lang: "de",
+  slug: "importeur-pflichten-2027/",
+  dir: "/downloads/importeur-pflichten-2027/de/",
+  zip: "Importeur-Pflichten-2027_Downloads.zip",
+  meta: { title: "Downloads zum Buch Importeur-Pflichten 2027 | Lexora Digital",
+          desc: "Kostenlose Arbeitsmittel für Leserinnen und Leser von „Importeur-Pflichten 2027“: Excel-Arbeitsmappe, bearbeitbare Word-Vorlagen und druckbare Checklisten." },
+  label: "Zum Buch",
+  h1: "Importeur-Pflichten 2027: *Arbeitsmittel* zum Buch",
+  lead: "Kostenlos für Leserinnen und Leser von **Importeur-Pflichten 2027: Das Praxishandbuch**. Die Excel-Arbeitsmappe, die bearbeitbaren Word-Vorlagen und die Checklisten zum Ausdrucken, mit denselben Nummern wie im Anhang des Buches.",
+  zipCta: "Alle Dateien herunterladen (ZIP)",
+  listH: "Einzeln herunterladen",
+  listLead: "Excel und Word öffnen sich in Microsoft Office oder LibreOffice, die Checklisten sind PDFs im Format A4. Ohne Anmeldung, ohne Tracking.",
+  insideH: "Das steckt im Paket",
+  inside: [
+    "**Excel-Arbeitsmappe** mit fünf Vorlagen: Produkt- und Rollenliste (1), Wareneingangsprotokoll (6), Verpackungsdaten mit automatischer Gewichtssumme (10), Beschwerdeprotokoll (13) und Importkalkulation (19). Die Beispielzeilen sind fiktiv.",
+    "**Zehn Word-Vorlagen** zum Ausfüllen: Deckblatt der Produktakte, Schreiben an Lieferanten und Verpackungslieferanten, Lieferantenfragebogen, Kennzeichnungsvorgabe, Musterklauseln für den Liefervertrag, Anfrage an den Versicherer, Rückrufplan, Kundeninformation und Mitteilung an den Hersteller.",
+    "**Fünf Checklisten zum Ausdrucken**: Prüfprotokoll für die EU-Konformitätserklärung, Pflichtangaben im Online-Angebot, Sofortmaßnahmen bei Verdacht auf ein gefährliches Produkt, Behördenanfragen und der Jahres-Check.",
+    "Eine **Übersicht aller 20 Vorlagen** mit dem Hinweis, in welcher Datei Sie welche Vorlage finden.",
+    "Alle Beispielzahlen sind **fiktive Rechenannahmen**: Ersetzen Sie sie durch Ihre eigenen, belegten Angaben."
+  ],
+  chapters: [
+    ["Importeur_Arbeitsmappe.xlsx", "Excel-Arbeitsmappe", "Vorlagen 1, 6, 10, 13 und 19", "XLSX"],
+    ["Vorlage_02_Deckblatt_Produktakte.docx", "Vorlage 2 · Deckblatt der Produktakte", "Word zum Ausfüllen", "DOCX"],
+    ["Vorlage_03_Schreiben_Lieferant_Unterlagen.docx", "Vorlage 3 · Schreiben an den Lieferanten", "Unterlagen anfordern", "DOCX"],
+    ["Vorlage_04_Lieferantenfragebogen.docx", "Vorlage 4 · Lieferantenfragebogen", "Word zum Ausfüllen", "DOCX"],
+    ["Vorlage_07_Kennzeichnungsvorgabe.docx", "Vorlage 7 · Kennzeichnungsvorgabe an den Lieferanten", "Word zum Anpassen", "DOCX"],
+    ["Vorlage_09_Schreiben_Verpackungslieferant.docx", "Vorlage 9 · Schreiben an den Verpackungslieferanten", "Word zum Anpassen", "DOCX"],
+    ["Vorlage_11_Musterklauseln_Liefervertrag.docx", "Vorlage 11 · Musterklauseln für den Liefervertrag", "Bausteine, anwaltlich prüfen lassen", "DOCX"],
+    ["Vorlage_12_Anfrage_Versicherer.docx", "Vorlage 12 · Anfrage an den Versicherer", "Word zum Anpassen", "DOCX"],
+    ["Vorlage_15_Rueckrufplan.docx", "Vorlage 15 · Rückrufplan", "Word zum Ausfüllen", "DOCX"],
+    ["Vorlage_16_Kundeninformation_Rueckruf.docx", "Vorlage 16 · Kundeninformation bei einem Rückruf", "Word zum Anpassen", "DOCX"],
+    ["Vorlage_17_Mitteilung_an_Hersteller.docx", "Vorlage 17 · Mitteilung an den Hersteller", "Word zum Anpassen", "DOCX"],
+    ["Checkliste_05_EU_Konformitaetserklaerung.pdf", "Checkliste · Prüfprotokoll EU-Konformitätserklärung", "Vorlage 5", "PDF"],
+    ["Checkliste_08_Online_Angebot.pdf", "Checkliste · Pflichtangaben im Online-Angebot", "Vorlage 8", "PDF"],
+    ["Checkliste_14_Sofortmassnahmen.pdf", "Checkliste · Sofortmaßnahmen bei Verdacht auf Gefahr", "Vorlage 14", "PDF"],
+    ["Checkliste_18_Behoerdenanfragen.pdf", "Checkliste · Behördenanfragen", "Vorlage 18", "PDF"],
+    ["Checkliste_20_Jahres_Check.pdf", "Checkliste · Jahres-Check", "Vorlage 20", "PDF"],
+    ["00_Download_Uebersicht.pdf", "Übersicht aller 20 Vorlagen", "Welche Vorlage in welcher Datei", "PDF"]
+  ],
+  bandH: "Sie verkaufen in der EU?",
+  bandLead: "Lexora Digital erstellt DSGVO-konforme Websites und Online-Shops, prüft Cookie-Banner und Rechtstexte technisch und übersetzt Produkt- und Vertragstexte in fünf Sprachen.",
+  bandCta: "Kontakt aufnehmen",
+  bandAlt: "Compliance-Kits",
+  disclaimer: "Die Vorlagen und Berechnungen sind Arbeitsmittel und ersetzen keine Rechts-, Steuer- oder Zollberatung. Rechtsstand: 12. Dezember 2026. Vorschriften ändern sich – prüfen Sie vor wichtigen Entscheidungen den aktuellen Stand und lassen Sie Verträge und Vorlagen anwaltlich prüfen."
+};
+
 export function bookPage(t, key, sizes) {
   const b = BOOKS[key];
   const crumbs = [[path(t, "home"), t.ui.home], [null, b.label]];
