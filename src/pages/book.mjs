@@ -212,6 +212,53 @@ BOOKS["de-importeur-pflichten-2027"] = {
   disclaimer: "Die Vorlagen und Berechnungen sind Arbeitsmittel und ersetzen keine Rechts-, Steuer- oder Zollberatung. Rechtsstand: 12. Dezember 2026. Vorschriften ändern sich – prüfen Sie vor wichtigen Entscheidungen den aktuellen Stand und lassen Sie Verträge und Vorlagen anwaltlich prüfen."
 };
 
+BOOKS["en-eu-importer-obligations-2027"] = {
+  lang: "en",
+  slug: "eu-importer-obligations-2027/",
+  dir: "/downloads/eu-importer-obligations-2027/en/",
+  zip: "EU-Importer-Obligations-2027_Downloads.zip",
+  meta: { title: "Downloads for the book EU Importer Obligations 2027 | Lexora Digital",
+          desc: "Free tools for readers of “EU Importer Obligations 2027”: Excel workbook, editable Word templates and printable checklists." },
+  label: "Book companion",
+  h1: "EU Importer Obligations 2027: *Tools* for the book",
+  lead: "Free for readers of **EU Importer Obligations 2027: The Practical Handbook**. The Excel workbook, the editable Word templates and the printable checklists, with the same numbers as the appendix of the book.",
+  zipCta: "Download all files (ZIP)",
+  listH: "Download one by one",
+  listLead: "Excel and Word open in Microsoft Office or LibreOffice; the checklists are A4 PDFs. No sign-up, no tracking.",
+  insideH: "What is in the package",
+  inside: [
+    "**Excel workbook** with the tables and checklists of Templates 1, 2, 4, 5, 6, 8, 10, 13, 14, 15, 18, 19 and 20: product and role list, goods-receipt log, packaging data with an automatic weight total, complaints log and the import costing with formulas (the VAT rate is an input, so it works for any country). Dropdowns included. Fill-in cells are yellow.",
+    "**Ten Word templates** to fill in: product file cover sheet, letters to suppliers and packaging suppliers, supplier questionnaire, labelling specification, model clauses for the supply contract, enquiry to the insurer, recall plan, customer notice and notice to the manufacturer.",
+    "**Five printable checklists**: check record for the EU declaration of conformity, mandatory information in the online offer, immediate actions for a suspected dangerous product, authority requests and the annual check.",
+    "An **overview of all 20 templates** showing which file holds which template.",
+    "All example figures are **fictional assumptions**: replace them with your own documented data. The templates are models, not legal advice."
+  ],
+  chapters: [
+    ["Importer_Workbook.xlsx", "Excel workbook", "Templates 1, 2, 4, 5, 6, 8, 10, 13, 14, 15, 18, 19, 20", "XLSX"],
+    ["Template_02_Cover-Sheet-Product-File.docx", "Template 2 · Cover sheet of the product file", "Word, to fill in", "DOCX"],
+    ["Template_03_Letter-to-Supplier-Documents.docx", "Template 3 · Letter to the supplier", "Request for documents", "DOCX"],
+    ["Template_04_Supplier-Questionnaire.docx", "Template 4 · Supplier questionnaire", "Word, to fill in", "DOCX"],
+    ["Template_07_Labelling-Specification.docx", "Template 7 · Labelling specification for the supplier", "Word, to adapt", "DOCX"],
+    ["Template_09_Letter-to-Packaging-Supplier.docx", "Template 9 · Letter to the packaging supplier", "Word, to adapt", "DOCX"],
+    ["Template_11_Model-Clauses-Supply-Contract.docx", "Template 11 · Model clauses for the supply contract", "Building blocks, have a lawyer check them", "DOCX"],
+    ["Template_12_Enquiry-to-Insurer.docx", "Template 12 · Enquiry to the insurer", "Word, to adapt", "DOCX"],
+    ["Template_15_Recall-Plan.docx", "Template 15 · Recall plan", "Word, to fill in", "DOCX"],
+    ["Template_16_Customer-Notice-Recall.docx", "Template 16 · Customer notice for a recall", "Word, to adapt", "DOCX"],
+    ["Template_17_Notice-to-Manufacturer.docx", "Template 17 · Notice to the manufacturer", "Word, to adapt", "DOCX"],
+    ["Checklist_05_EU-Declaration-of-Conformity.pdf", "Checklist · EU declaration of conformity", "Template 5", "PDF"],
+    ["Checklist_08_Online-Offer.pdf", "Checklist · Mandatory information in the online offer", "Template 8", "PDF"],
+    ["Checklist_14_Immediate-Actions.pdf", "Checklist · Immediate actions for a suspected dangerous product", "Template 14", "PDF"],
+    ["Checklist_18_Authority-Requests.pdf", "Checklist · Authority requests", "Template 18", "PDF"],
+    ["Checklist_20_Annual-Check.pdf", "Checklist · Annual check", "Template 20", "PDF"],
+    ["00_Download_Overview.pdf", "Overview of all 20 templates", "Which template is in which file", "PDF"]
+  ],
+  bandH: "Selling into the EU?",
+  bandLead: "Lexora Digital builds GDPR-compliant websites and online shops, checks cookie banners and legal texts technically, and translates product and contract texts into five languages.",
+  bandCta: "Get in touch",
+  bandAlt: "EU compliance kits",
+  disclaimer: "The templates and calculations are working tools and do not replace legal, tax or customs advice. Legal status: 13 December 2026. The book covers EU law and six countries (Germany, France, the Netherlands, Spain, Italy and Poland), not Great Britain. Rules change: check the current position before important decisions and have contracts and templates checked by a lawyer in your country."
+};
+
 export function bookPage(t, key, sizes) {
   const b = BOOKS[key];
   const crumbs = [[path(t, "home"), t.ui.home], [null, b.label]];
