@@ -462,8 +462,8 @@ export default {
     shop: {
       hero: {
         label: "Shop",
-        h1: "Compliancekits en boeken, *voor Europese bedrijven.*",
-        lead: "Praktische hulpmiddelen voor de regels waar kleine en middelgrote bedrijven vandaag mee werken: negen kant-en-klare kits voor de AVG, de EU AI Act, NIS2, e-facturatie en meer, plus handboeken op papier. In vijf talen, eenmalige betaling.",
+        h1: "Boeken en compliancekits, *voor Europese bedrijven.*",
+        lead: "Acht praktische handboeken en negen kant-en-klare kits voor de regels waar kleine en middelgrote bedrijven vandaag mee werken: de AVG, de EU AI Act, NIS2, import, e-facturatie en meer. In vijf talen, eenmalige betaling.",
         cta1: "Naar de bundel",
         cta2: "Alle kits bekijken",
         cta3: "Bekijk de boeken",
@@ -471,6 +471,10 @@ export default {
       },
       kits: { label: "Compliancekits", h2: "Negen kits. *Eén bundel om te beginnen.*", lead: "Elke kit behandelt één EU-wet, met kant-en-klare checklists, registers, beleidsteksten en sjablonen. De vijf basiskits zijn er als Notion-werkruimte of als Word-, Excel- en pdf-bestanden, en ook samen als bundel. De vier landenkits zijn er als Notion-template, in een editie die is afgestemd op het recht van uw land." },
       countryTag: "Landeneditie",
+      feat: { badge: "#1 Bestseller", rank: "#1 in Europees recht op Amazon", note: "Kindle-editie, december 2026", cta: "Kopen bij Amazon" },
+      tabs: { label: "Onderdelen van de shop", books: "Boeken", bundles: "Bundels", kits: "Notion-kits", dl: "Downloads", notionTag: "Notion" },
+      bun: { label: "Bundels", h2: "Vijf kits, *één prijs.*", lead: "AVG, AI-compliance, AI-beleid op het werk, loontransparantie en leveranciersbeoordeling in één aankoop: {bundle} in plaats van {full}. Als Notion-werkruimte of als Word-, Excel- en pdf-bestanden." },
+      dl: { label: "Downloads", h2: "Word, Excel & pdf, *zonder Notion.*", lead: "Dezelfde kits als bewerkbare bestanden: Word-documenten, een Excel-werkmap met registers en automatische termijnen, en pdf's om te printen.", note: "De vier landenkits (NIS2, e-facturatie, klokkenluiders, toegankelijkheid) zijn voorlopig beschikbaar als Notion-template." },
       cat: "Notion-template",
       notion: "Gemaakt voor Notion · ook als Word, Excel & pdf",
       edNotion: "Notion-template",
@@ -480,13 +484,16 @@ export default {
       vs: "{bundle} in plaats van {full}",
       buy: "Kopen via Gumroad",
       more: { label: "Landedities", h2: "Vier nieuwe kits, *gemaakt voor uw land.*", lead: "NIS2, e-facturatie, klokkenluiders en toegankelijkheid. Deze kits zijn er als Notion-template, met een eigen editie per land: de Nederlandse editie volgens Nederlands recht, plus een Engelse EU-editie en edities voor Duitsland & Oostenrijk, Spanje en Kroatië. Ze worden los verkocht en zitten niet in de bundel." },
-      books: { label: "Boeken", h2: "Handboeken, *op papier.*", lead: "Diepgaande gidsen voor kleine en middelgrote bedrijven: EU-compliance, AI op het werk, bedrijfsoprichting en import, met checklists, sjablonen en uitgewerkte voorbeelden. Paperback, verkrijgbaar bij Amazon.", format: "Paperback", buy: "Kopen bij Amazon",
+      books: { label: "Boeken", h2: "Acht handboeken, *op papier en voor Kindle.*", lead: "Diepgaande gidsen voor kleine en middelgrote bedrijven: EU-compliance, AI op het werk, bedrijfsoprichting, import en bedrijfsvoering, met checklists, sjablonen en uitgewerkte voorbeelden. Verkrijgbaar bij Amazon.", format: "Paperback", buy: "Kopen bij Amazon", formats: { paperback: "Paperback", kindle: "Kindle", hardcover: "Gebonden", both: "Paperback & Kindle" }, filter: "Boeken filteren op taal", all: "Alle", langNames: { en: "Engels", de: "Duits" },
         items: {
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "Engels", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Tien hoofdstukken, van de AVG en de AI-verordening tot NIS2 en e-facturatie, met 52 praktische registers, checklists en modelteksten voor bedrijven in heel Europa." },
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "Duits", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "De Duitse editie voor bedrijven in **Duitsland en Oostenrijk**: dezelfde onderwerpen, uitgelegd naar nationaal recht." },
           atlas: { t: "The Incorporation Atlas: 2027 Edition", cover: "The Incorporation Atlas", ed: "2027 Edition", lang: "Engels", s: "20 jurisdictions · Eligibility · Banking · Tax · Three-year costs", p: "Waar registreren, wat het kost en hoe belasting werkt: **20 jurisdicties** vergeleken op toegang, bankrekening en echte kosten over drie jaar, met vier uitgewerkte praktijkcases en een gratis Excel-werkboek." },
           ki: { t: "KI im Unternehmen: Das Praxishandbuch 2027", cover: "KI im Unternehmen", ed: "Ausgabe 2027", lang: "Duits", s: "EU AI Act · DSGVO · KI-Richtlinie · Arbeitsrecht · Haftung", p: "Voor kleine en middelgrote bedrijven in **Duitsland en Oostenrijk**: de EU AI-verordening, AVG en arbeidsrecht in de praktijk, met een volledig model-AI-beleid, 15 sjablonen, checklists en een implementatieplan van 30 dagen." },
-          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "Duits", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "Voor Duitse bedrijven die in China inkopen: leveranciers controleren, invoerrechten en kostprijs tot het magazijn berekenen en productregels uitzoeken vóór u betaalt. 30 stappen, 5 rekenvoorbeelden en 20 sjablonen." }
+          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "Duits", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "Voor Duitse bedrijven die in China inkopen: leveranciers controleren, invoerrechten en kostprijs tot het magazijn berekenen en productregels uitzoeken vóór u betaalt. 30 stappen, 5 rekenvoorbeelden en 20 sjablonen." },
+          importer: { t: "EU Importer Obligations 2027: The Practical Handbook", cover: "EU Importer Obligations", ed: "2027 Edition", lang: "Engels", s: "GPSR · Verpakking (PPWR) · Productaansprakelijkheid · Douane", p: "Voor importeurs en online verkopers die goederen in de EU brengen: productveiligheid, verpakking, de nieuwe productaansprakelijkheid en douane, met een overzicht van zes landen, zes praktijkcases en **20 sjablonen en checklists**." },
+          pflichten: { t: "Importeur-Pflichten 2027: Das Praxishandbuch", cover: "Importeur-Pflichten", ed: "Ausgabe 2027", lang: "Duits", s: "Produktsicherheit · Verpackung · Produkthaftung · Zoll", p: "Het Duitse origineel van het importeurshandboek, voor importeurs en online verkopers in **Duitsland**, met 20 sjablonen en checklists." },
+          gf: { t: "Das Geschäftsführer-Handbuch 2027", cover: "Geschäftsführer-Handbuch", ed: "Ausgabe 2027", lang: "Duits", s: "GmbH · UG · Haftung · Pflichten · Krise", p: "Voor bestuurders van een **GmbH of UG in Duitsland**: plichten, aansprakelijkheid, financiën, personeel, compliance en crisis, met 12 sjablonen, checklists en praktijkvoorbeelden." }
         } },
       items: {
         nis2: { t: "NIS2-kit Nederland", s: "Cyberbeveiligingswet (Cbw)", p: "Toepasselijkheidscheck, toezichthouders en CSIRT's, maatregelen-, risico- en leveranciersregister en een incidentenregister met termijnen van 24 uur, 72 uur en 1 maand." },

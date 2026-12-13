@@ -1,6 +1,6 @@
 // Inner pages — all built from the shared components so every page follows one system.
 import { esc, fmt, path, icon } from "../lib.mjs";
-import { SHOP, SHOP_NEW, kitUrl, BOOKS, bookUrl, SITE_URL, CONTACT, FOUNDER } from "../config.mjs";
+import { SHOP, SHOP_NEW, kitUrl, BOOKS, bookUrl, FEATURED_BOOK, SITE_URL, CONTACT, FOUNDER } from "../config.mjs";
 import { articleCard } from "./article.mjs";
 import { kitHref, KIT_PAGES_UI } from "./kit.mjs";
 import { pageHero, head, features, steps, faq, band, matrix, disclaimer, table, prose, form, ml, btn, art } from "../components.mjs";
@@ -290,44 +290,88 @@ function countryCards(t, offset = 0) {
       </article>`;
   }).join("");
 }
-/* Books: the two print handbooks, linking to Amazon. The cover is drawn in HTML/CSS unless a cover image is set. */
+/* ---------------- Shop: books, bundles, Notion kits and downloads on one page ---------------- */
+// globe line drawn behind every book cover: ties the black covers to the Lexora planet and lifts them off the background
+const GLOBE = `<img class="bk-globe" src="/assets/img/books/globe-500.webp" srcset="/assets/img/books/globe-500.webp 500w, /assets/img/books/globe-900.webp 900w" sizes="(max-width:600px) 50vw, 14vw" width="500" height="500" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
+const bookFmt = (t, x) => t.pages.shop.books.formats[x.fmt || "paperback"];
+const bookImg = (x, it, sizes, eager = false) => `<img src="/assets/img/books/${x.img}-600.webp" srcset="/assets/img/books/${x.img}-600.webp 600w, /assets/img/books/${x.img}-1200.webp 1200w" sizes="${sizes}" width="600" height="${x.h || 848}" alt="${esc(it.t)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+const bookLang = (x) => x.lang || x.key;
+/* Book cards: a lit stage per cover (lime glow + globe line), then title, topics and the Amazon link.
+   Language chips filter the grid (site.js); without JS every book shows. */
 export function bookCards(t) {
   const b = t.pages.shop.books;
-  const SOON = { en: "Coming soon", de: "Demnächst erhältlich", nl: "Binnenkort verkrijgbaar", es: "Próximamente", hr: "Uskoro u prodaji" };
-  const bl = (x) => x.lang || x.key;
-  // German page: German-language titles first; elsewhere config order
-  const list = t.lang === "de" ? [...BOOKS.filter((x) => bl(x) === "de"), ...BOOKS.filter((x) => bl(x) !== "de")] : BOOKS;
-  return `<div class="books">${list.map((x, i) => {
-    const it = b.items[x.key], soon = x.soon && !x.asin && !x.url, u = soon ? "" : bookUrl(x, t.lang);
-    const cover = x.img
-      ? `<img src="/assets/img/books/${x.img}-600.webp" srcset="/assets/img/books/${x.img}-600.webp 600w, /assets/img/books/${x.img}-1200.webp 1200w" sizes="(max-width:520px) 40vw, (max-width:960px) 42vw, 22vw" width="600" height="${x.h || 848}" alt="${esc(it.t)}" loading="lazy" decoding="async">`
-      : `<div class="book-cover" aria-hidden="true"><span class="bc-ed">${esc(it.ed)}</span><span class="bc-t">${esc(it.cover)}</span><span class="bc-s">${esc(it.s)}</span><span class="bc-a">${esc(FOUNDER.name)}<i>Lexora Digital</i></span></div>`;
-    const media = soon ? `<div class="book-media">${cover}</div>` : `<a class="book-media" href="${u}" rel="noopener" tabindex="-1">${cover}</a>`;
-    const cta = soon
-      ? `<span class="btn btn-sm book-soon">${esc(SOON[t.lang] || SOON.en)}</span>`
-      : `<a class="btn btn-lime btn-sm" href="${u}" rel="noopener" aria-label="${esc(`${b.buy}: ${it.t}`)}">${icon("arrow", 16, 2)}${esc(b.buy)}</a>`;
-    return `<article class="book reveal${i % 2 ? " d1" : ""}">
-        ${media}
-        <div class="book-body"><p class="cat">${esc(it.lang)} · ${esc(b.format)}</p><h3 class="h3">${esc(it.t)}</h3><p class="small dim" style="margin-top:10px;max-width:52ch">${fmt(it.p)}</p>
-        <div class="eds">${cta}</div></div>
+  const list = t.lang === "de" ? [...BOOKS.filter((x) => bookLang(x) === "de"), ...BOOKS.filter((x) => bookLang(x) !== "de")] : [...BOOKS.filter((x) => bookLang(x) !== "de"), ...BOOKS.filter((x) => bookLang(x) === "de")];
+  const langs = [...new Set(list.map(bookLang))];
+  const chips = `<div class="chips reveal" role="group" aria-label="${esc(b.filter)}"><button type="button" class="chip on" data-filter="all" aria-pressed="true">${esc(b.all)} <span>${list.length}</span></button>${langs.map((l) => `<button type="button" class="chip" data-filter="${l}" aria-pressed="false">${esc(b.langNames[l])} <span>${list.filter((x) => bookLang(x) === l).length}</span></button>`).join("")}</div>`;
+  return `${chips}<div class="bks" data-filtered>${list.map((x, i) => {
+    const it = b.items[x.key], u = bookUrl(x, t.lang), top = x.key === FEATURED_BOOK;
+    return `<article class="bk reveal${i % 4 ? ` d${i % 4}` : ""}" data-lang="${bookLang(x)}">
+        <a class="bk-stage" href="${u}" rel="noopener" tabindex="-1">${GLOBE}${bookImg(x, it, "(max-width:600px) 60vw, (max-width:1100px) 30vw, 18vw")}${top ? `<span class="bk-rank">${esc(t.pages.shop.feat.badge)}</span>` : ""}</a>
+        <div class="bk-body"><p class="cat">${esc(it.lang)} · ${esc(bookFmt(t, x))}</p><h3 class="bk-t">${esc(it.t)}</h3><p class="bk-s">${esc(it.s)}</p><p class="small dim bk-p">${fmt(it.p)}</p>
+        <a class="btn btn-lime btn-sm" href="${u}" rel="noopener" aria-label="${esc(`${b.buy}: ${it.t}`)}">${icon("arrow", 16, 2)}${esc(b.buy)}</a></div>
       </article>`;
   }).join("")}</div>`;
 }
+/* Hero aside: the bestseller on its own stage */
+function shopFeat(t) {
+  const f = t.pages.shop.feat, x = BOOKS.find((b) => b.key === FEATURED_BOOK), it = t.pages.shop.books.items[x.key], u = bookUrl(x, t.lang);
+  return `<div class="feat-book">
+      <a class="bk-stage big" href="${u}" rel="noopener" tabindex="-1">${GLOBE}${bookImg(x, it, "(max-width:960px) 70vw, 30vw", true)}</a>
+      <div class="feat-meta"><p class="rank-chip">${icon("check", 14, 2.2)}${esc(f.rank)}</p><p class="feat-t">${esc(it.t)}</p><p class="small dim">${esc(f.note)}</p>
+      <a class="btn btn-lime btn-sm" href="${u}" rel="noopener">${icon("arrow", 16, 2)}${esc(f.cta)}</a></div>
+    </div>`;
+}
+function shopTabs(t) {
+  const tb = t.pages.shop.tabs, n = { bundles: 2, kits: SHOP.length - 1 + SHOP_NEW.length, dl: SHOP.length, books: BOOKS.length };
+  return `<nav class="shop-tabs" aria-label="${esc(tb.label)}"><div class="wrap"><ul>${["books", "bundles", "kits", "dl"].map((k) => `<li><a href="#${k}" data-tab="${k}">${esc(tb[k])}<span>${n[k]}</span></a></li>`).join("")}</ul></div></nav>`;
+}
+/* the bundle, once, with both editions */
+function bundleFeature(t) {
+  const p = t.pages.shop, vs = shopPrices(t), [bundle] = SHOP, b = p.items.bundle;
+  return `<article class="proj feat reveal" id="bundle">
+        <div class="media">${shopCover(bundle, b.t, "(max-width:960px) 100vw, 64vw")}</div>
+        <div class="side"><p class="num">${esc(p.num)}</p><p class="cat" style="margin-top:18px">${esc(p.bundleCat)}</p><h3 class="h3">${esc(b.t)}</h3><p class="body">${fmt(b.p)}</p><p class="svc">${esc(vs(p.vs))}</p>
+        <div class="eds"><a class="btn btn-lime btn-sm" href="${bundle.url}" rel="noopener"><img src="/assets/img/shop/notion-64.png" width="62" height="64" alt="">${esc(p.edNotion)}</a><a class="btn btn-ghost btn-sm" href="${bundle.dl}" rel="noopener">${icon("download", 16, 2)}${esc(p.edDl)}</a></div></div>
+      </article>`;
+}
+/* Notion kits: the five core kits and the four country editions in one grid, Notion button only */
+function notionKits(t) {
+  const p = t.pages.shop, [, ...kits] = SHOP;
+  const all = [...kits.map((x) => ({ x, u: x.url, c: false })), ...SHOP_NEW.map((x) => ({ x, u: kitUrl(x, t.lang), c: true }))];
+  return `<div class="strip">${all.map(({ x, u, c }, i) => {
+    const it = p.items[x.key];
+    return `<article class="proj s reveal${i % 3 ? ` d${i % 3}` : ""}">
+        <div class="media">${shopCover(x, it.t, "(max-width:960px) 100vw, 33vw")}<span class="ftag">${esc(p.tabs.notionTag)}</span>${c ? `<span class="ctag">${esc(p.countryTag)}</span>` : ""}</div>
+        <div class="meta"><div><p class="cat">${esc(it.s)}</p><h3 class="h3">${esc(it.t)}</h3><p class="small dim" style="margin-top:8px;max-width:46ch">${fmt(it.p)}</p><p class="price-line"><b>${esc(money(t, x.price))}</b> · ${esc(p.buy)}</p><div class="eds"><a class="btn btn-lime btn-sm" href="${u}" rel="noopener" aria-label="${esc(`${p.buy}: ${it.t}, ${p.edNotion} (${money(t, x.price)})`)}"><img src="/assets/img/shop/notion-64.png" width="62" height="64" alt="">${esc(p.edNotion)}</a></div>${kitHref(t, x.key) ? `<a class="link kit-more" href="${kitHref(t, x.key)}">${esc(KIT_PAGES_UI(t).details)}<span class="sr">: ${esc(it.t)}</span> ${icon("arrow", 15, 1.8)}</a>` : ""}</div></div>
+      </article>`;
+  }).join("")}</div>`;
+}
+/* Downloads: Word, Excel & PDF editions, as compact rows */
+function dlCards(t) {
+  const p = t.pages.shop;
+  const files = `<span class="ft" aria-hidden="true"><i class="w">W</i><i class="x">X</i><i class="pdf">PDF</i></span>`;
+  return `<div class="dls">${SHOP.map((x, i) => {
+    const it = p.items[x.key];
+    return `<article class="dl reveal${i % 2 ? " d1" : ""}${x.key === "bundle" ? " dl-b" : ""}">
+        ${files}
+        <div class="dl-body"><p class="cat">${esc(it.s)}</p><h3 class="dl-t">${esc(it.t)}</h3><p class="small dim">${fmt(it.p)}</p></div>
+        <div class="dl-buy"><b>${esc(money(t, x.price))}</b><a class="btn btn-ghost btn-sm" href="${x.dl}" rel="noopener" aria-label="${esc(`${p.buy}: ${it.t}, ${p.edDl} (${money(t, x.price)})`)}">${icon("download", 16, 2)}${esc(p.edDl)}</a></div>
+      </article>`;
+  }).join("")}</div><p class="small dim dl-note reveal">${fmt(p.dl.note)}</p>`;
+}
 export function shop(t) {
   const p = t.pages.shop, vs = shopPrices(t);
-  const [bundle] = SHOP;
+  const sectionX = (id, h, body, cls = "") => `<section class="section rule shop-sec ${cls}" id="${id}" aria-labelledby="h-${id}"><div class="wrap">${head({ ...h, id: `h-${id}` })}${body}</div></section>`;
   return [
     pageHero({ label: p.hero.label, glyph: "§", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.shop),
-      actions: [{ href: "#bundle", label: `${p.hero.cta1} · ${money(t, bundle.price)}`, primary: true }, { href: "#kits", label: p.hero.cta2 }, { href: "#books", label: p.hero.cta3 }],
-      extra: `<p class="notion-badge rise d4"><img src="/assets/img/shop/notion-128.png" width="123" height="128" alt="">${esc(p.notion)}</p><ul class="points rise d4">${p.hero.points.map((x) => `<li>${icon("check", 16, 2)}${esc(x)}</li>`).join("")}</ul>` }),
-    `<section class="section rule shop-kits" id="kits" aria-labelledby="s1"><div class="wrap">
-      ${head({ label: p.kits.label, h2: p.kits.h2, lead: p.kits.lead, id: "s1" })}
-      ${kitCards(t, true)}
-    </div></section>`,
-    `<section class="section rule shop-kits" id="books" aria-labelledby="s1c"><div class="wrap">
-      ${head({ label: p.books.label, h2: p.books.h2, lead: p.books.lead, id: "s1c" })}
-      ${bookCards(t)}
-    </div></section>`,
+      actions: [{ href: "#books", label: p.hero.cta3, primary: true }, { href: "#bundles", label: p.hero.cta1 }],
+      aside: shopFeat(t),
+      extra: `<ul class="points rise d4">${p.hero.points.map((x) => `<li>${icon("check", 16, 2)}${esc(x)}</li>`).join("")}</ul>` }),
+    shopTabs(t),
+    sectionX("books", { label: p.books.label, h2: p.books.h2, lead: p.books.lead }, bookCards(t), "shop-books"),
+    sectionX("bundles", { label: p.bun.label, h2: p.bun.h2, lead: vs(p.bun.lead) }, bundleFeature(t), "shop-kits"),
+    sectionX("kits", { label: p.kits.label, h2: p.kits.h2, lead: p.kits.lead }, notionKits(t), "shop-kits"),
+    sectionX("dl", { label: p.dl.label, h2: p.dl.h2, lead: p.dl.lead }, dlCards(t), "shop-dl"),
     sec(`${head({ label: p.how.label, h2: p.how.h2, lead: p.how.lead, id: "s2" })}${steps(p.how.steps)}`, "trust", "s2"),
     sec(`${head({ label: p.bounds.label, h2: p.bounds.h2, id: "s3" })}
       <div class="bounds reveal"><div><h3>${icon("check", 18, 2)} ${esc(p.bounds.doT)}</h3><ul class="tick">${p.bounds.do.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul></div>
@@ -335,11 +379,11 @@ export function shop(t) {
     sec(`<div class="split">
       <div>${ml(p.faq.label)}<h2 class="h2 reveal" id="s4" style="margin-top:24px">${fmt(p.faq.h2)}</h2></div>
       ${faq(p.faq.items)}</div>`, "rule", "s4"),
-    band({ h2: p.band.h2, lead: vs(p.band.lead), actions: [{ href: "#bundle", label: p.band.cta, primary: true }, { href: path(t, "check"), label: t.nav.check[0] }] }),
+    band({ h2: p.band.h2, lead: vs(p.band.lead), actions: [{ href: "#bundles", label: p.band.cta, primary: true }, { href: path(t, "check"), label: t.nav.check[0] }] }),
     `<div class="wrap fine">${disclaimer(p.disclaimer)}</div>`
   ].join("\n");
 }
-/* schema.org: the products on the Templates page, with their offers */
+
 export function shopLd(t) {
   const p = t.pages.shop;
   return {
@@ -354,7 +398,7 @@ export function shopLd(t) {
       }
     })).concat(BOOKS.map((x, i) => ({
       "@type": "ListItem", position: SHOP.length + SHOP_NEW.length + i + 1,
-      item: { "@type": "Book", name: p.books.items[x.key].t, author: { "@type": "Person", name: FOUNDER.name }, bookFormat: "https://schema.org/Paperback", inLanguage: x.lang || x.key, publisher: { "@type": "Organization", name: "Lexora Digital" }, url: bookUrl(x, t.lang) }
+      item: { "@type": "Book", name: p.books.items[x.key].t, author: { "@type": "Person", name: FOUNDER.name }, bookFormat: `https://schema.org/${{ kindle: "EBook", hardcover: "Hardcover" }[x.fmt] || "Paperback"}`, image: `${SITE_URL}/assets/img/books/${x.img}-1200.webp`, inLanguage: x.lang || x.key, publisher: { "@type": "Organization", name: "Lexora Digital" }, url: bookUrl(x, t.lang) }
     })))
   };
 }

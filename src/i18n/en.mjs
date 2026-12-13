@@ -463,8 +463,8 @@ export default {
     shop: {
       hero: {
         label: "Shop",
-        h1: "Compliance kits and books, *for European businesses.*",
-        lead: "Practical tools for the rules small and medium-sized businesses deal with today: nine ready-to-use kits for the GDPR, the EU AI Act, NIS2, e-invoicing and more, plus handbooks in print. In five languages, one-time payment.",
+        h1: "Books and compliance kits, *for European businesses.*",
+        lead: "Eight practical handbooks and nine ready-to-use kits for the rules small and medium-sized businesses deal with today: the GDPR, the EU AI Act, NIS2, importing, e-invoicing and more. In five languages, one-time payment.",
         cta1: "Get the bundle",
         cta2: "See all kits",
         cta3: "See the books",
@@ -472,6 +472,10 @@ export default {
       },
       kits: { label: "Compliance kits", h2: "Nine kits. *One bundle to start.*", lead: "Each kit covers one EU law with ready-made checklists, registers, policies and templates. The five core kits come as a Notion workspace or as Word, Excel and PDF files, and are also sold together as a bundle. The four country kits come as Notion templates, in an edition adapted to your country's law." },
       countryTag: "Country edition",
+      feat: { badge: "#1 Bestseller", rank: "#1 in European Law on Amazon", note: "Kindle edition, December 2026", cta: "Buy on Amazon" },
+      tabs: { label: "Shop sections", books: "Books", bundles: "Bundles", kits: "Notion kits", dl: "Downloads", notionTag: "Notion" },
+      bun: { label: "Bundles", h2: "Five kits, *one price.*", lead: "GDPR, AI compliance, AI workplace policy, pay transparency and supplier assessment in one purchase: {bundle} instead of {full}. As a Notion workspace or as Word, Excel and PDF files." },
+      dl: { label: "Downloads", h2: "Word, Excel & PDF, *no Notion needed.*", lead: "The same kits as ready-to-edit files: Word documents, an Excel workbook with registers and automatic deadlines, and PDFs to print.", note: "The four country kits (NIS2, e-invoicing, whistleblowing, accessibility) are available as Notion templates for now." },
       cat: "Notion template",
       notion: "Made for Notion · also as Word, Excel & PDF",
       edNotion: "Notion template",
@@ -481,13 +485,16 @@ export default {
       vs: "{bundle} instead of {full}",
       buy: "Buy on Gumroad",
       more: { label: "Country editions", h2: "Four more kits, *built for your country.*", lead: "NIS2, e-invoicing, whistleblowing and the European Accessibility Act. These kits come as Notion templates, with one edition per country: the EU edition in English, plus German (Germany & Austria), Dutch, Spanish and Croatian editions adapted to national law. They are sold separately and are not part of the bundle." },
-      books: { label: "Books", h2: "Handbooks, *in print.*", lead: "In-depth guides for small and medium-sized businesses: EU compliance, AI at work, company formation and importing, with checklists, templates and worked examples. Paperback, available on Amazon.", format: "Paperback", buy: "Buy on Amazon",
+      books: { label: "Books", h2: "Eight handbooks, *in print and on Kindle.*", lead: "In-depth guides for small and medium-sized businesses: EU compliance, AI at work, company formation, importing and running a company, with checklists, templates and worked examples. Available on Amazon.", format: "Paperback", buy: "Buy on Amazon", formats: { paperback: "Paperback", kindle: "Kindle", hardcover: "Hardcover", both: "Paperback & Kindle" }, filter: "Filter books by language", all: "All", langNames: { en: "English", de: "German" },
         items: {
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "English", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Ten chapters, from the GDPR and the AI Act to NIS2 and e-invoicing, with 52 practical records, checklists and model texts for businesses across Europe." },
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "German", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "The German edition, written for businesses in **Germany and Austria**: the same topics, explained against national law, with checklists, forms and model texts." },
           atlas: { t: "The Incorporation Atlas: 2027 Edition", cover: "The Incorporation Atlas", ed: "2027 Edition", lang: "English", s: "20 jurisdictions · Eligibility · Banking · Tax · Three-year costs", p: "Where to register, what it costs and how tax works: **20 jurisdictions** compared on eligibility, banking and real three-year costs, with four worked founder cases and a free companion workbook." },
           ki: { t: "KI im Unternehmen: Das Praxishandbuch 2027", cover: "KI im Unternehmen", ed: "Ausgabe 2027", lang: "German", s: "EU AI Act · DSGVO · KI-Richtlinie · Arbeitsrecht · Haftung", p: "For small and medium-sized businesses in **Germany and Austria**: the EU AI Act, GDPR and employment law in practice, with a complete model AI policy, 15 templates, checklists and a 30-day rollout plan." },
-          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "German", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "For German businesses buying from China: check suppliers, calculate duty and landed cost, and clear product law before you pay. 30 steps, 5 worked examples and 20 templates." }
+          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "German", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "For German businesses buying from China: check suppliers, calculate duty and landed cost, and clear product law before you pay. 30 steps, 5 worked examples and 20 templates." },
+          importer: { t: "EU Importer Obligations 2027: The Practical Handbook", cover: "EU Importer Obligations", ed: "2027 Edition", lang: "English", s: "GPSR · Packaging (PPWR) · Product liability · Customs", p: "For importers and online sellers bringing goods into the EU: product safety, packaging, the new product liability rules and customs, with a six-country overview, six practical cases and **20 templates and checklists**." },
+          pflichten: { t: "Importeur-Pflichten 2027: Das Praxishandbuch", cover: "Importeur-Pflichten", ed: "Ausgabe 2027", lang: "German", s: "Produktsicherheit · Verpackung · Produkthaftung · Zoll", p: "The German original of the importer handbook, for importers and online sellers in **Germany**: product safety, packaging, product liability and customs, with 20 templates and checklists." },
+          gf: { t: "Das Geschäftsführer-Handbuch 2027", cover: "Geschäftsführer-Handbuch", ed: "Ausgabe 2027", lang: "German", s: "GmbH · UG · Haftung · Pflichten · Krise", p: "For managing directors of a **GmbH or UG in Germany**: duties, liability, finances, staff, compliance and crisis, with 12 templates, checklists and worked cases." }
         } },
       items: {
         nis2: { t: "EU NIS2 Compliance Kit", s: "Directive (EU) 2022/2555", p: "A scope checker, an authority directory for six countries, the Art. 21 control register, risk and supplier registers and an incident log with 24 h / 72 h / 1-month deadlines." },

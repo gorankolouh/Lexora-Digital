@@ -462,8 +462,8 @@ export default {
     shop: {
       hero: {
         label: "Tienda",
-        h1: "Kits de cumplimiento y libros, *para empresas europeas.*",
-        lead: "Herramientas prácticas para las normas con las que trabajan hoy las pequeñas y medianas empresas: nueve kits listos para usar para el RGPD, la Ley de IA de la UE, NIS2, la factura electrónica y más, además de manuales en papel. En cinco idiomas, pago único.",
+        h1: "Libros y kits de cumplimiento, *para empresas europeas.*",
+        lead: "Ocho manuales prácticos y nueve kits listos para usar para las normas con las que trabajan hoy las pequeñas y medianas empresas: el RGPD, la Ley de IA de la UE, NIS2, la importación, la factura electrónica y más. En cinco idiomas, pago único.",
         cta1: "Ver el pack",
         cta2: "Ver todos los kits",
         cta3: "Ver los libros",
@@ -471,6 +471,10 @@ export default {
       },
       kits: { label: "Kits de cumplimiento", h2: "Nueve kits. *Un paquete para empezar.*", lead: "Cada kit cubre una ley de la UE con listas de control, registros, políticas y plantillas listas para usar. Los cinco kits principales están disponibles como espacio de trabajo de Notion o como archivos Word, Excel y PDF, y también juntos en un paquete. Los cuatro kits nacionales son plantillas de Notion, en una edición adaptada a la ley de su país." },
       countryTag: "Edición nacional",
+      feat: { badge: "N.º 1 en ventas", rank: "N.º 1 en Derecho europeo en Amazon", note: "Edición Kindle, diciembre de 2026", cta: "Comprar en Amazon" },
+      tabs: { label: "Secciones de la tienda", books: "Libros", bundles: "Packs", kits: "Kits de Notion", dl: "Descargas", notionTag: "Notion" },
+      bun: { label: "Packs", h2: "Cinco kits, *un solo precio.*", lead: "RGPD, cumplimiento de IA, política de IA en el trabajo, transparencia retributiva y evaluación de proveedores en una sola compra: {bundle} en lugar de {full}. Como espacio de Notion o en archivos Word, Excel y PDF." },
+      dl: { label: "Descargas", h2: "Word, Excel y PDF, *sin necesidad de Notion.*", lead: "Los mismos kits en archivos editables: documentos Word, un libro de Excel con registros y plazos automáticos, y PDF para imprimir.", note: "Los cuatro kits nacionales (NIS2, factura electrónica, canal de denuncias, accesibilidad) están disponibles por ahora como plantillas de Notion." },
       cat: "Plantilla de Notion",
       notion: "Hecho para Notion · también en Word, Excel y PDF",
       edNotion: "Plantilla de Notion",
@@ -480,13 +484,16 @@ export default {
       vs: "{bundle} en lugar de {full}",
       buy: "Comprar en Gumroad",
       more: { label: "Ediciones por país", h2: "Cuatro kits más, *hechos para su país.*", lead: "NIS2, factura electrónica, canal de denuncias y accesibilidad. Estos kits son plantillas de Notion, con una edición por país: la edición española adaptada a la normativa nacional, además de una edición europea en inglés y ediciones para Alemania y Austria, Países Bajos y Croacia. Se venden por separado y no forman parte del pack." },
-      books: { label: "Libros", h2: "Manuales, *en papel.*", lead: "Guías completas para pequeñas y medianas empresas: cumplimiento en la UE, IA en el trabajo, creación de empresas e importación, con listas de control, plantillas y ejemplos prácticos. Tapa blanda, disponible en Amazon.", format: "Tapa blanda", buy: "Comprar en Amazon",
+      books: { label: "Libros", h2: "Ocho manuales, *en papel y en Kindle.*", lead: "Guías completas para pequeñas y medianas empresas: cumplimiento en la UE, IA en el trabajo, creación de empresas, importación y dirección de empresas, con listas de control, plantillas y ejemplos prácticos. Disponibles en Amazon.", format: "Tapa blanda", buy: "Comprar en Amazon", formats: { paperback: "Tapa blanda", kindle: "Kindle", hardcover: "Tapa dura", both: "Tapa blanda y Kindle" }, filter: "Filtrar libros por idioma", all: "Todos", langNames: { en: "Inglés", de: "Alemán" },
         items: {
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "Inglés", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Diez capítulos, del RGPD y el Reglamento de IA a NIS2 y la factura electrónica, con 52 registros prácticos, listas de control y modelos para empresas de toda Europa." },
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "Alemán", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "La edición alemana para empresas en **Alemania y Austria**: los mismos temas, explicados según el derecho nacional." },
           atlas: { t: "The Incorporation Atlas: 2027 Edition", cover: "The Incorporation Atlas", ed: "2027 Edition", lang: "Inglés", s: "20 jurisdictions · Eligibility · Banking · Tax · Three-year costs", p: "Dónde registrar una empresa, cuánto cuesta y cómo funcionan los impuestos: **20 jurisdicciones** comparadas por requisitos, banca y coste real a tres años, con cuatro casos prácticos y un libro de Excel gratuito." },
           ki: { t: "KI im Unternehmen: Das Praxishandbuch 2027", cover: "KI im Unternehmen", ed: "Ausgabe 2027", lang: "Alemán", s: "EU AI Act · DSGVO · KI-Richtlinie · Arbeitsrecht · Haftung", p: "Para pequeñas y medianas empresas en **Alemania y Austria**: el Reglamento europeo de IA, el RGPD y el derecho laboral en la práctica, con una política de IA modelo completa, 15 plantillas, listas de control y un plan de implantación de 30 días." },
-          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "Alemán", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "Para empresas alemanas que compran en China: verificar proveedores, calcular aranceles y coste hasta el almacén y aclarar la normativa de producto antes de pagar. 30 pasos, 5 ejemplos calculados y 20 plantillas." }
+          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "Alemán", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "Para empresas alemanas que compran en China: verificar proveedores, calcular aranceles y coste hasta el almacén y aclarar la normativa de producto antes de pagar. 30 pasos, 5 ejemplos calculados y 20 plantillas." },
+          importer: { t: "EU Importer Obligations 2027: The Practical Handbook", cover: "EU Importer Obligations", ed: "2027 Edition", lang: "Inglés", s: "GPSR · Envases (PPWR) · Responsabilidad por productos · Aduanas", p: "Para importadores y vendedores online que introducen mercancías en la UE: seguridad de los productos, envases, las nuevas normas de responsabilidad por productos y aduanas, con un resumen de seis países, seis casos prácticos y **20 plantillas y listas de control**." },
+          pflichten: { t: "Importeur-Pflichten 2027: Das Praxishandbuch", cover: "Importeur-Pflichten", ed: "Ausgabe 2027", lang: "Alemán", s: "Produktsicherheit · Verpackung · Produkthaftung · Zoll", p: "El original alemán del manual para importadores, para importadores y vendedores online en **Alemania**, con 20 plantillas y listas de control." },
+          gf: { t: "Das Geschäftsführer-Handbuch 2027", cover: "Geschäftsführer-Handbuch", ed: "Ausgabe 2027", lang: "Alemán", s: "GmbH · UG · Haftung · Pflichten · Krise", p: "Para administradores de una **GmbH o UG en Alemania**: obligaciones, responsabilidad, finanzas, personal, cumplimiento y crisis, con 12 plantillas, listas de control y casos prácticos." }
         } },
       items: {
         nis2: { t: "Kit NIS2 España", s: "NIS2 · RDL 12/2018 · ENS", p: "Análisis de aplicabilidad, marco legal y autoridades, registro de medidas con correspondencia al ENS, registros de riesgos y proveedores, y registro de incidentes con plazos de 24 h, 72 h y 1 mes." },

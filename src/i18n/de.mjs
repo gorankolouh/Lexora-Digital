@@ -462,8 +462,8 @@ export default {
     shop: {
       hero: {
         label: "Shop",
-        h1: "Compliance-Kits und Bücher, *für Unternehmen in Europa.*",
-        lead: "Praktische Werkzeuge für die Regeln, mit denen kleine und mittlere Unternehmen heute arbeiten: neun sofort einsetzbare Kits für DSGVO, EU AI Act, NIS2, E-Rechnung und mehr, dazu Handbücher als Taschenbuch. In fünf Sprachen, einmalige Zahlung.",
+        h1: "Bücher und Compliance-Kits, *für Unternehmen in Europa.*",
+        lead: "Acht praxisnahe Handbücher und neun sofort einsetzbare Kits für die Regeln, mit denen kleine und mittlere Unternehmen heute arbeiten: DSGVO, EU AI Act, NIS2, Import, E-Rechnung und mehr. In fünf Sprachen, einmalige Zahlung.",
         cta1: "Zum Bundle",
         cta2: "Alle Kits ansehen",
         cta3: "Zu den Büchern",
@@ -471,6 +471,10 @@ export default {
       },
       kits: { label: "Compliance-Kits", h2: "Neun Kits. *Ein Bundle für den Einstieg.*", lead: "Jedes Kit deckt ein EU-Gesetz ab, mit fertigen Checklisten, Verzeichnissen, Richtlinien und Vorlagen. Die fünf Basis-Kits gibt es als Notion-Workspace oder als Word-, Excel- und PDF-Dateien, auch gemeinsam als Bundle. Die vier Länder-Kits gibt es als Notion-Vorlage, in einer Ausgabe für das Recht Ihres Landes." },
       countryTag: "Länderausgabe",
+      feat: { badge: "Nr. 1 Bestseller", rank: "Nr. 1 in Europarecht bei Amazon", note: "Kindle-Ausgabe, Dezember 2026", cta: "Bei Amazon kaufen" },
+      tabs: { label: "Bereiche des Shops", books: "Bücher", bundles: "Bundles", kits: "Notion-Kits", dl: "Downloads", notionTag: "Notion" },
+      bun: { label: "Bundles", h2: "Fünf Kits, *ein Preis.*", lead: "DSGVO, KI-Compliance, KI-Richtlinie, Entgelttransparenz und Dienstleisterprüfung in einem Kauf: {bundle} statt {full}. Als Notion-Workspace oder als Word-, Excel- und PDF-Dateien." },
+      dl: { label: "Downloads", h2: "Word, Excel & PDF, *ganz ohne Notion.*", lead: "Dieselben Kits als bearbeitbare Dateien: Word-Dokumente, eine Excel-Arbeitsmappe mit Verzeichnissen und automatischen Fristen sowie PDFs zum Ausdrucken.", note: "Die vier Länder-Kits (NIS2, E-Rechnung, Hinweisgeberschutz, Barrierefreiheit) gibt es vorerst als Notion-Vorlagen." },
       cat: "Notion-Vorlage",
       notion: "Gemacht für Notion · auch als Word, Excel & PDF",
       edNotion: "Notion-Vorlage",
@@ -480,13 +484,16 @@ export default {
       vs: "{bundle} statt {full}",
       buy: "Bei Gumroad kaufen",
       more: { label: "Länderausgaben", h2: "Vier weitere Kits, *für Ihr Land gebaut.*", lead: "NIS2, E-Rechnung, Hinweisgeberschutz und Barrierefreiheit. Diese Kits gibt es als Notion-Vorlage, mit einer eigenen Ausgabe je Land: die deutschsprachige Ausgabe für Deutschland und Österreich, dazu eine englische EU-Ausgabe sowie Ausgaben für die Niederlande, Spanien und Kroatien. Sie werden einzeln verkauft und sind nicht Teil des Bundles." },
-      books: { label: "Bücher", h2: "Handbücher, *gedruckt.*", lead: "Fundierte Leitfäden für kleine und mittlere Unternehmen: EU-Compliance, KI im Betrieb, Firmengründung und Import, mit Checklisten, Vorlagen und durchgerechneten Beispielen. Als Taschenbuch bei Amazon.", format: "Taschenbuch", buy: "Bei Amazon kaufen",
+      books: { label: "Bücher", h2: "Acht Handbücher, *gedruckt und für Kindle.*", lead: "Fundierte Leitfäden für kleine und mittlere Unternehmen: EU-Compliance, KI im Betrieb, Firmengründung, Import und Unternehmensführung, mit Checklisten, Vorlagen und durchgerechneten Beispielen. Bei Amazon erhältlich.", format: "Taschenbuch", buy: "Bei Amazon kaufen", formats: { paperback: "Taschenbuch", kindle: "Kindle", hardcover: "Gebundene Ausgabe", both: "Taschenbuch & Kindle" }, filter: "Bücher nach Sprache filtern", all: "Alle", langNames: { en: "Englisch", de: "Deutsch" },
         items: {
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "Deutsch", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "Für Unternehmen in **Deutschland und Österreich**: die wichtigsten Pflichten, erklärt mit Blick auf das nationale Recht, mit Checklisten, Formularen und Mustertexten." },
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "Englisch", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Die englische Ausgabe für Unternehmen in ganz Europa: zehn Kapitel von DSGVO und KI-Verordnung bis NIS2 und E-Rechnung, mit 52 Praxisvorlagen, Checklisten und Mustertexten." },
           atlas: { t: "The Incorporation Atlas: 2027 Edition", cover: "The Incorporation Atlas", ed: "2027 Edition", lang: "Englisch", s: "20 jurisdictions · Eligibility · Banking · Tax · Three-year costs", p: "Wo registrieren, was es kostet und wie die Steuer funktioniert: **20 Standorte** im Vergleich nach Zugang, Bankkonto und echten Kosten über drei Jahre, mit vier durchgerechneten Gründerfällen und kostenloser Excel-Arbeitsmappe." },
           ki: { t: "KI im Unternehmen: Das Praxishandbuch 2027", cover: "KI im Unternehmen", ed: "Ausgabe 2027", lang: "Deutsch", s: "EU AI Act · DSGVO · KI-Richtlinie · Arbeitsrecht · Haftung", p: "Für kleine und mittlere Unternehmen in **Deutschland und Österreich**: EU-KI-Verordnung, DSGVO und Arbeitsrecht in der Praxis, mit vollständiger Muster-KI-Richtlinie, 15 Vorlagen, Checklisten und 30-Tage-Umsetzungsplan." },
-          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "Deutsch", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "Für deutsche Unternehmen, die in China einkaufen: Lieferanten prüfen, Zoll und Kosten bis zum Lager berechnen, Produktrecht klären, bevor Sie zahlen. 30 Schritte, 5 Rechenbeispiele und 20 Vorlagen." }
+          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "Deutsch", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "Für deutsche Unternehmen, die in China einkaufen: Lieferanten prüfen, Zoll und Kosten bis zum Lager berechnen, Produktrecht klären, bevor Sie zahlen. 30 Schritte, 5 Rechenbeispiele und 20 Vorlagen." },
+          importer: { t: "EU Importer Obligations 2027: The Practical Handbook", cover: "EU Importer Obligations", ed: "2027 Edition", lang: "Englisch", s: "GPSR · Verpackung (PPWR) · Produkthaftung · Zoll", p: "Die englische EU-Ausgabe für Importeure und Online-Händler: Produktsicherheit, Verpackung, neue Produkthaftung und Zoll, mit Länderübersicht für sechs EU-Staaten, sechs Praxisfällen und **20 Vorlagen und Checklisten**." },
+          pflichten: { t: "Importeur-Pflichten 2027: Das Praxishandbuch", cover: "Importeur-Pflichten", ed: "Ausgabe 2027", lang: "Deutsch", s: "Produktsicherheit · Verpackung · Produkthaftung · Zoll", p: "Für Importeure und Online-Händler in **Deutschland**: Produktsicherheit nach GPSR, Verpackung, die neue Produkthaftung ab Dezember 2026 und Zoll, mit 20 Vorlagen, Checklisten und Download-Paket." },
+          gf: { t: "Das Geschäftsführer-Handbuch 2027", cover: "Geschäftsführer-Handbuch", ed: "Ausgabe 2027", lang: "Deutsch", s: "GmbH · UG · Haftung · Pflichten · Krise", p: "GmbH und UG sicher führen: Pflichten, Haftung, Finanzen, Personal, Compliance und Krise, mit **12 Vorlagen**, Checklisten und Fallbeispielen für Geschäftsführer in Deutschland." }
         } },
       items: {
         nis2: { t: "NIS2-Compliance-Kit Deutschland & Österreich", s: "BSIG · NISG 2026", p: "Betroffenheitsprüfung für DE und AT, Behördenverzeichnis, Maßnahmenregister nach § 30 BSIG, Risiko- und Lieferantenregister und ein Vorfallregister mit 24-h-, 72-h- und 1-Monats-Fristen." },

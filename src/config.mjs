@@ -62,8 +62,14 @@ export const BOOKS = [
   // newer titles: h = cover height at 600 px wide; soon: true shows "Coming soon" until an asin (or url) is set
   { key: "atlas", lang: "en", img: "atlas-en", h: 857, asin: "B0HT9K86ZT", year: "2027", store: { en: "com", de: "de", nl: "nl", es: "es", hr: "de" } },
   { key: "ki", lang: "de", img: "ki-unternehmen-de", h: 900, asin: "", url: "https://amzn.eu/d/054eMLbK", year: "2027", store: { en: "de", de: "de", nl: "de", es: "de", hr: "de" } },
-  { key: "china", lang: "de", img: "import-china-de", h: 900, asin: "", url: "https://amzn.eu/d/0d4whRWU", year: "2027", store: { en: "de", de: "de", nl: "de", es: "de", hr: "de" } }
+  { key: "china", lang: "de", img: "import-china-de", h: 900, asin: "", url: "https://amzn.eu/d/0d4whRWU", year: "2027", store: { en: "de", de: "de", nl: "de", es: "de", hr: "de" } },
+  // December 2026 titles. fmt = format label (paperback | kindle | hardcover | both = paperback & Kindle); swap asin/url when the final links are known
+  { key: "importer", lang: "en", img: "eu-importer-en", h: 960, asin: "", url: "https://amzn.eu/d/03gZhEK6", fmt: "both", year: "2027", store: { en: "com", de: "de", nl: "nl", es: "es", hr: "de" } },
+  { key: "pflichten", lang: "de", img: "importeur-pflichten-de", h: 960, asin: "", url: "https://amzn.eu/d/0gUZgjgr", fmt: "both", year: "2027", store: { en: "de", de: "de", nl: "de", es: "de", hr: "de" } },
+  { key: "gf", lang: "de", img: "geschaeftsfuehrer-de", h: 843, asin: "", url: "https://amzn.eu/d/02zyQLQ3", fmt: "hardcover", year: "2027", store: { en: "de", de: "de", nl: "de", es: "de", hr: "de" } }
 ];
+// FEATURED — the bestseller shown in the shop hero (key from BOOKS)
+export const FEATURED_BOOK = "de";
 export const bookUrl = (b, lang) => b.url || `https://www.amazon.${b.store[lang] || "com"}/dp/${b.asin}`;
 /* the buy link for a kit in a given language (country editions pick their own product) */
 export const kitUrl = (x, lang) => x.urls ? (x.urls[lang] || x.urls.en) : x.url;

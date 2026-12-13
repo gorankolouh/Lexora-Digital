@@ -462,8 +462,8 @@ export default {
     shop: {
       hero: {
         label: "Trgovina",
-        h1: "Kitovi za usklađenost i knjige, *za europska poduzeća.*",
-        lead: "Praktični alati za pravila s kojima mala i srednja poduzeća danas rade: devet gotovih kitova za GDPR, EU Akt o umjetnoj inteligenciji, NIS2, e-račune i drugo, te priručnici u tisku. Na pet jezika, jednokratno plaćanje.",
+        h1: "Knjige i kitovi za usklađenost, *za europska poduzeća.*",
+        lead: "Osam praktičnih priručnika i devet gotovih kitova za pravila s kojima mala i srednja poduzeća danas rade: GDPR, EU Akt o umjetnoj inteligenciji, NIS2, uvoz, e-računi i drugo. Na pet jezika, uz jednokratno plaćanje.",
         cta1: "Paket svih kitova",
         cta2: "Pogledajte sve kitove",
         cta3: "Pogledajte knjige",
@@ -471,6 +471,10 @@ export default {
       },
       kits: { label: "Kitovi za usklađenost", h2: "Devet kitova. *Jedan paket za početak.*", lead: "Svaki kit pokriva jedan propis EU-a, s gotovim kontrolnim popisima, evidencijama, politikama i predlošcima. Pet osnovnih kitova dostupno je kao Notion radni prostor ili kao Word, Excel i PDF datoteke, a i zajedno u paketu. Četiri nacionalna kita dolaze kao Notion predlošci, u izdanju prilagođenom pravu vaše zemlje." },
       countryTag: "Nacionalno izdanje",
+      feat: { badge: "Br. 1 bestseler", rank: "Br. 1 u europskom pravu na Amazonu", note: "Kindle izdanje, prosinac 2026.", cta: "Kupi na Amazonu" },
+      tabs: { label: "Dijelovi trgovine", books: "Knjige", bundles: "Paketi", kits: "Notion kitovi", dl: "Preuzimanja", notionTag: "Notion" },
+      bun: { label: "Paketi", h2: "Pet kitova, *jedna cijena.*", lead: "GDPR, usklađenost UI-ja, politika UI-ja na radnom mjestu, transparentnost plaća i procjena dobavljača u jednoj kupnji: {bundle} umjesto {full}. Kao Notion radni prostor ili kao Word, Excel i PDF datoteke." },
+      dl: { label: "Preuzimanja", h2: "Word, Excel i PDF, *bez Notiona.*", lead: "Isti kitovi kao datoteke koje možete uređivati: Word dokumenti, Excel radna knjiga s evidencijama i automatskim rokovima te PDF-ovi za ispis.", note: "Četiri nacionalna kita (NIS2, eRačun, prijava nepravilnosti, pristupačnost) zasad su dostupna kao Notion predlošci." },
       cat: "Notion predložak",
       notion: "Izrađeno za Notion · i kao Word, Excel i PDF",
       edNotion: "Notion predložak",
@@ -480,13 +484,16 @@ export default {
       vs: "{bundle} umjesto {full}",
       buy: "Kupi na Gumroadu",
       more: { label: "Nacionalna izdanja", h2: "Još četiri kita, *izrađena za Vašu zemlju.*", lead: "NIS2, eRačun, prijava nepravilnosti i pristupačnost. Ovi kitovi su Notion predlošci, s posebnim izdanjem za svaku zemlju: hrvatsko izdanje usklađeno s domaćim propisima, uz englesko EU izdanje te izdanja za Njemačku i Austriju, Nizozemsku i Španjolsku. Prodaju se zasebno i nisu dio paketa." },
-      books: { label: "Knjige", h2: "Priručnici, *u tisku.*", lead: "Temeljiti vodiči za mala i srednja poduzeća: usklađenost s pravom EU-a, UI na radnom mjestu, osnivanje tvrtke i uvoz, s kontrolnim popisima, predlošcima i razrađenim primjerima. Meki uvez, dostupno na Amazonu.", format: "Meki uvez", buy: "Kupi na Amazonu",
+      books: { label: "Knjige", h2: "Osam priručnika, *u tisku i na Kindleu.*", lead: "Temeljiti vodiči za mala i srednja poduzeća: usklađenost s pravom EU-a, UI na radnom mjestu, osnivanje tvrtke, uvoz i vođenje tvrtke, s kontrolnim popisima, predlošcima i razrađenim primjerima. Dostupno na Amazonu.", format: "Meki uvez", buy: "Kupi na Amazonu", formats: { paperback: "Meki uvez", kindle: "Kindle", hardcover: "Tvrdi uvez", both: "Meki uvez i Kindle" }, filter: "Filtriraj knjige po jeziku", all: "Sve", langNames: { en: "Engleski", de: "Njemački" },
         items: {
           en: { t: "The European Business Compliance Handbook: 2027 Edition", cover: "The European Business Compliance Handbook", ed: "2027 Edition", lang: "Engleski", s: "GDPR · AI Act · NIS2 · DSA · Accessibility · Whistleblowing · E-invoicing · Pay transparency", p: "Deset poglavlja, od GDPR-a i Akta o umjetnoj inteligenciji do NIS2 i eRačuna, s 52 praktične evidencije, kontrolnim popisima i oglednim tekstovima za poduzeća diljem Europe." },
           de: { t: "Compliance-Handbuch für KMU", cover: "Compliance-Handbuch für KMU", ed: "Ausgabe 2027", lang: "Njemački", s: "DSGVO · KI-Verordnung · NIS2 · DSA · Barrierefreiheit · Hinweisgeberschutz · E-Rechnung · Entgelttransparenz", p: "Njemačko izdanje za poduzeća u **Njemačkoj i Austriji**: iste teme, objašnjene prema nacionalnom pravu." },
           atlas: { t: "The Incorporation Atlas: 2027 Edition", cover: "The Incorporation Atlas", ed: "2027 Edition", lang: "Engleski", s: "20 jurisdictions · Eligibility · Banking · Tax · Three-year costs", p: "Gdje registrirati tvrtku, koliko to košta i kako funkcionira porez: **20 jurisdikcija** uspoređenih prema uvjetima, bankarstvu i stvarnom trošku kroz tri godine, s četiri razrađena slučaja i besplatnom Excel radnom knjigom." },
           ki: { t: "KI im Unternehmen: Das Praxishandbuch 2027", cover: "KI im Unternehmen", ed: "Ausgabe 2027", lang: "Njemački", s: "EU AI Act · DSGVO · KI-Richtlinie · Arbeitsrecht · Haftung", p: "Za mala i srednja poduzeća u **Njemačkoj i Austriji**: EU Akt o umjetnoj inteligenciji, GDPR i radno pravo u praksi, s cjelovitom oglednom politikom za UI, 15 predložaka, kontrolnim popisima i planom provedbe u 30 dana." },
-          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "Njemački", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "Za njemačka poduzeća koja nabavljaju iz Kine: provjera dobavljača, izračun carine i troška do skladišta te provjera propisa o proizvodima prije plaćanja. 30 koraka, 5 izračunatih primjera i 20 predložaka." }
+          china: { t: "Import aus China: Das Praxishandbuch 2027", cover: "Import aus China", ed: "Ausgabe 2027", lang: "Njemački", s: "Zoll · Einfuhrumsatzsteuer · Produktsicherheit · Kalkulation", p: "Za njemačka poduzeća koja nabavljaju iz Kine: provjera dobavljača, izračun carine i troška do skladišta te provjera propisa o proizvodima prije plaćanja. 30 koraka, 5 izračunatih primjera i 20 predložaka." },
+          importer: { t: "EU Importer Obligations 2027: The Practical Handbook", cover: "EU Importer Obligations", ed: "2027 Edition", lang: "Engleski", s: "GPSR · Ambalaža (PPWR) · Odgovornost za proizvode · Carina", p: "Za uvoznike i internetske prodavače koji unose robu u EU: sigurnost proizvoda, ambalaža, nova pravila o odgovornosti za proizvode i carina, s pregledom šest država, šest praktičnih slučajeva i **20 predložaka i kontrolnih popisa**." },
+          pflichten: { t: "Importeur-Pflichten 2027: Das Praxishandbuch", cover: "Importeur-Pflichten", ed: "Ausgabe 2027", lang: "Njemački", s: "Produktsicherheit · Verpackung · Produkthaftung · Zoll", p: "Njemački izvornik priručnika za uvoznike, za uvoznike i internetske prodavače u **Njemačkoj**, s 20 predložaka i kontrolnih popisa." },
+          gf: { t: "Das Geschäftsführer-Handbuch 2027", cover: "Geschäftsführer-Handbuch", ed: "Ausgabe 2027", lang: "Njemački", s: "GmbH · UG · Haftung · Pflichten · Krise", p: "Za direktore društava **GmbH ili UG u Njemačkoj**: obveze, odgovornost, financije, osoblje, usklađenost i krize, s 12 predložaka, kontrolnih popisa i primjera iz prakse." }
         } },
       items: {
         nis2: { t: "NIS2 kit Hrvatska", s: "Zakon o kibernetičkoj sigurnosti", p: "Provjera primjene, nadležna tijela i CSIRT, registri mjera, rizika i dobavljača te registar incidenata s rokovima od 24 h, 72 h i 30 dana." },

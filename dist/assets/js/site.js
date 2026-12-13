@@ -209,6 +209,28 @@
     Array.prototype.forEach.call(document.querySelectorAll(".planet"), function (p) { pio.observe(p); });
   }
 
+
+  // shop: language chips filter the book grid; section tabs follow the scroll
+  Array.prototype.forEach.call(document.querySelectorAll(".chips"), function (box) {
+    var grid = box.nextElementSibling;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip"); if (!b || !grid) return;
+      Array.prototype.forEach.call(box.querySelectorAll(".chip"), function (c) { var on = c === b; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on ? "true" : "false"); });
+      var f = b.getAttribute("data-filter");
+      Array.prototype.forEach.call(grid.querySelectorAll(".bk"), function (k) { k.hidden = f !== "all" && k.getAttribute("data-lang") !== f; if (!k.hidden) k.classList.add("is-in"); });
+    });
+  });
+  var tabs = document.querySelectorAll(".shop-tabs a[data-tab]");
+  if (tabs.length && "IntersectionObserver" in window) {
+    var tio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(tabs, function (a) { var on = a.getAttribute("data-tab") === e.target.id; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    Array.prototype.forEach.call(tabs, function (a) { var s = document.getElementById(a.getAttribute("data-tab")); if (s) tio.observe(s); });
+  }
+
   // current year
   Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (el) { el.textContent = String(new Date().getFullYear()); });
 })();
