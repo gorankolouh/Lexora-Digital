@@ -227,7 +227,8 @@ nav .nb{justify-self:end}
 
 <style>
 #gallery{padding:110px 0 96px;overflow:hidden}
-.gal{overflow:hidden;padding:24px 0 20px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal{position:relative;overflow:hidden;padding:24px 0 20px}
+.gal::before,.gal::after{content:"";position:absolute;top:0;bottom:0;width:6%;z-index:2;pointer-events:none}.gal::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}.gal::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
 .gal{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.gal:active{cursor:grabbing}.gal img{pointer-events:none;-webkit-user-drag:none}
 .track{display:flex;width:max-content;will-change:transform}
 .arrows{display:flex;justify-content:center;gap:16px;margin-top:30px}
@@ -235,12 +236,12 @@ nav .nb{justify-self:end}
 .arrows button:hover{background:var(--ink);color:#fff}
 .gal figure{position:relative;flex:none;width:min(62vw,250px);margin:0 44px 0 0;transition:transform .9s var(--ease)}
 .gal figure:nth-child(even){margin-top:56px}
-.gal figure:hover{transform:translateY(-10px)}
+@media(hover:hover){.gal figure:hover{transform:translateY(-10px)}}
 .gal .im{position:relative;aspect-ratio:.6}
 .gal .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.gal figure:hover img{transform:scale(1.03)}
+
 .gal .ol{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translate(12px,12px);transition:transform .9s var(--ease)}
-.gal figure:hover .ol{transform:translate(4px,4px)}
+@media(hover:hover){.gal figure:hover .ol{transform:translate(4px,4px)}}
 .gal .ol path{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke}
 .gal figcaption{text-align:center;font:italic 400 20px "Cormorant Garamond",serif;margin-top:24px}
 .gal figcaption small{display:block;font:300 12px Jost,sans-serif;color:var(--gold);letter-spacing:.08em}
@@ -348,7 +349,7 @@ $('plist').innerHTML=prices.map(([c,r])=>`<div class="cat"><h3>${c}</h3>${r.map(
 const P={a:"M.5,0C.83,.05 1,.3 1,.56L1,.9C1,.97 .9,1 .5,1C.1,1 0,.97 0,.9L0,.56C0,.3 .17,.05 .5,0Z",c:"M.22,0L.78,0L1,.4L1,.9C1,.97 .9,1 .5,1C.1,1 0,.97 0,.9L0,.4Z"};
 const gal=[["pinkgold","Pink, pearls & gold"],["redfloral","3D flowers & gold studs"],["bows","3D bows & rhinestones"],["swirl","Black & white swirl French"],["hearts","Pink hearts & stars"],["blue","Cobalt with lace French"],["yellow","Lemon French & butterflies"],["gems","Fuchsia glitter & crystals"]];
 const g=$('gal');
-const card=(cl)=>gal.map(([f,c],i)=>{const s=i%2?'c':'a';return `<figure class="${s}" ${cl?'aria-hidden="true"':'data-r'} style="transition-delay:${Math.min(i,4)*.1}s"><div class="im"><svg class="ol" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${P[s]}"/></svg><img loading="lazy" decoding="async" src="img/n-${f}.webp" alt="${c}"></div><figcaption><small>No. ${String(i+1).padStart(2,'0')}</small>${c}</figcaption></figure>`}).join('');
+const card=(cl)=>gal.map(([f,c],i)=>{const s=i%2?'c':'a';return `<figure class="${s}" ${cl?'aria-hidden="true"':'data-r'} style="transition-delay:${Math.min(i,4)*.1}s"><div class="im"><svg class="ol" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${P[s]}"/></svg><img decoding="async" src="img/n-${f}.webp" alt="${c}"></div><figcaption><small>No. ${String(i+1).padStart(2,'0')}</small>${c}</figcaption></figure>`}).join('');
 g.innerHTML=card(0)+card(1);
 
 const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
@@ -374,16 +375,16 @@ let tick=false;
 const onScroll=()=>{tick=false;nav.classList.toggle('sh',scrollY>innerHeight*.45)};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 onScroll();
-{const tr=$('gal'),gv=$('gv');let off=0,tg=null,drag=false,sx=0,so=0,moved=0,last=performance.now(),pause=0;
+{const tr=$('gal'),gv=$('gv');let off=0,tg=null,drag=false,sx=0,so=0,vel=0,lx=0,lt=0,last=performance.now(),pause=0;
 const H=()=>tr.scrollWidth/2,W=()=>tr.firstElementChild.offsetWidth+44;
 const f=now=>{const dt=Math.min(now-last,50);last=now;
-if(!drag){if(tg!==null){off+=(tg-off)*.12;if(Math.abs(tg-off)<.5){off=tg;tg=null}}else if(!reduce&&now>pause)off+=dt*.032}
+if(!drag){if(tg!==null){off+=(tg-off)*.12;if(Math.abs(tg-off)<.5){off=tg;tg=null}}else if(vel){off+=vel*dt;vel*=Math.pow(.94,dt/16);if(Math.abs(vel)<.02){vel=0;pause=now+1500}}else if(!reduce&&now>pause)off+=dt*.032}
 const h=H();if(h>0){if(off>=h){off-=h;if(tg!==null)tg-=h;if(drag)so-=h}else if(off<0){off+=h;if(tg!==null)tg+=h;if(drag)so+=h}}
 tr.style.transform=`translate3d(${-off}px,0,0)`;requestAnimationFrame(f)};
 requestAnimationFrame(f);
-gv.addEventListener('pointerdown',e=>{drag=true;tg=null;sx=e.clientX;so=off;gv.setPointerCapture(e.pointerId)});
-gv.addEventListener('pointermove',e=>{if(drag)off=so-(e.clientX-sx)});
-const up=()=>{if(drag){drag=false;pause=performance.now()+2500}};
+gv.addEventListener('pointerdown',e=>{drag=true;tg=null;vel=0;sx=lx=e.clientX;lt=performance.now();so=off;gv.setPointerCapture(e.pointerId)});
+gv.addEventListener('pointermove',e=>{if(!drag)return;const t=performance.now(),dt=Math.max(t-lt,1);vel=vel*.6+(-(e.clientX-lx)/dt)*.4;lx=e.clientX;lt=t;off=so-(e.clientX-sx)});
+const up=()=>{if(drag){drag=false;if(performance.now()-lt>80)vel=0;vel=Math.max(-3,Math.min(3,vel));pause=performance.now()+2500}};
 gv.addEventListener('pointerup',up);gv.addEventListener('pointercancel',up);
 $('pv').onclick=()=>{tg=(tg??off)-W();pause=performance.now()+2500};
 $('nx').onclick=()=>{tg=(tg??off)+W();pause=performance.now()+2500};
