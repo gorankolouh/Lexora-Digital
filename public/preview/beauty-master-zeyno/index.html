@@ -28,9 +28,9 @@ a{color:inherit}
 .pv{background:var(--blush);color:var(--berry);font-size:13px;text-align:center;padding:7px 14px}
 .pv b{font-weight:600}
 header.top{position:sticky;top:0;z-index:40;background:rgba(255,248,246,.78);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 rgba(169,80,122,.1)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:74px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:96px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo{height:44px;width:auto;flex:none;display:block}
+.logo{height:80px;width:auto;flex:none;display:block}
 .brand .nm{font-family:var(--script);font-size:36px;line-height:1;color:var(--berry);white-space:nowrap}
 .brand small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:24px}
@@ -39,7 +39,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .nav a.l:hover::after{transform:scaleX(1)}
 @media (max-width:1180px){.brand small{display:none}}
 @media (max-width:900px){.nav a.l{display:none}}
-@media (max-width:520px){.brand .nm{font-size:30px}.logo{height:38px}}
+@media (max-width:520px){.brand .nm{font-size:30px}.logo{height:60px}}
 
 /* lacquered buttons */
 .bb{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 46px 0 38px;border-radius:999px;color:#fff;font:italic 500 22px/1 var(--display);letter-spacing:.01em;text-decoration:none;text-shadow:0 1px 1px rgba(90,20,60,.5);border:0;cursor:pointer;isolation:isolate;white-space:nowrap;
@@ -55,14 +55,13 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .cta{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
 
 /* hero: video fades softly into the page */
-.hero{position:relative;min-height:clamp(760px,122vh,1050px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:clamp(560px,86vh,780px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .hbg{position:absolute;inset:-4% 0 0 0;width:100%;height:108%;object-fit:cover;object-position:68% 38%;z-index:-3;will-change:transform}
-.hveil{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(255,248,246,0) 0%,rgba(255,248,246,0) 34%,rgba(255,248,246,.55) 58%,rgba(255,248,246,.9) 80%,var(--cream) 100%),linear-gradient(96deg,rgba(255,248,246,.35) 0%,rgba(255,248,246,.12) 40%,rgba(255,248,246,0) 65%)}
+.hveil{position:absolute;inset:0;z-index:-2;background:linear-gradient(96deg,var(--cream) 4%,rgba(255,248,246,.93) 30%,rgba(255,248,246,.5) 52%,rgba(255,248,246,0) 74%)}
 .hfade{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:-1;background:linear-gradient(180deg,rgba(255,248,246,0),var(--cream))}
 .bk{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(252,213,206,.55) 55%,rgba(252,213,206,0) 72%);animation:fl 14s ease-in-out infinite}
 @keyframes fl{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-26px)}}
 .hero .wrap{padding-top:70px;padding-bottom:110px;width:100%}
-.hlogo{position:absolute;left:max(24px,calc((100% - 1200px)/2 + 24px));top:34px;width:clamp(150px,19vw,250px);height:auto;filter:drop-shadow(0 4px 12px rgba(60,20,40,.4));z-index:1}
 .hero h1{font-size:clamp(44px,6vw,84px);margin:18px 0 20px;max-width:9.5em}
 .lead{font-size:19px;max-width:27em;color:var(--muted);margin:0 0 34px}
 .badge{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(212,171,178,.7);font-size:14px;color:var(--ink)}
@@ -70,7 +69,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .badge.open .dot{background:#4fc47e;animation:pulse 2s infinite}
 .badge.closed .dot{background:#e58a8a}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,196,126,.55)}100%{box-shadow:0 0 0 12px rgba(79,196,126,0)}}
-@media (max-width:860px){.hveil{background:linear-gradient(180deg,rgba(255,248,246,0) 0%,rgba(255,248,246,0) 30%,rgba(255,248,246,.6) 56%,rgba(255,248,246,.92) 80%,var(--cream) 100%)}.hero{min-height:clamp(700px,112vh,900px)}.hero .wrap{padding-top:44px;padding-bottom:90px}.hbg{object-position:70% 30%}.hlogo{left:20px;top:22px;width:150px}}
+@media (max-width:860px){.hveil{background:linear-gradient(180deg,rgba(255,248,246,.86),rgba(255,248,246,.55) 60%,rgba(255,248,246,.8))}.hero .wrap{padding-top:44px;padding-bottom:90px}.hbg{object-position:70% 30%}}
 
 /* sections with wavy tops */
 section.s{position:relative;padding:130px 0 120px;background:var(--bg,var(--cream))}
@@ -224,7 +223,7 @@ footer b{color:var(--ink);font-weight:500}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Beauty Master Zeyno, home">
-      <img class="logo" src="logo-emblem.png" alt="" width="83" height="42">
+      <img class="logo" src="logo-crown.png" alt="" width="140" height="85">
       <span><span class="nm">Zeyno</span><small>Luxe Touch Studio · Permanent Make-Up</small></span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -241,7 +240,6 @@ footer b{color:var(--ink);font-weight:500}
 <section class="hero" id="top">
   <video class="hbg" id="hv" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A permanent brow treatment being carried out"></video>
   <div class="hveil"></div>
-  <img class="hlogo" src="logo-crown.png" alt="Beauty Master Zeyno" width="250" height="152">
   <span class="bk" style="width:70px;height:70px;left:46%;top:16%;animation-delay:-3s"></span>
   <span class="bk" style="width:34px;height:34px;left:58%;top:62%;animation-delay:-8s"></span>
   <span class="bk" style="width:110px;height:110px;left:70%;top:8%;animation-delay:-5s;opacity:.7"></span>
