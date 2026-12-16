@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beauty Master Zeyno · Luxe Touch Studio</title>
+<meta name="claude:search" content="One-page website preview for Beauty Master Zeyno at Luxe Touch Studio, a permanent make-up and beauty studio in Merthyr Tydfil, Wales. Soft blush and mauve design with a live animated studio where a pen paints hairstroke and powder brows, glossy lips, eyeliner and lashes, before and after photos in carousels, price list, gift voucher ordering by WhatsApp, opening hours and booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout idea: all-light, soft and curved. Waves between sections, a morphing studio shape, lacquered buttons */
+:root{--cream:#FFF8F6;--blush:#FCE1E1;--peach:#FCD5CE;--rose:#D4ABB2;--mauve:#C2819C;--berry:#A9507A;--ink:#3b2431;--muted:#7d5f6e;--gold:#b8924f;--gold2:#d9bd84;--display:"Bodoni Moda",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--body:"Jost",system-ui,sans-serif;color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance;color:var(--ink)}
+em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--berry);font-size:1.22em;line-height:.9}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px;position:relative}
+.eyebrow{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--berry)}
+
+/* preview bar + header */
+.pv{background:var(--blush);color:var(--berry);font-size:13px;text-align:center;padding:7px 14px}
+.pv b{font-weight:600}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,248,246,.78);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 rgba(169,80,122,.1)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{height:44px;width:auto;flex:none;display:block}
+.brand .nm{font-family:var(--script);font-size:36px;line-height:1;color:var(--berry);white-space:nowrap}
+.brand small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a.l{text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);white-space:nowrap;position:relative;padding:6px 0}
+.nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--mauve);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.nav a.l:hover::after{transform:scaleX(1)}
+@media (max-width:1180px){.brand small{display:none}}
+@media (max-width:900px){.nav a.l{display:none}}
+@media (max-width:520px){.brand .nm{font-size:30px}.logo{height:38px}}
+
+/* lacquered buttons */
+.bb{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 46px 0 38px;border-radius:999px;color:#fff;font:italic 500 22px/1 var(--display);letter-spacing:.01em;text-decoration:none;text-shadow:0 1px 1px rgba(90,20,60,.5);border:0;cursor:pointer;isolation:isolate;white-space:nowrap;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) no-repeat -130% 0/55% 100%,linear-gradient(180deg,#eaa3bb 0%,#d06f93 34%,#ad5380 68%,#8d3b66 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -8px 12px rgba(95,22,64,.38),0 0 0 1px rgba(140,58,98,.55),0 16px 26px -12px rgba(169,80,122,.8);
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,background-position .9s ease}
+.bb::before{content:"";position:absolute;left:8%;right:15%;top:5px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.1));z-index:-1;pointer-events:none}
+.bb::after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe3ee 55%,rgba(255,255,255,0));box-shadow:0 0 7px 2px rgba(255,255,255,.6)}
+.bb:hover{transform:translateY(-3px) scale(1.02);background-position:175% 0,0 0;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -8px 12px rgba(95,22,64,.38),0 0 0 1px rgba(140,58,98,.55),0 22px 30px -12px rgba(169,80,122,.85)}
+.bb:active{transform:translateY(0) scale(.99)}
+.bb.pearl{color:var(--berry);text-shadow:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat -130% 0/55% 100%,linear-gradient(180deg,#fffefd 0%,#fcefec 55%,#f3d3d5 100%);box-shadow:inset 0 1.5px 0 #fff,inset 0 -7px 11px rgba(212,171,178,.6),0 0 0 1px rgba(212,171,178,.9),0 14px 24px -14px rgba(169,80,122,.6)}
+.bb.pearl::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.15))}
+.bb.pearl::after{background:radial-gradient(circle at 35% 30%,#fff,#f4c6d3 60%,rgba(255,255,255,0));box-shadow:0 0 6px 1px rgba(194,129,156,.45)}
+.bb.champ{color:#5b3b12;text-shadow:0 1px 0 rgba(255,244,214,.7);background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) no-repeat -130% 0/55% 100%,linear-gradient(180deg,#fdeebf 0%,#ecc878 40%,#cfa04e 75%,#b3862f 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -8px 12px rgba(120,80,10,.3),0 0 0 1px rgba(170,125,40,.55),0 16px 26px -12px rgba(184,146,79,.85)}
+.bb.sm{min-height:48px;padding:0 38px 0 28px;font-size:18px}
+.bb.sm::after{right:14px;width:6px;height:6px;margin-top:-3px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
+
+/* hero: video fades softly into the page */
+.hero{position:relative;min-height:clamp(560px,86vh,780px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hbg{position:absolute;inset:-4% 0 0 0;width:100%;height:108%;object-fit:cover;object-position:68% 38%;z-index:-3;will-change:transform}
+.hveil{position:absolute;inset:0;z-index:-2;background:linear-gradient(96deg,var(--cream) 4%,rgba(255,248,246,.93) 30%,rgba(255,248,246,.5) 52%,rgba(255,248,246,0) 74%)}
+.hfade{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:-1;background:linear-gradient(180deg,rgba(255,248,246,0),var(--cream))}
+.bk{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(252,213,206,.55) 55%,rgba(252,213,206,0) 72%);animation:fl 14s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-26px)}}
+.hero .wrap{padding-top:70px;padding-bottom:110px;width:100%}
+.hero h1{font-size:clamp(44px,6vw,84px);margin:18px 0 20px;max-width:9.5em}
+.lead{font-size:19px;max-width:27em;color:var(--muted);margin:0 0 34px}
+.badge{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(212,171,178,.7);font-size:14px;color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:#aab}
+.badge.open .dot{background:#4fc47e;animation:pulse 2s infinite}
+.badge.closed .dot{background:#e58a8a}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,196,126,.55)}100%{box-shadow:0 0 0 12px rgba(79,196,126,0)}}
+@media (max-width:860px){.hveil{background:linear-gradient(180deg,rgba(255,248,246,.86),rgba(255,248,246,.55) 60%,rgba(255,248,246,.8))}.hero .wrap{padding-top:44px;padding-bottom:90px}.hbg{object-position:70% 30%}}
+
+/* sections with wavy tops */
+section.s{position:relative;padding:130px 0 120px;background:var(--bg,var(--cream))}
+section.s::before{content:"";position:absolute;left:0;right:0;top:0;height:84px;transform:translateY(-99%);background:var(--bg,var(--cream));pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90V48C190 6 380 0 580 32S1000 96 1210 62 1380 22 1440 38V90Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90V48C190 6 380 0 580 32S1000 96 1210 62 1380 22 1440 38V90Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+section.s.w2::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90V34C220 78 420 92 660 52S1060 -2 1250 30 1390 60 1440 44V90Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90V34C220 78 420 92 660 52S1060 -2 1250 30 1390 60 1440 44V90Z'/%3E%3C/svg%3E")}
+.s.blush{--bg:var(--blush)}
+.s.peach{--bg:#FDEBE6}
+.sh{max-width:36em;margin-bottom:54px}
+.sh h2,.copy h2{font-size:clamp(36px,5vw,62px);margin:14px 0 14px}
+.sh h2::after{content:"";display:block;width:64px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:24px}
+.sh p{color:var(--muted);margin:0}
+@keyframes rise{from{transform:translateY(34px)}to{transform:none}}
+.in .rv{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.in .rv:nth-child(2){animation-delay:.12s}.in .rv:nth-child(3){animation-delay:.24s}.in .rv:nth-child(4){animation-delay:.36s}
+@media (max-width:820px){section.s{padding:92px 0 80px}}
+
+/* studio */
+.studio .grid{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:center}
+.stagebox{position:relative;aspect-ratio:8/5;overflow:hidden;background:#f3cfc2;box-shadow:0 50px 90px -46px rgba(169,80,122,.65),0 0 0 8px rgba(255,255,255,.55);border-radius:46% 54% 50% 50%/52% 46% 54% 48%;animation:morph 16s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:46% 54% 50% 50%/52% 46% 54% 48%}50%{border-radius:52% 48% 46% 54%/46% 54% 46% 54%}}
+#stage{display:block;width:100%;height:100%}
+.stcap{font:italic 500 19px/1.3 var(--display);color:var(--berry);text-align:center;margin:20px 0 0;min-height:1.4em;transition:opacity .4s}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab,.chip{font:500 11.5px var(--body);letter-spacing:.18em;text-transform:uppercase;padding:11px 20px;border-radius:999px;border:0;background:rgba(255,255,255,.7);color:var(--berry);cursor:pointer;box-shadow:0 0 0 1px rgba(194,129,156,.45);transition:background .35s,color .35s,box-shadow .35s,transform .35s}
+.tab:hover,.chip:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--mauve),0 10px 18px -10px rgba(169,80,122,.5)}
+.tab[aria-selected=true],.chip[aria-pressed=true]{background:linear-gradient(180deg,#d98aa9,#a9507a);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 18px -8px rgba(169,80,122,.7)}
+.sub{display:flex;gap:8px;margin:0 0 20px}
+.sub .chip{font-size:11px;padding:8px 16px;box-shadow:0 0 0 1px rgba(194,129,156,.3)}
+.copy h3{font-size:42px;margin-bottom:12px}
+.copy p{color:var(--muted);margin:0 0 26px}
+.replay{font:500 12px var(--body);letter-spacing:.2em;text-transform:uppercase;background:none;border:0;color:var(--berry);cursor:pointer;margin-left:14px;padding:8px 2px;border-bottom:1px solid var(--mauve)}
+@media (max-width:900px){.studio .grid{grid-template-columns:1fr;gap:40px}}
+.spk{transform-box:fill-box;transform-origin:center}
+
+/* results */
+.award{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:9px 20px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(184,146,79,.5);font-size:13px;color:var(--ink)}
+.award svg{width:16px;height:16px;flex:none}
+.bawrap{max-width:780px;margin:0 auto}
+.bapick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 20px}
+.ba{position:relative;aspect-ratio:2/1;border-radius:38px;overflow:hidden;background:#f3d9d4;box-shadow:0 44px 80px -44px rgba(169,80,122,.7),0 0 0 8px rgba(255,255,255,.6);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba .ly{position:absolute;inset:0;background-size:100% 200%;background-repeat:no-repeat}
+.ba .b{clip-path:inset(0 0 0 50%)}
+.ba .hd{position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,.95);transform:translateX(-1px);box-shadow:0 0 12px rgba(255,255,255,.8)}
+.ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M18 16l-7 7 7 7M28 16l7 7-7 7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat,linear-gradient(180deg,#eaa3bb,#ad5380 70%,#8d3b66);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 0 0 3px rgba(255,255,255,.9),0 12px 24px -8px rgba(95,22,64,.6)}
+.ba .tg{position:absolute;bottom:16px;padding:6px 16px;border-radius:999px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.8);color:var(--berry)}
+.ba .tg.l{left:18px}.ba .tg.r{right:18px}
+.cap{font-size:14px;color:var(--muted);margin:16px 0 0;text-align:center}
+.cr{margin-top:90px}
+.crh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.crh h3{font-size:clamp(32px,4vw,46px)}
+.crh p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.arr{display:flex;gap:10px;flex:none}
+.arr button{position:relative;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:var(--berry);background:linear-gradient(180deg,#fffefd,#f9e4e3 60%,#f1ccd0);box-shadow:inset 0 1.5px 0 #fff,inset 0 -5px 8px rgba(212,171,178,.55),0 0 0 1px rgba(212,171,178,.9),0 12px 20px -12px rgba(169,80,122,.7);transition:transform .3s}
+.arr button:hover{transform:translateY(-2px)}
+.arr button:disabled{opacity:.4;cursor:default;transform:none}
+.arr svg{width:18px;height:18px}
+.trk{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--mauve) transparent;padding:6px 4px 26px;overscroll-behavior-x:contain;margin:0 -4px}
+.ph{position:relative;display:block;flex:none;scroll-snap-align:start;padding:0;border:0;background:#f3d9d4;cursor:zoom-in;overflow:hidden;border-radius:30px;height:clamp(300px,42vw,460px);box-shadow:0 26px 44px -26px rgba(169,80,122,.55);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.ph:hover{transform:translateY(-6px);box-shadow:0 36px 54px -26px rgba(169,80,122,.7)}
+.ph img{display:block;height:100%;width:auto;max-width:none}
+@media (max-width:760px){.arr button{width:42px;height:42px}.cr{margin-top:64px}}
+#lb{position:fixed;inset:0;z-index:99;background:rgba(255,240,238,.94);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:22px;box-shadow:0 40px 80px -30px rgba(169,80,122,.7)}
+
+/* prices */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{position:relative;background:rgba(255,255,255,.72);padding:40px 38px 36px;border-radius:44px 44px 44px 14px;box-shadow:0 40px 70px -46px rgba(169,80,122,.55),0 0 0 1px rgba(255,255,255,.9) inset;overflow:hidden}
+.card:nth-child(even){border-radius:44px 44px 14px 44px}
+.card::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(252,213,206,.8),rgba(252,213,206,0) 70%)}
+.card>*{position:relative}
+.card.wide{grid-column:1/-1;border-radius:54px}
+.card.wide .two{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.card h3{font-size:34px;margin-bottom:4px}
+.card .sb{color:var(--muted);font-size:15px;margin:0 0 18px}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:16px}
+.row i{flex:1;border-bottom:1.5px dotted rgba(194,129,156,.7);transform:translateY(-4px);min-width:16px}
+.row b{font:italic 500 20px var(--display);color:var(--berry);white-space:nowrap}
+.row small{color:var(--muted);font-size:13px}
+.tm{margin:16px 0 22px;font-size:14px;color:var(--muted)}
+.card .bb{margin-top:18px}
+.fine{font-size:13px;color:var(--muted);margin:26px 0 0;text-align:center}
+@media (max-width:820px){.svc{grid-template-columns:1fr}.card.wide .two{grid-template-columns:1fr}.card{padding:32px 26px}}
+
+/* gift voucher */
+.gift .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.gift p{color:var(--muted);margin:0 0 22px}
+.vch{position:relative;aspect-ratio:1.7;border-radius:30px;padding:30px 34px;background:radial-gradient(120% 120% at 15% 0%,#fffaf2 0%,#f8dcd6 48%,#eab6bc 100%);box-shadow:0 50px 80px -40px rgba(169,80,122,.75),inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 0 10px rgba(255,255,255,.35);overflow:hidden;transform:rotate(-3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.vch:hover{transform:rotate(0) scale(1.02)}
+.vch::before{content:"";position:absolute;inset:14px;border-radius:20px;border:1px solid rgba(184,146,79,.55)}
+.vch::after{content:"";position:absolute;top:-30%;bottom:-30%;width:24%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:shine 6s ease-in-out 1.2s infinite}
+@keyframes shine{0%{left:-40%}40%,100%{left:130%}}
+.vch .k{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--berry)}
+.vch .t{font-family:var(--script);font-size:clamp(44px,6.4vw,70px);line-height:1;margin:8px 0 0;background:linear-gradient(180deg,#d9b66a,#a97c2e 60%,#d9b66a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vch .amt{position:absolute;right:34px;top:28px;font:italic 500 clamp(30px,4.4vw,48px)/1 var(--display);color:var(--berry)}
+.vch .to{position:absolute;left:34px;right:34px;bottom:28px;display:flex;justify-content:space-between;gap:14px;font-size:13px;color:var(--muted);letter-spacing:.06em}
+.vch .to b{font-weight:500;color:var(--berry)}
+.amts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.amts .chip{min-width:78px;font-size:13px}
+@media (max-width:860px){.gift .wrap{grid-template-columns:1fr;gap:44px}}
+
+/* forms */
+form{display:grid;gap:14px;background:rgba(255,255,255,.7);padding:30px;border-radius:36px;box-shadow:0 40px 70px -46px rgba(169,80,122,.6),inset 0 0 0 1px rgba(255,255,255,.95)}
+label{display:grid;gap:6px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
+input,select,textarea{font:400 16px var(--body);padding:13px 18px;border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgba(212,171,178,.8);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--mauve)}
+textarea{min-height:84px;resize:vertical;border-radius:22px}
+form .bb{justify-self:start;margin-top:6px}
+.note{font-size:13px;color:var(--muted)}
+.gift form{margin-top:18px}
+
+/* find */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.panel{background:rgba(255,255,255,.72);padding:38px 36px;border-radius:44px 44px 44px 14px;box-shadow:0 40px 70px -46px rgba(169,80,122,.55)}
+.panel+.panel{border-radius:44px 44px 14px 44px}
+.panel h3{font-size:34px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:11px 0;border-bottom:1.5px dotted rgba(194,129,156,.55)}
+td:last-child{text-align:right}
+tr.today td{font-weight:600;color:var(--berry)}
+.addr{font-style:normal;margin:0 0 20px}
+.rows{display:grid;gap:10px;margin-bottom:24px}
+.rows a{text-decoration:none;display:flex;gap:10px;align-items:baseline;overflow-wrap:anywhere}
+.rows a:hover{color:var(--berry)}
+.rows b{min-width:92px;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.shop{grid-column:1/-1;margin:14px 0 0;position:relative}
+.shop img{display:block;width:100%;height:auto;border-radius:56px 56px 56px 120px;box-shadow:0 50px 80px -44px rgba(169,80,122,.7),0 0 0 8px rgba(255,255,255,.6)}
+.shop figcaption{position:absolute;left:30px;bottom:24px;padding:8px 20px;border-radius:999px;background:rgba(255,255,255,.85);font-size:13px;color:var(--berry);letter-spacing:.08em}
+@media (max-width:820px){.fg{grid-template-columns:1fr}.panel,.panel+.panel{border-radius:36px}.shop img{border-radius:34px 34px 34px 60px}}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.book h2{font-size:clamp(36px,5vw,62px);margin:14px 0 14px}
+.book p{color:var(--muted);margin:0}
+@media (max-width:820px){.book .wrap{grid-template-columns:1fr;gap:36px}}
+footer{position:relative;background:var(--blush);padding:50px 0 44px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer .fl{display:flex;align-items:center;gap:22px}
+footer .fl img{height:auto;display:block}
+footer b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+
+<div class="pv"><b>Free preview</b> made by Lexora Digital for Zeyno. Not live yet. Logo and photos are Zeyno's own.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Beauty Master Zeyno, home">
+      <img class="logo" src="logo-emblem.png" alt="" width="83" height="42">
+      <span><span class="nm">Zeyno</span><small>Luxe Touch Studio · Permanent Make-Up</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="l" href="#studio">Watch it painted</a>
+      <a class="l" href="#results">Results</a>
+      <a class="l" href="#prices">Prices</a>
+      <a class="l" href="#gift">Gift voucher</a>
+      <a class="l" href="#find">Hours</a>
+      <a class="bb pearl sm" href="#book">Book</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <video class="hbg" id="hv" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A permanent brow treatment being carried out"></video>
+  <div class="hveil"></div>
+  <span class="bk" style="width:70px;height:70px;left:46%;top:16%;animation-delay:-3s"></span>
+  <span class="bk" style="width:34px;height:34px;left:58%;top:62%;animation-delay:-8s"></span>
+  <span class="bk" style="width:110px;height:110px;left:70%;top:8%;animation-delay:-5s;opacity:.7"></span>
+  <span class="bk" style="width:22px;height:22px;left:40%;top:72%;animation-delay:-1s"></span>
+  <div class="hfade"></div>
+  <div class="wrap">
+    <div class="eyebrow">Merthyr Tydfil · Wales</div>
+    <h1>Permanent make&#8209;up, <em>drawn</em> to suit your face</h1>
+    <p class="lead">Brows, lips and eyeliner mapped, shaped and painted by hand. Plus the everyday beauty treatments you come back for.</p>
+    <div class="cta">
+      <a class="bb" href="#book">Book a consultation</a>
+      <a class="bb pearl" href="tel:+447771476141">+44 7771 476141</a>
+    </div>
+    <div class="badge" id="openBadge" role="status"><span class="dot"></span><span id="openText">Checking opening hours…</span></div>
+  </div>
+</section>
+
+<section class="s blush studio" id="studio" data-io>
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow">The craft</div>
+      <h2>Watch a design <em>being painted</em></h2>
+      <p>First the face is mapped with points and thread. Then the pen goes in. Choose a treatment and watch it happen.</p>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="stagebox rv">
+          <svg id="stage" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated close-up of a pen painting the selected treatment on skin">
+            <defs>
+              <radialGradient id="skin" cx="50%" cy="46%" r="78%"><stop offset="0" stop-color="#f9dfd3"/><stop offset=".6" stop-color="#f1c6b3"/><stop offset="1" stop-color="#e3a691"/></radialGradient>
+              <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .32 0 0 0 0 .27 0 0 0 .3 0"/></filter>
+              <filter id="b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+              <filter id="b4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.5"/></filter>
+              <filter id="b9" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+              <linearGradient id="silver" x1="0" x2="1"><stop offset="0" stop-color="#9b9399"/><stop offset=".4" stop-color="#fbf8fa"/><stop offset=".7" stop-color="#cfc6cc"/><stop offset="1" stop-color="#8a8187"/></linearGradient>
+              <linearGradient id="gUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cc5a75"/><stop offset="1" stop-color="#a93555"/></linearGradient>
+              <linearGradient id="gLow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9647e"/><stop offset=".5" stop-color="#e98aa0"/><stop offset="1" stop-color="#cf5873"/></linearGradient>
+              <radialGradient id="gHi"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <linearGradient id="gSw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2cdbd"/><stop offset=".6" stop-color="#e9b6a2"/><stop offset="1" stop-color="#dc9e8a"/></linearGradient>
+              <pattern id="lt" width="5" height="14" patternUnits="userSpaceOnUse"><path d="M2.5 0V14" stroke="#fff" stroke-opacity=".16" stroke-width=".8"/></pattern>
+            </defs>
+            <rect width="800" height="500" fill="url(#skin)"/>
+            <rect width="800" height="500" filter="url(#noise)" opacity=".55"/>
+            <ellipse cx="400" cy="250" rx="360" ry="200" fill="#fff" opacity=".13" filter="url(#b9)"/>
+            <g id="sc"></g>
+            <g id="penSh" style="opacity:0"><ellipse rx="10" ry="3.4" fill="#8a4a43" filter="url(#b2)"/></g>
+            <g id="pen" style="opacity:0;transition:opacity .5s" transform="translate(740 60) rotate(38)">
+              <path d="M4 -152 C 10 -240, 130 -190, 170 -320" fill="none" stroke="#3b2c34" stroke-width="3.6" stroke-linecap="round"/>
+              <rect x="-9.5" y="-154" width="19" height="94" rx="9" fill="url(#silver)" stroke="#9a8f96" stroke-width=".6"/>
+              <rect x="-9" y="-64" width="18" height="5" fill="#d8b472"/>
+              <rect x="-8.2" y="-59" width="16.4" height="25" rx="3" fill="#33282d"/>
+              <path d="M-8 -50H8M-8 -44H8M-8 -38H8" stroke="#5b4a52" stroke-width=".8"/>
+              <path d="M-6.8 -34L-3 -7H3L6.8 -34Z" fill="rgba(252,247,250,.82)" stroke="#b9acb4" stroke-width=".6"/>
+              <rect x="-.8" y="-8" width="1.6" height="8" fill="#e1dadd"/>
+              <circle r="1.6" fill="#5a2c2c"/>
+            </g>
+            <g id="tw" style="opacity:0;transition:opacity .5s" transform="translate(740 60) rotate(32)">
+              <path d="M0 0L-2 -34L8 -170L21 -167L8 -30Z" fill="url(#silver)" stroke="#8a8187" stroke-width=".6"/>
+              <path d="M0 0L6 -30L24 -168L37 -164L13 -32Z" fill="url(#silver)" stroke="#8a8187" stroke-width=".6"/>
+              <rect x="16" y="-112" width="14" height="5" rx="2" fill="#d8b472" transform="rotate(7 22 -110)"/>
+            </g>
+          </svg>
+        </div>
+        <p class="stcap" id="stcap" aria-live="polite"></p>
+      </div>
+      <div class="copy">
+        <div class="tabs" role="tablist" aria-label="Treatment">
+          <button class="tab" role="tab" aria-selected="true" data-tab="brows">Brows</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="lips">Lips</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="eye">Eyeliner</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="lash">Lashes</button>
+        </div>
+        <div class="sub" id="sub"><button class="chip" aria-pressed="true" data-style="hair">Hairstroke</button><button class="chip" aria-pressed="false" data-style="powder">Powder</button></div>
+        <h3 id="ct">Brows</h3>
+        <p id="cp"></p>
+        <a class="bb" id="ask" href="#book">Ask about brows</a>
+        <button class="replay" id="replay" type="button">Replay</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s w2" id="results" data-io>
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow">Results</div>
+      <h2>Real work, <em>shown in full</em></h2>
+      <p>Photos from Zeyno's own clients. Pick a treatment, then drag the handle to compare before and after.</p>
+      <div class="award"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#b8924f" d="M10 1.5l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.5 4.8 17.4 6 11.6 1.6 7.6l5.9-.7z"/></svg>Glamour Awards 2026 finalist · Best SPMU Brows</div>
+    </div>
+    <div class="bawrap">
+      <div class="bapick" id="bapick" role="group" aria-label="Choose a before and after"></div>
+      <div class="ba" id="ba" role="img" aria-label="Before and after photo. Drag to compare.">
+        <div class="ly a" id="baA"></div>
+        <div class="ly b" id="baB"></div>
+        <div class="hd" id="baH"></div>
+        <span class="tg l">Before</span><span class="tg r">After</span>
+      </div>
+      <p class="cap" id="bacap"></p>
+    </div>
+    <div class="cr" id="c-brows">
+      <div class="crh"><div><h3>Brows</h3><p>Hairstroke, powder and combination, healed and fresh.</p></div>
+        <div class="arr"><button type="button" data-dir="-1" aria-label="Previous brows photos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next brows photos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
+      <div class="trk" tabindex="0" role="region" aria-label="Brows photos, scroll sideways">
+        <button class="ph" type="button" data-src="g-brows-bold.jpg"><img src="g-brows-bold.jpg" alt="Bold defined brows" decoding="async"></button>
+        <button class="ph" type="button" data-src="brows-dark.jpg"><img src="brows-dark.jpg" alt="Defined brows from four angles" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-powder-1.jpg"><img src="g-powder-1.jpg" alt="Powder brows before and after" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-powder-2.jpg"><img src="g-powder-2.jpg" alt="Powder brows, four views" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-powder-3.jpg"><img src="g-powder-3.jpg" alt="Powder brows on a mature client" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-brows-3.jpg"><img src="g-brows-3.jpg" alt="Hairstroke brows, three views" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-brow-ba2.jpg"><img src="g-brow-ba2.jpg" alt="Brows before and after" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-brow-ba3.jpg"><img src="g-brow-ba3.jpg" alt="Brow shaping before and after" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-fix2.jpg"><img src="g-fix2.jpg" alt="Colour correction of older brows" decoding="async"></button>
+      </div>
+    </div>
+    <div class="cr" id="c-lips">
+      <div class="crh"><div><h3>Lips</h3><p>Lip blush, soft colour and a defined outline.</p></div>
+        <div class="arr"><button type="button" data-dir="-1" aria-label="Previous lips photos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next lips photos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
+      <div class="trk" tabindex="0" role="region" aria-label="Lips photos, scroll sideways">
+        <button class="ph" type="button" data-src="lips.jpg"><img src="lips.jpg" alt="Lip blush before and after, four views" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lips-1.jpg"><img src="g-lips-1.jpg" alt="Lip blush, two views" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lips-2.jpg"><img src="g-lips-2.jpg" alt="Lip blush, two views" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lips-3.jpg"><img src="g-lips-3.jpg" alt="Lip blush, side and front" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lips-4.jpg"><img src="g-lips-4.jpg" alt="Lip blush, close up" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lips-5.jpg"><img src="g-lips-5.jpg" alt="Lip blush on a mature client" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lips-6.jpg"><img src="g-lips-6.jpg" alt="Lip blush, three views" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lips-7.jpg"><img src="g-lips-7.jpg" alt="Lip blush, four views" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lips-8m.jpg"><img src="g-lips-8m.jpg" alt="Lip blush eight months later" decoding="async"></button>
+      </div>
+    </div>
+    <div class="cr" id="c-eyes">
+      <div class="crh"><div><h3>Eyes and lashes</h3><p>Liner, lash line and the finishing touches.</p></div>
+        <div class="arr"><button type="button" data-dir="-1" aria-label="Previous eyes and lashes photos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Next eyes and lashes photos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
+      <div class="trk" tabindex="0" role="region" aria-label="Eyes and lashes photos, scroll sideways">
+        <button class="ph" type="button" data-src="g-liner.jpg"><img src="g-liner.jpg" alt="Eyeliner close up" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-hybrid.jpg"><img src="g-hybrid.jpg" alt="Hybrid brows with lashes" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-lash1.jpg"><img src="g-lash1.jpg" alt="Brows and lashes" decoding="async"></button>
+        <button class="ph" type="button" data-src="g-sparkle.jpg"><img src="g-sparkle.jpg" alt="Fresh brows with lashes, four views" decoding="async"></button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="lb" role="dialog" aria-label="Enlarged photo"><img id="lbi" alt=""></div>
+
+<section class="s peach" id="prices" data-io>
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow">Treatments and prices</div>
+      <h2>Everything <em>under one roof</em></h2>
+      <p>A guide to what each treatment costs. Zeyno confirms the final price when you book.</p>
+    </div>
+    <div class="svc">
+      <article class="card wide rv">
+        <h3>Permanent make-up</h3>
+        <p class="sb">Designed on your face before any pigment goes in.</p>
+        <div class="two">
+          <div>
+            <div class="row"><span>Microblading</span><i></i><b>£120</b></div>
+            <div class="row"><span>Powder brows</span><i></i><b>£120</b></div>
+            <div class="row"><span>Combination brows</span><i></i><b>£140</b></div>
+            <div class="row"><span>Eyeliner</span><i></i><b>£120</b></div>
+          </div>
+          <div>
+            <div class="row"><span>Lash liner</span><i></i><b>£80</b></div>
+            <div class="row"><span>Lip blush</span><i></i><b>£150</b></div>
+            <div class="row"><span>Ombre lips</span><i></i><b>£180</b></div>
+          </div>
+        </div>
+        <p class="tm">Each treatment takes about 2 hours.</p>
+        <a class="bb sm" href="#book">Book a consultation</a>
+      </article>
+      <article class="card rv">
+        <h3>Brows and lashes</h3>
+        <p class="sb">The quick, regular ones.</p>
+        <div class="row"><span>Wax and tint</span><i></i><b>£15</b></div>
+        <div class="row"><span>Eyebrow threading</span><i></i><b>£8</b></div>
+        <div class="row"><span>Brow lamination <small>wax and tint included</small></span><i></i><b>£25</b></div>
+        <div class="row"><span>Korean lash lift</span><i></i><b>£25</b></div>
+      </article>
+      <article class="card rv">
+        <h3>Face and skin</h3>
+        <p class="sb">Clean, smooth, glowing.</p>
+        <div class="row"><span>Full face threading</span><i></i><b>£20</b></div>
+        <div class="row"><span>Deep skin cleanse</span><i></i><b>£25</b></div>
+        <div class="row"><span>Dermaplaning</span><i></i><b>£15</b></div>
+        <div class="row"><span>Skin tag removal <small>per tag</small></span><i></i><b>£10–£25</b></div>
+        <div class="row"><span>RF and cavitation <small>per session</small></span><i></i><b>£25</b></div>
+      </article>
+      <article class="card rv">
+        <h3>Make-up and hair</h3>
+        <p class="sb">For the evening, the event, the photos.</p>
+        <div class="row"><span>Make-up <small>lashes included</small></span><i></i><b>£25–£40</b></div>
+        <div class="row"><span>Hair style</span><i></i><b>£25–£40</b></div>
+      </article>
+    </div>
+    <p class="fine">Prices are a guide, taken from Zeyno's current price lists, and may change.</p>
+  </div>
+</section>
+
+<section class="s blush gift" id="gift" data-io>
+  <div class="wrap">
+    <div class="vch rv" aria-label="Gift voucher preview">
+      <div class="k">Luxe Touch Studio</div>
+      <div class="t">Gift Voucher</div>
+      <div class="amt" id="vAmt">£50</div>
+      <div class="to"><span>For <b id="vTo">someone special</b></span><span>Permanent make-up by Zeyno</span></div>
+    </div>
+    <div class="rv">
+      <div class="eyebrow">Gift voucher</div>
+      <h2 style="font-size:clamp(36px,5vw,62px);margin:14px 0 14px">Give the gift of <em>a new look</em></h2>
+      <p>Birthdays, Christmas or just because. Choose an amount, add a name, and your order opens in WhatsApp. Zeyno replies to arrange payment and send the voucher.</p>
+      <div class="amts" id="amts" role="group" aria-label="Voucher amount"></div>
+      <form id="gf" onsubmit="return false">
+        <label for="gcustom">Or another amount (£)<input id="gcustom" inputmode="numeric" placeholder="e.g. 75"></label>
+        <label for="gto">Who is it for?<input id="gto" placeholder="Name"></label>
+        <label for="gfrom">From<input id="gfrom" placeholder="Your name"></label>
+        <label for="gmsg">Message on the voucher<textarea id="gmsg" placeholder="Optional"></textarea></label>
+        <a class="bb champ" id="gwa" href="https://wa.me/447771476141" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="s w2" id="find" data-io>
+  <div class="wrap">
+    <div class="sh">
+      <div class="eyebrow">Find us</div>
+      <h2>Open seven days, <em>evenings too</em></h2>
+      <p>In the centre of Merthyr Tydfil, on Pontmorlais.</p>
+    </div>
+    <div class="fg">
+      <div class="panel rv">
+        <h3>Opening hours</h3>
+        <table id="hours"></table>
+      </div>
+      <div class="panel rv">
+        <h3>Visit or get in touch</h3>
+        <address class="addr">37 Pontmorlais<br>Merthyr Tydfil<br>CF47 8UN, United Kingdom</address>
+        <div class="rows">
+          <a href="tel:+447771476141"><b>Phone</b><span>+44 7771 476141</span></a>
+          <a href="https://wa.me/447771476141" target="_blank" rel="noopener"><b>WhatsApp</b><span>+44 7771 476141</span></a>
+          <a href="https://www.instagram.com/luxe_touch_beauty_master_zeyno" target="_blank" rel="noopener"><b>Instagram</b><span>@luxe_touch_beauty_master_zeyno</span></a>
+          <a href="https://web.facebook.com/profile.php?id=61577038653220" target="_blank" rel="noopener"><b>Facebook</b><span>Permanent make up by Zeyno</span></a>
+        </div>
+        <a class="bb pearl sm" href="https://share.google/ucdIRPnk3211JHSHW" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <figure class="shop rv"><img src="shop.jpg" alt="Luxe Touch Studio shopfront on Pontmorlais" width="1400" height="934" decoding="async"><figcaption>37 Pontmorlais, Merthyr Tydfil</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s blush book" id="book">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Book</div>
+      <h2>Start with <em>a conversation</em></h2>
+      <p>Choose a treatment and a day. Your message opens in WhatsApp, ready to send to Zeyno, who replies with available times.</p>
+    </div>
+    <form id="f" onsubmit="return false">
+      <label for="nm">Your name<input id="nm" autocomplete="name" placeholder="First name"></label>
+      <label for="tr">Treatment
+        <select id="tr">
+          <option>Permanent brows</option><option>Permanent lips</option><option>Permanent eyeliner</option>
+          <option>Wax and tint</option><option>Brow lamination</option><option>Korean lash lift</option>
+          <option>Threading</option><option>Deep skin cleanse</option><option>Dermaplaning</option>
+          <option>Make-up</option><option>Hair style</option><option>Gift voucher</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label for="dy">Preferred day
+        <select id="dy"><option>Any day</option><option>Weekday</option><option>Weekday evening</option><option>Saturday</option><option>Sunday</option></select>
+      </label>
+      <label for="ms">Anything Zeyno should know<textarea id="ms" placeholder="Optional"></textarea></label>
+      <a class="bb" id="wa" href="https://wa.me/447771476141" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <div class="note">Prefer to talk? Call +44 7771 476141.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><img src="logo-full.png" alt="Beauty Master Zeyno logo" width="190" height="128"><div><b>Luxe Touch Studio</b> · Permanent make-up by Zeyno<br>37 Pontmorlais, Merthyr Tydfil CF47 8UN</div></div>
+    <div>Preview website by Lexora Digital</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function $(i){return document.getElementById(i)}
+  function mk(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+  /* ---------- reveal on scroll ---------- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.14});
+  document.querySelectorAll("[data-io]").forEach(function(e){io.observe(e)});
+
+  /* ---------- gentle hero parallax ---------- */
+  var hv=$("hv");
+  if(!reduce){window.addEventListener("scroll",function(){var y=window.scrollY;if(y<900)hv.style.transform="translateY("+(y*.12).toFixed(1)+"px)"},{passive:true})}
+
+  /* ======================= STUDIO: painting engine ======================= */
+  var tok=0,inst=false;
+  function T(ms){return reduce?ms*.02:ms}
+  function sleep(ms,t){if(inst||ms<=0)return Promise.resolve();return new Promise(function(r,j){setTimeout(function(){t===tok?r():j(0)},T(ms))})}
+  function tween(ms,fn,t,ez){if(inst||T(ms)<=1){fn(1);return Promise.resolve()}return new Promise(function(res,rej){var s=performance.now(),d=T(ms);(function f(n){if(t!==tok)return rej(0);var p=Math.min(1,(n-s)/d);fn(ez?ez(p):p);p<1?requestAnimationFrame(f):res()})(s)})}
+  function sm(p){return p*p*(3-2*p)}
+  function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+  function rng(seed){return function(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+  function lerp(a,b,t){return a+(b-a)*t}
+
+  var sc=$("sc"),pen=$("pen"),tw=$("tw"),pSh=$("penSh"),cap=$("stcap");
+  function G(a,p){return mk("g",a||{},p||sc)}
+  function say(txt){if(inst)return;cap.textContent=txt}
+
+  /* tools */
+  var tool=pen,px=740,py=60,pa=38,vib=false;
+  function drawTool(){var j=vib?(Math.random()-.5)*1.2:0,k=vib?(Math.random()-.5)*1.2:0;tool.setAttribute("transform","translate("+(px+j).toFixed(1)+" "+(py+k).toFixed(1)+") rotate("+pa.toFixed(1)+")");pSh.setAttribute("transform","translate("+(px+10).toFixed(1)+" "+(py+8).toFixed(1)+")")}
+  function setTool(x,y,a){px=x;py=y;if(a!=null)pa=a;drawTool()}
+  function useTool(which){tool=which==="tw"?tw:pen;(which==="tw"?pen:tw).style.opacity=0}
+  function show(v){tool.style.opacity=v?1:0;pSh.style.opacity=v?.3:0}
+  function moveTool(x,y,ms,t,a){var x0=px,y0=py,a0=pa;return tween(ms,function(p){var q=sm(p);setTool(lerp(x0,x,q),lerp(y0,y,q)-Math.sin(q*Math.PI)*14,a==null?null:lerp(a0,a,q))},t)}
+
+  /* geometry helpers */
+  function taper(pts,wf){
+    var L=[],R=[],n=pts.length,i;
+    for(i=0;i<n;i++){var a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,w=wf(i/(n-1))/2;L.push([pts[i][0]+nx*w,pts[i][1]+ny*w]);R.push([pts[i][0]-nx*w,pts[i][1]-ny*w])}
+    var d="M"+L[0][0].toFixed(1)+" "+L[0][1].toFixed(1);
+    for(i=1;i<n;i++)d+="L"+L[i][0].toFixed(1)+" "+L[i][1].toFixed(1);
+    for(i=n-1;i>=0;i--)d+="L"+R[i][0].toFixed(1)+" "+R[i][1].toFixed(1);
+    return d+"Z"
+  }
+  function quad(p0,c,p1,n){var o=[];for(var i=0;i<n;i++){var t=i/(n-1),m=1-t;o.push([m*m*p0[0]+2*m*t*c[0]+t*t*p1[0],m*m*p0[1]+2*m*t*c[1]+t*t*p1[1]])}return o}
+  function bz(P,t){var m=1-t;return[m*m*m*P[0][0]+3*m*m*t*P[1][0]+3*m*t*t*P[2][0]+t*t*t*P[3][0],m*m*m*P[0][1]+3*m*m*t*P[1][1]+3*m*t*t*P[2][1]+t*t*t*P[3][1]]}
+  function bzA(P,t){var m=1-t,x=3*m*m*(P[1][0]-P[0][0])+6*m*t*(P[2][0]-P[1][0])+3*t*t*(P[3][0]-P[2][0]),y=3*m*m*(P[1][1]-P[0][1])+6*m*t*(P[2][1]-P[1][1])+3*t*t*(P[3][1]-P[2][1]);return Math.atan2(y,x)}
+  function bzPts(P,n){var o=[];for(var i=0;i<n;i++)o.push(bz(P,i/(n-1)));return o}
+  function grow(el,x,y,ms,delay){if(inst||!el.animate)return;el.style.transformOrigin=x+"px "+y+"px";el.animate([{transform:"scale(0)"},{transform:"scale(1)"}],{duration:T(ms),delay:T(delay||0),easing:"cubic-bezier(.2,.8,.3,1)",fill:"backwards"})}
+  function fade(el,from,to,ms,delay){if(inst){el.style.opacity=to;return}el.style.opacity=to;if(el.animate)el.animate([{opacity:from},{opacity:to}],{duration:T(ms),delay:T(delay||0),easing:"ease",fill:"backwards"})}
+  function sparkle(x,y,sz,delay){
+    if(inst||!sc.animate)return;
+    var e=mk("path",{"class":"spk",d:"M0 -10C1 -3 3 -1 10 0C3 1 1 3 0 10C-1 3 -3 1 -10 0C-3 -1 -1 -3 0 -10Z",fill:"#fff"},sc);
+    e.style.opacity=0;
+    var a=e.animate([{opacity:0,transform:"translate("+x+"px,"+y+"px) scale(0) rotate(0deg)"},{opacity:1,transform:"translate("+x+"px,"+y+"px) scale("+sz+") rotate(45deg)",offset:.45},{opacity:0,transform:"translate("+x+"px,"+y+"px) scale(0) rotate(90deg)"}],{duration:T(1400),delay:T(delay||0),easing:"ease-in-out"});
+    a.onfinish=function(){e.remove()}
+  }
+
+  /* ---------------- BROWS ---------------- */
+  var BP=[[165,322],[262,222],[470,166],[692,292]];
+  function bw(t){return 6+54*(1-Math.pow(t,2.1))}
+  function browDefs(){
+    var r=rng(11),hairs=[],i;
+    for(i=0;i<236;i++){
+      var row=i%3,t=Math.pow(r(),.92)*.985,u=(row===0?-.4+r()*.22:row===1?-.16+r()*.3:.1+r()*.3),a=bzA(BP,t),p=bz(BP,t),w=bw(t);
+      var rx=p[0]+Math.sin(a)*u*w,ry=p[1]-Math.cos(a)*u*w;
+      var off=lerp(1.22,.2,Math.pow(t,.7))+(r()-.5)*.22,da=a-off,len=24+w*.36+r()*10;
+      hairs.push({t:t,row:row,x:rx,y:ry,a:da,len:len,c:(r()-.5)*.3+.14})
+    }
+    return hairs
+  }
+  function hairEl(h,g,col){
+    var ex=h.x+Math.cos(h.a)*h.len,ey=h.y+Math.sin(h.a)*h.len,mx=(h.x+ex)/2,my=(h.y+ey)/2,cx=mx+Math.cos(h.a+Math.PI/2)*h.len*h.c,cy=my+Math.sin(h.a+Math.PI/2)*h.len*h.c;
+    return mk("path",{d:taper(quad([h.x,h.y],[cx,cy],[ex,ey],7),function(u){return 2-1.7*u}),fill:col},g)
+  }
+  var BROWN=["#5a392c","#6a4535","#4b2f24","#735040","#5f3b2c"];
+  function browBase(g){
+    /* faint natural hairs so the brow is never empty */
+    var r=rng(5),n=g,i;
+    for(i=0;i<34;i++){var t=r()*.95,p=bz(BP,t),a=bzA(BP,t)-lerp(1.1,.15,t),l=22+r()*12;var h={x:p[0]+(r()-.5)*30,y:p[1]+(r()-.5)*24,a:a,len:l,c:.15};var e=hairEl(h,n,"#a58a7b");e.setAttribute("fill-opacity",".42")}
+  }
+  function guides(g){
+    var pts=[BP[0],bz(BP,.46),bz(BP,1)],gs=G({},g);
+    var th=mk("path",{d:"M"+BP[0][0]+" "+BP[0][1]+"C"+BP[1][0]+" "+BP[1][1]+" "+BP[2][0]+" "+BP[2][1]+" "+BP[3][0]+" "+BP[3][1],fill:"none",stroke:"#b05a74","stroke-width":1.5,"stroke-dasharray":"2 7","stroke-linecap":"round",opacity:.8},gs);
+    var dots=pts.map(function(p,i){var c=G({},gs);mk("circle",{cx:p[0],cy:p[1],r:10,fill:"none",stroke:"#b05a74","stroke-width":1.1,opacity:.7},c);mk("circle",{cx:p[0],cy:p[1],r:4.2,fill:"#b05a74"},c);grow(c,p[0],p[1],500,i*260);return c});
+    return{g:gs,pts:pts}
+  }
+  async function browsHair(t){
+    var hs=browDefs(),base=G();browBase(base);
+    var red=mk("path",{d:"M"+BP[0][0]+" "+BP[0][1]+"C"+BP[1][0]+" "+BP[1][1]+" "+BP[2][0]+" "+BP[2][1]+" "+BP[3][0]+" "+BP[3][1],fill:"none",stroke:"#e48a86","stroke-width":70,"stroke-linecap":"round",filter:"url(#b9)",opacity:inst?.18:0},sc);
+    say("Mapping the shape with points and thread");
+    var gd=guides(sc);
+    if(!inst){useTool("pen");show(1);await moveTool(BP[0][0]+6,BP[0][1]-2,900,t,36);await moveTool(gd.pts[1][0],gd.pts[1][1],700,t);await moveTool(gd.pts[2][0],gd.pts[2][1],700,t)}
+    await sleep(300,t);
+    gd.g.style.transition="opacity 1.2s";gd.g.style.opacity=inst?0:.25;if(inst)gd.g.remove();
+    if(!inst)red.animate([{opacity:0},{opacity:.28}],{duration:T(1500),fill:"forwards"});
+    var layer=G(),names=["Drawing the lower line of hairs","Building the middle","Finishing the top edge"],pass,i;
+    for(pass=0;pass<3;pass++){
+      say(names[pass]);
+      var arr=hs.filter(function(h){return h.row===pass}).sort(function(a,b){return a.t-b.t}),n=arr.length,k=0;
+      await tween(1500,function(p){
+        var idx=Math.min(n-1,Math.floor(p*n)),f=p*n-idx;
+        while(k<=idx){var h=arr[k],e=hairEl(h,layer,BROWN[k%5]);e.setAttribute("fill-opacity",(.84+.12*((k*7)%5)/5).toFixed(2));grow(e,h.x,h.y,200);k++}
+        if(!inst){var c=arr[idx];vib=true;setTool(c.x+Math.cos(c.a)*c.len*f*.9+2,c.y+Math.sin(c.a)*c.len*f*.9+2,null)}
+      },t);
+      vib=false;
+    }
+    say("Healed, soft and natural");
+    if(!inst){await moveTool(BP[3][0]+30,BP[3][1]-70,600,t);show(0);red.animate([{opacity:.28},{opacity:.07}],{duration:T(2000),fill:"forwards"});for(i=0;i<5;i++){var q=bz(BP,.15+i*.17);sparkle(q[0]+6,q[1]-34,.9-i*.08,i*220)}}
+    else red.setAttribute("opacity",.07)
+  }
+  async function browsPowder(t){
+    var r=rng(23),base=G();browBase(base);
+    var red=mk("path",{d:"M"+BP[0][0]+" "+BP[0][1]+"C"+BP[1][0]+" "+BP[1][1]+" "+BP[2][0]+" "+BP[2][1]+" "+BP[3][0]+" "+BP[3][1],fill:"none",stroke:"#e48a86","stroke-width":70,"stroke-linecap":"round",filter:"url(#b9)",opacity:inst?.07:0},sc);
+    say("Mapping the shape with points and thread");
+    var gd=guides(sc);
+    if(!inst){useTool("pen");show(1);await moveTool(BP[0][0]+6,BP[0][1]-2,900,t,36);await moveTool(gd.pts[1][0],gd.pts[1][1],700,t);await moveTool(gd.pts[2][0],gd.pts[2][1],700,t)}
+    await sleep(300,t);
+    gd.g.style.transition="opacity 1.2s";gd.g.style.opacity=inst?0:.25;if(inst)gd.g.remove();
+    if(!inst)red.animate([{opacity:0},{opacity:.24}],{duration:T(1500),fill:"forwards"});
+    say("Shading with thousands of tiny dots");
+    var layer=G(),passes=3,pass,B=34;
+    for(pass=0;pass<passes;pass++){
+      var g=G({},layer),dens=[260,300,340][pass];
+      var pts=[],j;
+      for(j=0;j<dens;j++){var tt=Math.pow(r(),.9)*.99,a=bzA(BP,tt),p=bz(BP,tt),w=bw(tt),u=(r()+r()+r()-1.5)/1.5*.5;var gate=lerp(.5,1,Math.min(1,tt*2.2))*(tt>.85?1-(tt-.85)*4:1);if(r()>gate+.15)continue;
+        pts.push({t:tt,x:p[0]+Math.sin(a)*u*w+(r()-.5)*3,y:p[1]-Math.cos(a)*u*w+(r()-.5)*3,r:.7+r()*1.1,o:(.4+r()*.5)*(pass===0?.8:1),c:BROWN[j%5]})}
+      pts.sort(function(a,b){return a.t-b.t});var n=pts.length,k=0;
+      await tween(1300,function(p){
+        var idx=Math.min(n-1,Math.floor(p*n));
+        while(k<=idx){var d=pts[k],c=mk("circle",{cx:d.x.toFixed(1),cy:d.y.toFixed(1),r:d.r.toFixed(2),fill:d.c,"fill-opacity":d.o.toFixed(2)},g);if(!inst&&k%3===0)grow(c,d.x,d.y,160);k++}
+        if(!inst){var q=bz(BP,pts[idx].t),a2=bzA(BP,pts[idx].t),w2=bw(pts[idx].t);vib=true;setTool(q[0]+Math.sin(a2)*Math.sin(p*90)*w2*.32+2,q[1]-Math.cos(a2)*Math.sin(p*90)*w2*.32+2,null)}
+      },t);
+      vib=false
+    }
+    say("Soft, shaded and healed");
+    if(!inst){await moveTool(BP[3][0]+30,BP[3][1]-70,600,t);show(0);red.animate([{opacity:.24},{opacity:.07}],{duration:T(2000),fill:"forwards"});for(var i=0;i<5;i++){var q=bz(BP,.15+i*.17);sparkle(q[0]+6,q[1]-34,.9-i*.08,i*220)}}
+    else red.setAttribute("opacity",.07)
+  }
+
+  /* ---------------- LIPS ---------------- */
+  var LTOP="M140 262C190 240 262 205 330 196C360 192 382 206 400 214C418 206 440 192 470 196C538 205 610 240 660 262";
+  var LMID="C580 282 500 290 400 288C300 290 220 282 140 262";
+  var UPPER=LTOP+LMID+"Z";
+  var LOWER="M140 262C220 282 300 290 400 288C500 290 580 282 660 262C610 332 520 398 400 400C280 398 190 332 140 262Z";
+  async function lips(t){
+    var i,defs=mk("defs",{},sc),cp=mk("clipPath",{id:"lipClip"},defs);mk("path",{d:UPPER},cp);mk("path",{d:LOWER},cp);
+    var mask=mk("mask",{id:"lipMask",maskUnits:"userSpaceOnUse",x:100,y:150,width:600,height:280},defs);
+    mk("rect",{x:100,y:150,width:600,height:280,fill:"#000"},mask);
+    /* shadow under lower lip */
+    mk("ellipse",{cx:400,cy:408,rx:190,ry:16,fill:"#a8604f",opacity:.32,filter:"url(#b9)"},sc);
+    /* bare lips */
+    var bare=G();mk("path",{d:UPPER,fill:"#dca395"},bare);mk("path",{d:LOWER,fill:"#e2aea0"},bare);mk("path",{d:"M140 262C230 280 310 288 400 287C490 288 570 280 660 262",fill:"none",stroke:"#b87a6c","stroke-width":2,opacity:.55,filter:"url(#b2)"},bare);
+    /* guide path */
+    var outline=mk("path",{d:LTOP+"C610 332 520 398 400 400C280 398 190 332 140 262Z",fill:"none",stroke:"#b03a5c","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round",opacity:inst?.5:0},sc);
+    var len=outline.getTotalLength();
+    if(!inst){outline.setAttribute("stroke-dasharray",len);outline.setAttribute("stroke-dashoffset",len);outline.setAttribute("opacity",.85)}
+    say("Marking the outline with points");
+    var dg=G(),N=34;
+    if(!inst){useTool("pen");show(1);setTool(720,70,38)}
+    for(i=0;i<N;i++){
+      var pt=outline.getPointAtLength(len*i/N);
+      var dd=G({},dg);mk("circle",{cx:pt.x,cy:pt.y,r:7.5,fill:"none",stroke:"#b03a5c","stroke-width":1,opacity:.55},dd);mk("circle",{cx:pt.x,cy:pt.y,r:3,fill:"#b03a5c"},dd);grow(dd,pt.x,pt.y,350,0);
+      if(!inst&&i%2===0)await moveTool(pt.x+4,pt.y-3,i===0?700:150,t);
+    }
+    await sleep(250,t);
+    say("Drawing the line");
+    await tween(2300,function(p){outline.setAttribute("stroke-dashoffset",(len*(1-p)).toFixed(1));if(!inst){var pt=outline.getPointAtLength(len*p);vib=true;setTool(pt.x+3,pt.y-2,null)}},t,ease);
+    vib=false;outline.setAttribute("opacity",.55);
+    dg.style.transition="opacity 1.2s";dg.style.opacity=0;if(inst)dg.remove();
+    /* pigment, revealed in bands */
+    var clipG=mk("g",{"clip-path":"url(#lipClip)"},sc),pig=mk("g",{mask:"url(#lipMask)"},clipG);
+    mk("path",{d:UPPER,fill:"url(#gUp)"},pig);mk("path",{d:LOWER,fill:"url(#gLow)"},pig);
+    mk("path",{d:UPPER,fill:"url(#lt)"},pig);mk("path",{d:LOWER,fill:"url(#lt)"},pig);
+    mk("ellipse",{cx:152,cy:264,rx:46,ry:22,fill:"#8d2646",opacity:.45,filter:"url(#b4)"},pig);mk("ellipse",{cx:648,cy:264,rx:46,ry:22,fill:"#8d2646",opacity:.45,filter:"url(#b4)"},pig);
+    mk("ellipse",{cx:400,cy:228,rx:120,ry:16,fill:"#8d2646",opacity:.18,filter:"url(#b4)"},pig);
+    var bands=[],y,bn=0;
+    for(y=186;y<410;y+=14){bands.push(mk("rect",{x:100,y:y,width:600,height:15,fill:"#fff",opacity:inst?1:0},mask))}
+    say("Laying in the colour, layer by layer");
+    var ps=[.52,1],ps2;
+    for(ps2=0;ps2<2;ps2++){
+      for(i=0;i<bands.length;i++){
+        var by=186+i*14+7,dir=(i%2===0)?1:-1;
+        await tween(ps2===0?230:150,function(p){var q=dir>0?p:1-p;bands[i].setAttribute("opacity",lerp(ps2===0?0:.52,ps[ps2],Math.min(1,p*1.6)).toFixed(2));if(!inst){vib=true;setTool(lerp(160,640,q),by-2+Math.sin(p*14)*3,null)}},t);
+      }
+    }
+    vib=false;
+    /* gloss */
+    say("The gloss");
+    var gl=mk("g",{"clip-path":"url(#lipClip)",opacity:inst?1:0},sc);
+    mk("ellipse",{cx:400,cy:344,rx:128,ry:24,fill:"url(#gHi)",filter:"url(#b2)",opacity:.95},gl);
+    mk("ellipse",{cx:318,cy:334,rx:38,ry:9,fill:"#fff",opacity:.7,filter:"url(#b2)"},gl);
+    mk("ellipse",{cx:492,cy:338,rx:30,ry:7,fill:"#fff",opacity:.6,filter:"url(#b2)"},gl);
+    mk("path",{d:"M214 244C268 220 320 210 362 212",fill:"none",stroke:"#fff","stroke-width":6,"stroke-linecap":"round",opacity:.55,filter:"url(#b2)"},gl);
+    mk("path",{d:"M440 212C484 210 534 220 588 244",fill:"none",stroke:"#fff","stroke-width":5,"stroke-linecap":"round",opacity:.4,filter:"url(#b2)"},gl);
+    mk("path",{d:"M246 306C300 322 360 330 400 330",fill:"none",stroke:"#fff","stroke-width":2,"stroke-linecap":"round",opacity:.45},gl);
+    mk("path",{d:"M140 262C230 280 310 288 400 287C490 288 570 280 660 262",fill:"none",stroke:"#7c1f3c","stroke-width":2.6,opacity:.6,filter:"url(#b2)"},sc);
+    if(!inst){gl.animate([{opacity:0},{opacity:1}],{duration:T(1100),fill:"forwards"});gl.style.opacity=1}
+    var swp=mk("g",{"clip-path":"url(#lipClip)"},sc),sr=mk("rect",{x:-200,y:170,width:160,height:260,fill:"url(#gSw)",transform:"skewX(-18)"},swp);
+    if(!inst){await moveTool(690,70,700,t);show(0);sr.animate([{transform:"skewX(-18deg) translateX(0px)"},{transform:"skewX(-18deg) translateX(1100px)"}],{duration:T(1500),easing:"ease-in-out"});sparkle(298,208,1.2,500);sparkle(470,334,.9,800);sparkle(560,236,.7,1000);sr.style.transformBox="view-box";
+      (function loop(){if(t!==tok)return;setTimeout(function(){if(t!==tok)return;sr.animate([{transform:"skewX(-18deg) translateX(0px)"},{transform:"skewX(-18deg) translateX(1100px)"}],{duration:T(1600),easing:"ease-in-out"});loop()},T(6500))})()}
+    say("Glossy, full and softly shaped")
+  }
+
+  /* ---------------- EYELINER and LASHES ---------------- */
+  var LL=[[190,284],[268,352],[420,370],[612,290]];
+  var LINEP=bzPts(LL,44).concat(quad([612,290],[652,262],[700,236],12).slice(1));
+  function eyeBase(g){
+    mk("ellipse",{cx:410,cy:326,rx:250,ry:46,fill:"#b6705f",opacity:.2,filter:"url(#b9)"},g);
+    mk("path",{d:"M190 284C268 352 420 370 612 290L606 262C470 170 290 190 205 262Z",fill:"url(#gLid)"},g);
+    mk("ellipse",{cx:410,cy:262,rx:150,ry:36,fill:"#fff",opacity:.32,filter:"url(#b9)"},g);
+    mk("path",{d:"M205 262C290 190 470 170 606 262",fill:"none",stroke:"#bd8270","stroke-width":2,opacity:.45,filter:"url(#b2)"},g);
+    mk("ellipse",{cx:196,cy:283,rx:11,ry:7,fill:"#d98a86",opacity:.55,filter:"url(#b2)"},g);
+    mk("path",{d:"M190 284C268 352 420 370 612 290",fill:"none",stroke:"#7a463a","stroke-width":5,opacity:.28,filter:"url(#b4)"},g)
+  }
+  function linerD(){return taper(LINEP,function(u){return u<.82?2.2+7*Math.pow(Math.sin(Math.min(1,u/.5)*Math.PI/2),1.3):lerp(9.2,.6,(u-.82)/.18)})}
+  async function eye(t){
+    var base=G();eyeBase(base);
+    var defs=mk("defs",{},sc),cp=mk("clipPath",{id:"lnClip"},defs),cr=mk("rect",{x:160,y:150,width:inst?640:0,height:300},cp);
+    var g=mk("g",{"clip-path":"url(#lnClip)"},sc);
+    mk("path",{d:linerD(),fill:"#2a1b1f"},g);
+    mk("path",{d:"M236 316C300 350 380 360 440 358",fill:"none",stroke:"#fff","stroke-width":1.6,opacity:.18,"stroke-linecap":"round"},g);
+    say("Following the lash line");
+    if(!inst){useTool("pen");show(1);setTool(740,60,36);await moveTool(196,276,900,t,34)}
+    var n=LINEP.length;
+    say("Drawing the liner and the wing");
+    await tween(3600,function(p){cr.setAttribute("width",(lerp(0,540,p)).toFixed(1));if(!inst){var q=LINEP[Math.min(n-1,Math.round(p*(n-1)))];vib=true;setTool(q[0]+3,q[1]-4,null)}},t,ease);
+    vib=false;
+    say("A fine line, tight to the lashes");
+    if(!inst){await moveTool(760,60,700,t);show(0);sparkle(662,246,1.1,200);sparkle(430,372,.8,500)}
+  }
+  async function lash(t){
+    var base=G();eyeBase(base);mk("path",{d:linerD(),fill:"#2a1b1f"},sc);
+    var r=rng(31),N=46,L=[],i,gl=G();
+    for(i=0;i<N;i++){
+      var tt=.025+i/(N-1)*.955,p=bz(LL,tt),a=bzA(LL,tt),dir=a+Math.PI/2+lerp(0,-.55,Math.pow(tt,.9));
+      var ln=22+60*sm(Math.min(1,tt/.72))*(1-.4*Math.max(0,(tt-.82)/.18))+(r()-.5)*10;
+      L.push({x:p[0],y:p[1]+1,a:dir,len:ln,c:.2+r()*.1})
+    }
+    var els=L.map(function(h,i){
+      var ex=h.x+Math.cos(h.a)*h.len,ey=h.y+Math.sin(h.a)*h.len,mx=(h.x+ex)/2,my=(h.y+ey)/2,cx=mx+Math.cos(h.a-Math.PI/2)*h.len*h.c,cy=my+Math.sin(h.a-Math.PI/2)*h.len*h.c;
+      var e=mk("path",{d:taper(quad([h.x,h.y],[cx,cy],[ex,ey],8),function(u){return 3-2.5*u}),fill:"#251719"},gl);
+      if(!inst)e.style.opacity=0;return e
+    });
+    say("Placing each lash by hand");
+    if(!inst){useTool("tw");show(1);setTool(740,60,30)}
+    for(i=0;i<N;i++){
+      var h=L[i];
+      if(!inst&&i%2===0)await moveTool(h.x+Math.cos(h.a)*10+4,h.y+Math.sin(h.a)*10+2,i===0?800:110,t,30+Math.sin(i)*3);
+      if(!inst){els[i].style.opacity=1;grow(els[i],h.x,h.y,320)}
+    }
+    if(!inst){await moveTool(760,60,600,t);show(0)}
+    say("Lifted, curled and defined");
+    if(!inst){
+      for(i=0;i<N;i++){var h2=L[i];els[i].style.transformOrigin=h2.x+"px "+h2.y+"px";els[i].animate([{transform:"rotate(0deg) scale(1)"},{transform:"rotate("+(-14-i*.15)+"deg) scale(1.08)"}],{duration:T(1500),delay:T(i*22),easing:"cubic-bezier(.3,.7,.2,1)",fill:"forwards"})}
+      await sleep(1900,t);sparkle(560,372,1,0);sparkle(340,384,.8,300);sparkle(640,330,.9,500)
+    }else{for(i=0;i<N;i++){els[i].style.opacity=1}}
+  }
+
+  /* ---------------- controller ---------------- */
+  var COPY={
+    brows:{t:"Brows",p:{hair:"Fine individual strokes drawn to follow the direction of your natural hair, for a soft, feathered look.",powder:"Thousands of tiny dots build a soft, shaded brow, like a gentle powder finish."},ask:"Permanent brows"},
+    lips:{t:"Lips",p:"Lip blush adds soft colour and a defined shape, with the cupid's bow mapped before any pigment goes in.",ask:"Permanent lips"},
+    eye:{t:"Eyeliner",p:"A fine line right at the lashes for fuller-looking eyes, with an optional wing flick.",ask:"Permanent eyeliner"},
+    lash:{t:"Lashes",p:"Lashes lifted, curled and defined so eyes look open and awake.",ask:"Korean lash lift"}
+  };
+  var tab="brows",style="hair",started=false;
+  function setText(){
+    var c=COPY[tab];$("ct").textContent=c.t;$("cp").textContent=tab==="brows"?c.p[style]:c.p;
+    $("ask").textContent="Ask about "+c.t.toLowerCase();
+    $("sub").style.display=tab==="brows"?"flex":"none"
+  }
+  async function runScene(t,instant){
+    inst=!!instant;sc.innerHTML="";show(0);vib=false;cap.textContent="";
+    try{
+      if(tab==="brows")await(style==="hair"?browsHair(t):browsPowder(t));
+      else if(tab==="lips")await lips(t);
+      else if(tab==="eye")await eye(t);
+      else await lash(t)
+    }catch(e){}
+    if(t===tok)inst=false
+  }
+  function run(instant){var t=++tok;if(!instant)started=true;runScene(t,instant)}
+  document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){
+    tab=b.getAttribute("data-tab");
+    document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
+    setText();run(false)
+  })});
+  document.querySelectorAll("#sub .chip").forEach(function(b){b.addEventListener("click",function(){
+    style=b.getAttribute("data-style");
+    document.querySelectorAll("#sub .chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    setText();run(false)
+  })});
+  $("replay").addEventListener("click",function(){run(false)});
+  setText();run(true);
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){run(false);sio.disconnect()}})},{threshold:.45});
+  sio.observe($("stage"));
+
+  /* ---------- before/after slider with 3 pairs ---------- */
+  var PAIRS=[["Hairstroke","brows-before-after.jpg","Brows · hairstroke · before and after."],["Powder brows","ba-powder.jpg","Brows · powder · before and after."],["Colour correction","ba-fix.jpg","Brows · old blue-grey brows corrected to a warm brown."]];
+  var ba=$("ba"),bA=$("baA"),bB=$("baB"),bH=$("baH"),drag=false,pos=50,pk=$("bapick");
+  function setPos(p){pos=Math.max(2,Math.min(98,p));bB.style.clipPath="inset(0 0 0 "+pos+"%)";bH.style.left=pos+"%"}
+  function pick(i){
+    var d=PAIRS[i];
+    [bA,bB].forEach(function(l){l.style.backgroundImage="url("+d[1]+")"});
+    bA.style.backgroundPosition="0 0";bB.style.backgroundPosition="0 100%";
+    $("bacap").textContent=d[2]+" Use the arrow keys after clicking the photo.";
+    ba.setAttribute("aria-label",d[0]+" before and after photo. Drag to compare.");
+    [].forEach.call(pk.children,function(x,k){x.setAttribute("aria-pressed",k===i?"true":"false")})
+  }
+  PAIRS.forEach(function(d,i){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=d[0];b.addEventListener("click",function(){pick(i);setPos(50)});pk.appendChild(b)});
+  pick(0);
+  function fromEvent(e){var r=ba.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100)}
+  ba.tabIndex=0;
+  ba.addEventListener("pointerdown",function(e){drag=true;ba.setPointerCapture(e.pointerId);fromEvent(e)});
+  ba.addEventListener("pointermove",function(e){if(drag)fromEvent(e)});
+  ba.addEventListener("pointerup",function(){drag=false});
+  ba.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")setPos(pos-5);if(e.key==="ArrowRight")setPos(pos+5)});
+  var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){bio.disconnect();if(reduce)return;var s=performance.now();(function f(n){var p=Math.min(1,(n-s)/1800);setPos(50+Math.sin(p*Math.PI*2)*18*(1-p));if(p<1&&!drag)requestAnimationFrame(f)})(s)}})},{threshold:.5});
+  bio.observe(ba);
+
+  /* ---------- carousels ---------- */
+  document.querySelectorAll(".cr").forEach(function(c){
+    var t=c.querySelector(".trk"),bs=c.querySelectorAll(".arr button");
+    function st(){bs[0].disabled=t.scrollLeft<4;bs[1].disabled=t.scrollLeft>t.scrollWidth-t.clientWidth-4}
+    bs.forEach(function(b){b.addEventListener("click",function(){t.scrollBy({left:(+b.getAttribute("data-dir"))*Math.max(260,t.clientWidth*.8),behavior:reduce?"auto":"smooth"})})});
+    t.addEventListener("scroll",st,{passive:true});window.addEventListener("resize",st);
+    t.addEventListener("keydown",function(e){if(e.key==="ArrowRight")t.scrollBy({left:260});if(e.key==="ArrowLeft")t.scrollBy({left:-260})});
+    st();setTimeout(st,600)
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb=$("lb"),lbi=$("lbi");
+  document.querySelectorAll(".ph").forEach(function(b){b.addEventListener("click",function(){lbi.src=b.getAttribute("data-src");lb.classList.add("on")})});
+  lb.addEventListener("click",function(){lb.classList.remove("on")});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
+
+  /* ---------- gift voucher ---------- */
+  var amt=50,am=$("amts");
+  [25,50,75,100].forEach(function(v){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent="£"+v;b.setAttribute("data-v",v);b.addEventListener("click",function(){amt=v;$("gcustom").value="";gu()});am.appendChild(b)});
+  function gu(){
+    var c=parseInt($("gcustom").value,10);if(c>0)amt=c;
+    [].forEach.call(am.children,function(x){x.setAttribute("aria-pressed",+x.getAttribute("data-v")===amt&&!($("gcustom").value)?"true":"false")});
+    var to=$("gto").value.trim(),fr=$("gfrom").value.trim(),ms=$("gmsg").value.trim();
+    $("vAmt").textContent="£"+amt;$("vTo").textContent=to||"someone special";
+    $("gwa").href="https://wa.me/447771476141?text="+encodeURIComponent("Hello Zeyno, I'd like to buy a gift voucher for £"+amt+"."+(to?" It is for "+to+".":"")+(fr?" From "+fr+".":"")+(ms?" Message on the voucher: "+ms:""))
+  }
+  ["gcustom","gto","gfrom","gmsg"].forEach(function(id){$(id).addEventListener("input",gu)});
+  gu();
+
+  /* ---------- hours + open badge (UK time) ---------- */
+  var hours=[["Monday","9:00 am","8:30 pm",540,1230],["Tuesday","9:00 am","8:30 pm",540,1230],["Wednesday","9:00 am","8:30 pm",540,1230],["Thursday","9:00 am","8:30 pm",540,1230],["Friday","9:00 am","8:30 pm",540,1230],["Saturday","10:00 am","5:00 pm",600,1020],["Sunday","10:00 am","5:00 pm",600,1020]];
+  function ukNow(){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"long",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return{day:o.weekday,min:(+o.hour%24)*60+(+o.minute)}}
+  var now=ukNow(),tb="";
+  hours.forEach(function(d){tb+='<tr'+(d[0]===now.day?' class="today"':'')+'><td>'+d[0]+'</td><td>'+d[1]+' – '+d[2]+'</td></tr>'});
+  $("hours").innerHTML=tb;
+  var cur2=hours.filter(function(d){return d[0]===now.day})[0],badge=$("openBadge"),txt=$("openText");
+  function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?"pm":"am";h=h%12||12;return h+(mm?":"+("0"+mm).slice(-2):"")+" "+ap}
+  if(cur2&&now.min>=cur2[3]&&now.min<cur2[4]){badge.className="badge open";txt.textContent="Open now · until "+fmt(cur2[4])}
+  else{var idx=hours.indexOf(cur2),nt;if(cur2&&now.min<cur2[3])nt="today at "+fmt(cur2[3]);else{var nd=hours[(idx+1)%7];nt=nd[0]+" at "+fmt(nd[3])}badge.className="badge closed";txt.textContent="Closed now · opens "+nt}
+
+  /* ---------- WhatsApp enquiry ---------- */
+  var wa=$("wa");
+  function upd(){
+    var nm=$("nm").value.trim(),tr=$("tr").value,dy=$("dy").value,ms=$("ms").value.trim();
+    wa.href="https://wa.me/447771476141?text="+encodeURIComponent("Hello Zeyno, "+(nm?"my name is "+nm+". ":"")+"I'd like to book: "+tr+". Preferred day: "+dy+"."+(ms?" "+ms:""))
+  }
+  ["nm","tr","dy","ms"].forEach(function(id){var e=$(id);e.addEventListener("input",upd);e.addEventListener("change",upd)});
+  $("ask").addEventListener("click",function(){var c=COPY[tab].ask,s=$("tr");for(var i=0;i<s.options.length;i++)if(s.options[i].text===c)s.selectedIndex=i;upd()});
+  upd();
+})();
+
+</script>
+</body>
+</html>
