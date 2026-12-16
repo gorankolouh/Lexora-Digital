@@ -28,9 +28,10 @@ a{color:inherit}
 .pv{background:var(--blush);color:var(--berry);font-size:13px;text-align:center;padding:7px 14px}
 .pv b{font-weight:600}
 header.top{position:sticky;top:0;z-index:40;background:rgba(255,248,246,.78);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 rgba(169,80,122,.1)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:74px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:82px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo{height:44px;width:auto;flex:none;display:block}
+.logo{height:66px;width:auto;flex:none;display:block;filter:drop-shadow(0 2px 3px rgba(120,80,20,.25))}
+.hlogo{display:block;width:clamp(190px,24vw,280px);height:auto;margin:0 0 14px -8px;filter:drop-shadow(0 4px 10px rgba(120,80,20,.28))}
 .brand .nm{font-family:var(--script);font-size:36px;line-height:1;color:var(--berry);white-space:nowrap}
 .brand small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:24px}
@@ -39,7 +40,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .nav a.l:hover::after{transform:scaleX(1)}
 @media (max-width:1180px){.brand small{display:none}}
 @media (max-width:900px){.nav a.l{display:none}}
-@media (max-width:520px){.brand .nm{font-size:30px}.logo{height:38px}}
+@media (max-width:520px){.logo{height:54px}}
 
 /* lacquered buttons */
 .bb{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 46px 0 38px;border-radius:999px;color:#fff;font:italic 500 22px/1 var(--display);letter-spacing:.01em;text-decoration:none;text-shadow:0 1px 1px rgba(90,20,60,.5);border:0;cursor:pointer;isolation:isolate;white-space:nowrap;
@@ -223,8 +224,7 @@ footer b{color:var(--ink);font-weight:500}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Beauty Master Zeyno, home">
-      <img class="logo" src="logo-emblem.png" alt="" width="83" height="42">
-      <span><span class="nm">Zeyno</span><small>Luxe Touch Studio · Permanent Make-Up</small></span>
+      <img class="logo" src="logo-full.png" alt="Beauty Master Zeyno" width="96" height="65">
     </a>
     <nav class="nav" aria-label="Main">
       <a class="l" href="#studio">Watch it painted</a>
@@ -246,6 +246,7 @@ footer b{color:var(--ink);font-weight:500}
   <span class="bk" style="width:22px;height:22px;left:40%;top:72%;animation-delay:-1s"></span>
   <div class="hfade"></div>
   <div class="wrap">
+    <img class="hlogo" src="logo-full.png" alt="Beauty Master Zeyno, Beauty Treatments" width="280" height="189">
     <div class="eyebrow">Merthyr Tydfil · Wales</div>
     <h1>Permanent make&#8209;up, <em>drawn</em> to suit your face</h1>
     <p class="lead">Brows, lips and eyeliner mapped, shaped and painted by hand. Plus the everyday beauty treatments you come back for.</p>
