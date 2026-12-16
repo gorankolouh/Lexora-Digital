@@ -544,7 +544,7 @@ footer b{color:var(--ink);font-weight:500}
 
   /* ======================= STUDIO: painting engine ======================= */
   var tok=0,inst=false;
-  function T(ms){return reduce?ms*.02:ms}
+  function T(ms){return reduce?ms*.02:ms*.5}
   function sleep(ms,t){if(inst||ms<=0)return Promise.resolve();return new Promise(function(r,j){setTimeout(function(){t===tok?r():j(0)},T(ms))})}
   function tween(ms,fn,t,ez){if(inst||T(ms)<=1){fn(1);return Promise.resolve()}return new Promise(function(res,rej){var s=performance.now(),d=T(ms);(function f(n){if(t!==tok)return rej(0);var p=Math.min(1,(n-s)/d);fn(ez?ez(p):p);p<1?requestAnimationFrame(f):res()})(s)})}
   function sm(p){return p*p*(3-2*p)}
