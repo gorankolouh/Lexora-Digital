@@ -28,10 +28,10 @@ a{color:inherit}
 .pv{background:var(--blush);color:var(--berry);font-size:13px;text-align:center;padding:7px 14px}
 .pv b{font-weight:600}
 header.top{position:sticky;top:0;z-index:40;background:rgba(255,248,246,.78);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 rgba(169,80,122,.1)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:96px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:118px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo{height:80px;width:auto;flex:none;display:block}
-.brand .nm{font-family:var(--script);font-size:36px;line-height:1;color:var(--berry);white-space:nowrap}
+.logo{height:100px;width:auto;flex:none;display:block}
+.brand .nm{font-family:var(--script);font-size:40px;line-height:1;color:var(--berry);white-space:nowrap;-webkit-text-stroke:1.1px var(--berry);paint-order:stroke fill;text-shadow:0 0 .6px var(--berry),0 1px 0 rgba(169,80,122,.35)}
 .brand small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:24px}
 .nav a.l{text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);white-space:nowrap;position:relative;padding:6px 0}
@@ -39,7 +39,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .nav a.l:hover::after{transform:scaleX(1)}
 @media (max-width:1180px){.brand small{display:none}}
 @media (max-width:900px){.nav a.l{display:none}}
-@media (max-width:520px){.brand .nm{font-size:30px}.logo{height:60px}}
+@media (max-width:520px){.brand .nm{font-size:30px}.logo{height:75px}}
 
 /* lacquered buttons */
 .bb{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 46px 0 38px;border-radius:999px;color:#fff;font:italic 500 22px/1 var(--display);letter-spacing:.01em;text-decoration:none;text-shadow:0 1px 1px rgba(90,20,60,.5);border:0;cursor:pointer;isolation:isolate;white-space:nowrap;
