@@ -143,6 +143,16 @@
       "permanent": false
     },
     {
+      "source": "/import",
+      "destination": "/en/importing-from-china-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/import/",
+      "destination": "/en/importing-from-china-2027/",
+      "permanent": false
+    },
+    {
       "source": "/kits",
       "destination": "/en/eu-compliance-kits/",
       "permanent": false

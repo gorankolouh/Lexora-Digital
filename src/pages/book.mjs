@@ -259,6 +259,38 @@ BOOKS["en-eu-importer-obligations-2027"] = {
   disclaimer: "The templates and calculations are working tools and do not replace legal, tax or customs advice. Legal status: 13 December 2026. The book covers EU law and six countries (Germany, France, the Netherlands, Spain, Italy and Poland), not Great Britain. Rules change: check the current position before important decisions and have contracts and templates checked by a lawyer in your country."
 };
 
+BOOKS["en-importing-from-china-2027"] = {
+  lang: "en",
+  slug: "importing-from-china-2027/",
+  dir: "/downloads/importing-from-china-2027/en/",
+  zip: "Importing-from-China-2027_Downloads.zip",
+  meta: { title: "Downloads for the book Importing from China to Europe 2027 | Lexora Digital",
+          desc: "Free tools for readers of “Importing from China to Europe 2027”: an import cost calculator and the 20 templates as editable files." },
+  label: "Book companion",
+  h1: "Importing from China to Europe: *Tools* for the book",
+  lead: "Free for readers of **Importing from China to Europe 2027: The Practical Handbook**. The import cost calculator and the 20 templates as editable files.",
+  zipCta: "Download both files (ZIP)",
+  listH: "Download one by one",
+  listLead: "Both files open in Microsoft Office or LibreOffice. No sign-up.",
+  insideH: "What is in the package",
+  inside: [
+    "**Import cost calculator (Excel)**: landed cost, cash needed, result at 100, 90 and 80% sold, break-even price and a release, renegotiate or stop answer. Fill-in cells are yellow.",
+    "It starts with the **KlarKabel example** from the book. Replace the figures with your own checked values.",
+    "**All 20 templates (Word)**, from the supplier check to the checklist before the first sale, with the same numbers as in chapter 22.",
+    "**Ten ready messages to your supplier**, in English and Chinese.",
+    "All example figures are **invented**. The templates are working aids, not legal advice."
+  ],
+  chapters: [
+    ["Import-Cost-Calculator.xlsx", "Import cost calculator", "Template 17 with formulas", "XLSX"],
+    ["Import-Templates.docx", "The 20 templates and supplier messages", "Word, to fill in", "DOCX"]
+  ],
+  bandH: "Selling into the EU?",
+  bandLead: "Lexora Digital builds GDPR-compliant websites and online shops, checks cookie banners and legal texts technically, and translates product and contract texts into five languages.",
+  bandCta: "Get in touch",
+  bandAlt: "EU compliance kits",
+  disclaimer: "The templates and calculator are working tools and do not replace legal, tax or customs advice. Legal status: December 2026. Rules, duty rates and platform fees change: check the current position before you order, pay or sell."
+};
+
 export function bookPage(t, key, sizes) {
   const b = BOOKS[key];
   const crumbs = [[path(t, "home"), t.ui.home], [null, b.label]];
