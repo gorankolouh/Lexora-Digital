@@ -21,7 +21,7 @@ export default {
   },
   meta: {
     home: { title: "Lexora Digital — izrada web stranica, GDPR i prijevodi", desc: "Neovisni digitalni studio za web stranice, usklađenost s GDPR-om i pravilima o kolačićima, prijevode i dizajn — za tvrtke diljem Europe, na pet jezika." },
-    web: { title: "Izrada web stranica za tvrtke — GDPR usklađene, od 299 €", desc: "Web stranice i landing stranice po mjeri za mala i srednja poduzeća. Od 299 €, prilagođene mobitelima, poštuju privatnost i objavljene na Vašoj domeni." },
+    web: { title: "Izrada web stranica za tvrtke — GDPR usklađene, od 290 €", desc: "Web stranice i landing stranice po mjeri za mala i srednja poduzeća. Od 290 €, prilagođene mobitelima, poštuju privatnost i objavljene na Vašoj domeni." },
     compliance: { title: "Digitalna usklađenost: GDPR i kolačići — Lexora Digital", desc: "Praktična pomoć s GDPR-om, privolom za kolačiće i izjavama o privatnosti za poslovne web stranice — informacije i provedba, ne pravni savjet." },
     check: { title: "Besplatna provjera GDPR-a i kolačića — Lexora Digital", desc: "GDPR, Cookies & Co.: besplatna provjera privole, praćenja i pravnih stranica Vaše web stranice. Ako pronađemo nedostatke, ispravljamo ih po cijeni od 99 €." },
     language: { title: "Pravni i poslovni prijevodi: engleski, njemački, nizozemski", desc: "Prijevod web stranica, poslovnih i pravnih tekstova između engleskog, njemačkog, nizozemskog, španjolskog i hrvatskog — precizno i prirodno." },
@@ -68,7 +68,7 @@ export default {
       caption: "Gdje se web, pravo, jezik i dizajn preklapaju: web stranice koje dobro izgledaju, ispravno rade, pažljivo postupaju s podacima i obraćaju se svakom kupcu.",
       cards: [
         { key: "web", route: "web", g: "</>", word: "Web", title: "Web stranice kojima se lakše vjeruje.",
-          p: "Web stranice i landing stranice po mjeri, prilagodljiv dizajn, poboljšanja postojećih stranica, objava i jasna primopredaja. Osnovne web stranice od 299 €.",
+          p: "Web stranice i landing stranice po mjeri, prilagodljiv dizajn, poboljšanja postojećih stranica, objava i jasna primopredaja. Osnovne web stranice od 290 €.",
           tags: ["Web stranice po mjeri", "Landing stranice", "Prilagodljiv dizajn", "Poboljšanja", "Objava"], link: "Web dizajn i razvoj" },
         { key: "law", route: "compliance", g: "§", word: "Pravo", title: "Web stranice koje poštuju svoje posjetitelje.",
           p: "Savjetovanje i praktična podrška za GDPR, kolačiće i izjave o privatnosti — uključujući besplatnu provjeru web stranice i ispravak po cijeni od 99 €.",
@@ -197,7 +197,7 @@ export default {
       pricing: {
         label: "Paketi", h2: "Transparentno od početka.", lead: "Jasno definiran početni paket za male tvrtke i individualne ponude za sve veće.",
         incl: "Uključeno", extra: "Nije uključeno / dodatno",
-        starter: { name: "Osnovna web stranica", price: "od 299 €", unit: "jednokratno", svc: "web", cta: "Naručite osnovnu web stranicu",
+        starter: { name: "Osnovna web stranica", price: "od 290 €", unit: "jednokratno", svc: "web", cta: "Naručite osnovnu web stranicu",
           p: "Profesionalna web stranica na jednoj stranici za malu tvrtku, obično gotova u roku od 48 sati nakon što primimo sav sadržaj.",
           incl: ["Jedna prilagodljiva stranica s do 6 odjeljaka", "Vaši tekstovi, fotografije i logotip, pažljivo složeni", "Kontaktni odjeljak s telefonom, e-mailom, adresom i poveznicom na kartu", "Postavke prijateljske prema privatnosti i poveznice na Vaše pravne stranice", "Domena uključena prve godine — ili objava na Vašoj postojećoj domeni"],
           extra: ["Produljenje domene nakon prve godine (20 € godišnje)", "Pisanje ili prijevod Vaših tekstova", "Dodatne stranice, rezervacije ili web trgovina", "Izrada logotipa ili fotografija", "Stalne izmjene nakon objave"] },

@@ -21,7 +21,7 @@ export default {
   },
   meta: {
     home: { title: "Lexora Digital — webs, RGPD y traducciones para Europa", desc: "Estudio digital independiente de webs, cumplimiento del RGPD y de cookies, traducción y diseño — para empresas de toda Europa, en cinco idiomas." },
-    web: { title: "Diseño web para pymes — webs conformes al RGPD desde 299 €", desc: "Webs y landing pages a medida para pymes. Web básica desde 299 €, adaptable a móviles, respetuosa con la privacidad y publicada en su dominio." },
+    web: { title: "Diseño web para pymes — webs conformes al RGPD desde 290 €", desc: "Webs y landing pages a medida para pymes. Web básica desde 290 €, adaptable a móviles, respetuosa con la privacidad y publicada en su dominio." },
     compliance: { title: "Cumplimiento digital: RGPD, cookies y normas UE — Lexora Digital", desc: "Ayuda práctica con el RGPD, las cookies y la política de privacidad de su web — información e implementación, no asesoramiento jurídico." },
     check: { title: "Revisión RGPD y cookies gratuita, corrección desde 99 €", desc: "GDPR, Cookies & Co.: revisión gratuita del consentimiento, el seguimiento y los textos legales de su web. Si encontramos problemas, los corregimos desde 99 €." },
     language: { title: "Traducción jurídica y empresarial: inglés, alemán, neerlandés", desc: "Traducción de webs, documentos empresariales y textos jurídicos entre inglés, alemán, neerlandés, español y croata — precisa y natural." },
@@ -68,7 +68,7 @@ export default {
       caption: "Donde se cruzan web, derecho, idioma y diseño: webs que se ven bien, funcionan bien, cuidan los datos y hablan a cada cliente.",
       cards: [
         { key: "web", route: "web", g: "</>", word: "Web", title: "Webs que hacen que su empresa inspire confianza.",
-          p: "Webs y landing pages a medida, diseño adaptable, mejoras de webs existentes, publicación y una entrega clara. Webs básicas desde 299 €.",
+          p: "Webs y landing pages a medida, diseño adaptable, mejoras de webs existentes, publicación y una entrega clara. Webs básicas desde 290 €.",
           tags: ["Webs a medida", "Landing pages", "Diseño adaptable", "Mejoras", "Publicación"], link: "Diseño y desarrollo web" },
         { key: "law", route: "compliance", g: "§", word: "Derecho", title: "Webs que respetan a quienes las usan.",
           p: "Consultoría y apoyo práctico en RGPD, cookies y políticas de privacidad — con una revisión gratuita de su web y corrección desde 99 €.",
@@ -197,7 +197,7 @@ export default {
       pricing: {
         label: "Paquetes", h2: "Transparencia desde el principio.", lead: "Un paquete de entrada bien definido para pequeñas empresas y presupuestos individuales para todo lo demás.",
         incl: "Incluido", extra: "No incluido / extra",
-        starter: { name: "Web básica", price: "desde 299 €", unit: "pago único", svc: "web", cta: "Pedir una web básica",
+        starter: { name: "Web básica", price: "desde 290 €", unit: "pago único", svc: "web", cta: "Pedir una web básica",
           p: "Una web profesional de una página para una pequeña empresa, normalmente lista en 48 horas desde que recibimos todo el contenido.",
           incl: ["Una página adaptable con hasta 6 secciones", "Sus textos, fotos y logotipo, cuidadosamente maquetados", "Sección de contacto con teléfono, email, dirección y enlace al mapa", "Configuración respetuosa con la privacidad y enlaces a sus textos legales", "Dominio incluido el primer año, o publicación en su dominio actual"],
           extra: ["Renovación del dominio a partir del segundo año (20 € al año)", "Redacción o traducción de sus textos", "Páginas adicionales, reservas o tienda online", "Producción de logotipo o fotografías", "Cambios continuos tras la publicación"] },

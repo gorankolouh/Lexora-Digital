@@ -13,6 +13,8 @@ import { landing, landingLd } from "./src/pages/landing.mjs";
 import LANDING from "./src/i18n/landing.mjs";
 import { kitPage, kitLd, kitText, kitHref, kitLangs, KIT_KEYS } from "./src/pages/kit.mjs";
 import { BOOKS, bookPage } from "./src/pages/book.mjs";
+import { packages } from "./src/pages/packages.mjs";
+import PACKAGES from "./src/i18n/packages.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, "dist");
@@ -21,6 +23,7 @@ const DIST = join(ROOT, "dist");
 const PAGES = {
   home: { r: home },
   web: { r: P.web }, compliance: { r: P.compliance }, check: { r: P.check }, language: { r: P.language }, creative: { r: P.creative },
+  packages: { r: packages },
   work: { r: P.work }, shop: { r: P.shop, ld: P.shopLd }, journal: { r: P.journal }, about: { r: P.about }, contact: { r: P.contact },
   privacy: { r: (t) => P.legal(t, "privacy") }, cookies: { r: (t) => P.legal(t, "cookies") },
   imprint: { r: (t) => P.legal(t, "imprint") }, accessibility: { r: (t) => P.legal(t, "accessibility") },
@@ -35,7 +38,7 @@ const crumbLd = (items) => ({ "@context": "https://schema.org", "@type": "Breadc
   itemListElement: items.map(([href, name], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(href) })) });
 const LEGAL = new Set(["privacy", "cookies", "imprint", "accessibility"]);
 const navName = (t, key) => LEGAL.has(key) ? t.footer[key] : Array.isArray(t.nav[key]) ? t.nav[key][0] : t.nav[key];
-const PRICED = { web: 299, check: 99 }; // services with a public "from" price
+const PRICED = { web: 290, check: 99 }; // services with a public "from" price
 function serviceLd(t, key) {
   const m = t.meta[key];
   return { "@context": "https://schema.org", "@type": "Service", name: t.nav[key][0], serviceType: t.nav[key][0], description: m.desc,
@@ -58,6 +61,8 @@ async function loadDicts() {
   for (const code in all) { all[code].__all = all; all[code].articles = (await import(`./src/articles/${code}.mjs`)).default.slice().sort((a, b) => (b.iso > a.iso) - (b.iso < a.iso)); }
   // landing page texts live in src/i18n/landing.mjs; same address in every language
   for (const code in all) { all[code].pages.kits = LANDING[code]; all[code].meta.kits = LANDING[code].meta; all[code].slugs.kits = "eu-compliance-kits/"; }
+  // packages & prices: texts, prices and address per language in src/i18n/packages.mjs
+  for (const code in all) { const k = PACKAGES[code]; all[code].pages.packages = k; all[code].meta.packages = k.meta; all[code].slugs.packages = k.slug; all[code].nav.packages = k.nav; }
   return all;
 }
 async function write(rel, html) {

@@ -21,7 +21,7 @@ export default {
   },
   meta: {
     home: { title: "Lexora Digital — Websites, DSGVO & Übersetzungen für Europa", desc: "Unabhängiges Digitalstudio für Websites, DSGVO- und Cookie-Compliance, Übersetzungen und Design — für Unternehmen in ganz Europa, in fünf Sprachen." },
-    web: { title: "Webdesign für KMU — DSGVO-konforme Websites ab 299 €", desc: "Individuelle Websites und Landingpages für kleine und mittlere Unternehmen. Ab 299 €, responsiv, datenschutzfreundlich und auf Ihrer Domain live." },
+    web: { title: "Webdesign für KMU — DSGVO-konforme Websites ab 290 €", desc: "Individuelle Websites und Landingpages für kleine und mittlere Unternehmen. Ab 290 €, responsiv, datenschutzfreundlich und auf Ihrer Domain live." },
     compliance: { title: "Digitale Compliance: DSGVO, Cookies & EU-Recht umsetzen", desc: "Praktische Hilfe bei DSGVO, Cookie-Einwilligung und Datenschutzerklärung für Unternehmenswebsites — Information und Umsetzung, keine Rechtsberatung." },
     check: { title: "Kostenloser DSGVO- & Cookie-Check — Behebung ab 99 €", desc: "GDPR, Cookies & Co.: kostenloser Check von Einwilligung, Tracking und Rechtstexten Ihrer Website. Finden wir Mängel, beheben wir sie ab 99 €." },
     language: { title: "Fachübersetzungen Recht & Business: DE, EN, NL, ES, HR", desc: "Übersetzung von Websites, Geschäfts- und Rechtstexten zwischen Englisch, Deutsch, Niederländisch, Spanisch und Kroatisch — präzise und natürlich formuliert." },
@@ -68,7 +68,7 @@ export default {
       caption: "Wo Web, Recht, Sprache und Design sich überschneiden: Websites, die richtig aussehen, richtig funktionieren, sorgsam mit Daten umgehen und jeden Kunden ansprechen.",
       cards: [
         { key: "web", route: "web", g: "</>", word: "Web", title: "Websites, denen man leichter vertraut.",
-          p: "Individuelle Websites und Landingpages, responsives Design, Verbesserungen bestehender Seiten, Veröffentlichung und eine klare Übergabe. Einstiegs-Websites ab 299 €.",
+          p: "Individuelle Websites und Landingpages, responsives Design, Verbesserungen bestehender Seiten, Veröffentlichung und eine klare Übergabe. Einstiegs-Websites ab 290 €.",
           tags: ["Individuelle Websites", "Landingpages", "Responsives Design", "Optimierung", "Veröffentlichung"], link: "Webdesign & Entwicklung" },
         { key: "law", route: "compliance", g: "§", word: "Recht", title: "Websites, die ihre Besucher respektieren.",
           p: "Beratung und praktische Unterstützung zu DSGVO, Cookies und Datenschutzerklärungen — inklusive kostenlosem Website-Check und Behebung ab 99 €.",
@@ -197,7 +197,7 @@ export default {
       pricing: {
         label: "Pakete", h2: "Transparent von Anfang an.", lead: "Ein klar definiertes Einstiegspaket für kleine Unternehmen und individuelle Angebote für alles Größere.",
         incl: "Enthalten", extra: "Nicht enthalten / extra",
-        starter: { name: "Einstiegs-Website", price: "ab 299 €", unit: "einmalig", svc: "web", cta: "Einstiegs-Website bestellen",
+        starter: { name: "Einstiegs-Website", price: "ab 290 €", unit: "einmalig", svc: "web", cta: "Einstiegs-Website bestellen",
           p: "Eine professionelle One-Page-Website für kleine Unternehmen, in der Regel innerhalb von 48 Stunden nach Erhalt aller Inhalte fertig.",
           incl: ["Eine responsive Seite mit bis zu 6 Abschnitten", "Ihre Texte, Fotos und Ihr Logo, sorgfältig gestaltet", "Kontaktbereich mit Telefon, E-Mail, Adresse und Kartenlink", "Datenschutzfreundliche Einrichtung und Links zu Ihren Rechtstexten", "Domain im ersten Jahr inklusive — oder Veröffentlichung auf Ihrer bestehenden Domain"],
           extra: ["Domain-Verlängerung ab dem zweiten Jahr (20 € pro Jahr)", "Erstellung oder Übersetzung Ihrer Texte", "Weitere Seiten, Buchungs- oder Shopfunktionen", "Logo- oder Fotoproduktion", "Laufende Änderungen nach dem Launch"] },

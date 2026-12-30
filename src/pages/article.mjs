@@ -2,7 +2,7 @@
 import { esc, fmt, path, abs, icon } from "../lib.mjs";
 import { SITE_URL, FOUNDER } from "../config.mjs";
 import { pageHero, band, btn, slug as slugify } from "../components.mjs";
-import { JART } from "./inner.mjs";
+import { traces } from "./scenes.mjs";
 import { kitBox } from "./kit.mjs";
 import { ARTICLE_KIT } from "../i18n/kitpages.mjs";
 
@@ -14,7 +14,7 @@ export function articleCard(t, a, i, hTag = "h3") {
   const u = t.pages.journal.article;
   return `<article class="post reveal${i ? ` d${Math.min(i, 2)}` : ""}">
     <a class="post-link" href="${articleHref(t, a)}">
-      <div class="art">${JART[i % 3]}<span class="tag">${esc(a.tag)}</span></div>
+      <div class="art">${traces(a.slug, 9, 600, 450)}<span class="tag">${esc(a.tag)}</span></div>
       <p class="k"><span>${esc(t.home.journal.kind)}</span><span>${esc(readMins(a))} ${esc(u.min)}</span></p>
       <${hTag} class="post-t">${esc(a.t)}</${hTag}>
       <p class="small dim post-d">${esc(a.d)}</p>
@@ -45,7 +45,7 @@ export function article(t, a) {
   const meta = `<p class="a-meta rise d4"><span>${esc(u.by)} <b>Goran Kolouh</b></span><span>${esc(a.date)}</span><span>${readMins(a)} ${esc(u.min)}</span></p>`;
   const others = all.filter((x) => x.slug !== a.slug);
   return [
-    pageHero({ label: `${t.nav.journal} · ${a.tag}`, h1: a.t, lead: a.lead, crumbs, extra: meta }),
+    pageHero({ label: `${t.nav.journal} · ${a.tag}`, h1: a.t, lead: a.lead, crumbs, extra: meta, current: false }),
     `<section class="section rule"><div class="wrap legal article-grid">
       <aside class="toc"><p class="ml plain">${esc(t.ui.contents)}</p><ol>${h2s.map((h) => `<li><a href="#${slugify(h)}">${esc(h)}</a></li>`).join("")}</ol>
         <div class="a-share"><a class="link" href="${path(t, "journal")}">${icon("arrow", 15, 1.8)} ${esc(u.back)}</a></div></aside>

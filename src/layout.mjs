@@ -1,4 +1,4 @@
-import { LANGS, SITE_URL, BRAND, TAGLINE, SERVICES, FORMS, PLANET_VIDEO, ORG_PROFILES, FOUNDER, DEFAULT_LANG, CONTACT, SHOP_URL } from "./config.mjs";
+import { LANGS, SITE_URL, BRAND, TAGLINE, SERVICES, FORMS, EARTH, ORG_PROFILES, FOUNDER, DEFAULT_LANG, CONTACT, SHOP_URL } from "./config.mjs";
 import { esc, fmt, path, abs, LOGO, icon, readyLangs } from "./lib.mjs";
 
 const V = Date.now().toString(36); // cache-busting for assets
@@ -23,7 +23,7 @@ function header(t, key, alt) {
     `<a href="${href}" lang="${l.code}" hreflang="${l.code}" data-lang="${l.code}"${cur ? ' aria-current="true"' : ""}${dis}>${l.code.toUpperCase()}</a>`).join("");
   const cur = (k) => (k === key || (k === "work" && String(key).startsWith("case:")) ? ' aria-current="page"' : "");
   const svcActive = SERVICES.includes(key) ? " is-active" : "";
-  const mItems = [["work", n.work, ""], ...SERVICES.map((k) => [k, n[k][0], n[k][2]]), ["shop", n.shop, ""], ["journal", n.journal, ""], ["about", n.about, ""], ["contact", n.contact, ""]];
+  const mItems = [["work", n.work, ""], ...SERVICES.map((k) => [k, n[k][0], n[k][2]]), ...(t.pages.packages ? [["packages", t.pages.packages.navShort, "€"]] : []), ["shop", n.shop, ""], ["journal", n.journal, ""], ["about", n.about, ""], ["contact", n.contact, ""]];
   return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
 <header class="hdr">
   <div class="wrap">
@@ -34,6 +34,7 @@ function header(t, key, alt) {
         <button type="button" aria-expanded="false" aria-haspopup="true">${esc(t.ui.services)} <span class="chev">${icon("chev", 14, 2)}</span></button>
         <div class="dd-menu">${svc}</div>
       </div>
+      ${t.pages.packages ? `<a href="${path(t, "packages")}"${cur("packages")}>${esc(t.pages.packages.navShort)}</a>` : ""}
       <a href="${path(t, "shop")}"${cur("shop")}>${esc(n.shop)}</a>
       <a href="${path(t, "journal")}"${cur("journal")}>${esc(n.journal)}</a>
       <a href="${path(t, "about")}"${cur("about")}>${esc(n.about)}</a>
@@ -76,7 +77,7 @@ function footer(t, alt) {
       <li><a href="${path(t, "journal")}">${esc(n.journal)}</a></li>
       <li><a href="${path(t, "about")}">${esc(n.about)}</a></li>
       <li><a href="${path(t, "contact")}">${esc(n.contact)}</a></li></ul></div>
-    <div><h4>${esc(f.services)}</h4><ul>${SERVICES.map((k) => `<li><a href="${path(t, k)}">${esc(n[k][0])}</a></li>`).join("")}</ul></div>
+    <div><h4>${esc(f.services)}</h4><ul>${SERVICES.map((k) => `<li><a href="${path(t, k)}">${esc(n[k][0])}</a></li>`).join("")}${t.pages.packages ? `<li><a href="${path(t, "packages")}">${esc(t.pages.packages.nav)}</a></li>` : ""}</ul></div>
     <div><h4>${esc(f.legal)}</h4><ul>
       <li><a href="${path(t, "privacy")}">${esc(f.privacy)}</a></li>
       <li><a href="${path(t, "cookies")}">${esc(f.cookies)}</a></li>
@@ -117,6 +118,7 @@ const ALTS = {
   compliance: { en: "Illustration: globe with EU shield, scales of justice, privacy lock and cookie settings", de: "Illustration: Globus mit EU-Schild, Waage, Datenschutz-Schloss und Cookie-Einstellungen", nl: "Illustratie: wereldbol met EU-schild, weegschaal, privacyslot en cookie-instellingen", es: "Ilustración: globo con escudo de la UE, balanza, candado de privacidad y ajustes de cookies", hr: "Ilustracija: globus sa štitom EU-a, vagom, lokotom privatnosti i postavkama kolačića" },
   translation: { en: "Illustration: globe with British, German, Dutch, Croatian and Spanish flags and translation icons", de: "Illustration: Globus mit britischer, deutscher, niederländischer, kroatischer und spanischer Flagge und Übersetzungssymbolen", nl: "Illustratie: wereldbol met Britse, Duitse, Nederlandse, Kroatische en Spaanse vlag en vertaalpictogrammen", es: "Ilustración: globo con banderas británica, alemana, neerlandesa, croata y española e iconos de traducción", hr: "Ilustracija: globus s britanskom, njemačkom, nizozemskom, hrvatskom i španjolskom zastavom te ikonama prijevoda" },
   planet: { en: "Glowing green globe", de: "Leuchtender grüner Globus", nl: "Gloeiende groene wereldbol", es: "Globo verde luminoso", hr: "Svjetleći zeleni globus" },
+  earth: { en: "The Earth at night in green light", de: "Die Erde bei Nacht in grünem Licht", nl: "De aarde bij nacht in groen licht", es: "La Tierra de noche con luz verde", hr: "Zemlja noću u zelenom svjetlu" },
   founder: "Goran Kolouh", notion: "Notion"
 };
 function fillAlts(html, lang) {
@@ -182,6 +184,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : canonical ? `<link rel="c
 <link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("lx-intro"))d.classList.add("seen");else sessionStorage.setItem("lx-intro","1")}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
+<link rel="stylesheet" href="/assets/css/volt.css?v=${V}">
 ${jsonld}
 </head>
 <body>
@@ -192,23 +195,19 @@ ${body}
 ${footer(t, altFn)}
 ${formCfg}
 <script src="/assets/js/site.js?v=${V}" defer></script>
+<script src="/assets/js/earth.js?v=${V}" defer></script>
+<script src="/assets/js/volt.js?v=${V}" defer></script>
 </body>
 </html>`;
 }
 
-/* The Lexora planet: video when one is configured (public/assets/video), otherwise the still image
-   animated with GPU-friendly CSS/SVG (transform, opacity) — smooth on every device. */
+/* The Lexora earth: drawn live by earth.js from one map (made from the studio's globe film), so it turns without a restart.
+   The still picture is there first and stays if a browser cannot draw it. */
 export function globeCanvas(opts = {}) {
-  const v = PLANET_VIDEO;
-  if (v.mp4) {
-    // Video planet: 1000×720 seamless loop; the globe is cropped top/bottom in the source, so edges fade out.
-    return `<div class="planet has-video${opts.cls ? " " + opts.cls : ""}" aria-hidden="true">
-  <span class="pl-glow"></span>
-  <video class="pl-vid" muted loop playsinline ${opts.lazy ? 'preload="none" data-lazy' : 'autoplay preload="auto"'} poster="/assets/img/art/planet-poster${opts.lazy ? "-640" : ""}.webp" width="1000" height="720" data-planet-video>
-    ${v.mobileWebm ? `<source src="${v.mobileWebm}" type="video/webm" media="(max-width: 760px)">` : ""}${v.mobile ? `<source src="${v.mobile}" type="video/mp4" media="(max-width: 760px)">` : ""}${v.webm ? `<source src="${v.webm}" type="video/webm">` : ""}<source src="${v.mp4}" type="video/mp4">
-  </video>
+  if (EARTH.map) return `<div class="planet has-video${opts.cls ? " " + opts.cls : ""}" data-map="${EARTH.map}" aria-hidden="true">
+  <img class="pl-still" src="${EARTH.still}" width="1000" height="720" alt="" decoding="async"${opts.lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>
+  <canvas class="pl-gl"></canvas><canvas class="pl-fx"></canvas>
 </div>`;
-  }
   const media = `<img class="pl-media pl-img" src="/assets/img/art/planet-1254.webp" srcset="/assets/img/art/planet-720.webp 720w, /assets/img/art/planet-1254.webp 1254w" sizes="(max-width:760px) 130vw, 70vw" width="1254" height="1254" alt="" decoding="async"${opts.lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`;
   const pulses = opts.quiet ? "" : [[58.6, 24], [60.8, 22.6], [63.8, 23], [57.8, 29.5], [65, 26.2]]
     .map(([x, y], i) => `<span class="pl-pulse" style="left:${x}%;top:${y}%;--d:${i * 1.3}s"></span>`).join("");

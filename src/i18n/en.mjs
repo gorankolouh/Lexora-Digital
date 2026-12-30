@@ -22,7 +22,7 @@ export default {
   },
   meta: {
     home: { title: "Lexora Digital — Websites, GDPR Compliance & Translation", desc: "Independent digital studio for websites, GDPR and cookie compliance, translation and design — for businesses across Europe, in five languages." },
-    web: { title: "Web Design for Small Businesses — GDPR-Ready, from €299", desc: "Custom websites and landing pages for small and medium-sized businesses. Starter website from €299, responsive, privacy-friendly and launched on your domain." },
+    web: { title: "Web Design for Small Businesses — GDPR-Ready, from €290", desc: "Custom websites and landing pages for small and medium-sized businesses. Starter website from €290, responsive, privacy-friendly and launched on your domain." },
     compliance: { title: "Digital Compliance: GDPR, Cookies & EU Rules — Lexora Digital", desc: "Practical help with GDPR, cookie consent, privacy notices and EU digital rules for business websites — information and implementation, not legal advice." },
     check: { title: "Free GDPR & Cookie Website Check — Fixes from €99", desc: "GDPR, Cookies & Co.: a free check of your website's consent, tracking and legal pages. If we find issues, we fix them from €99." },
     language: { title: "Legal & Business Translation: English, German, Dutch, Croatian", desc: "Business, legal and website translation between English, German, Dutch, Spanish and Croatian — with a focus on clear, natural language." },
@@ -69,7 +69,7 @@ export default {
       caption: "Where web, law, language and design overlap: websites that look right, work properly, treat data with care and speak to every customer.",
       cards: [
         { key: "web", route: "web", g: "</>", word: "Web", title: "Websites that make a business easier to trust.",
-          p: "Custom websites and landing pages, responsive design, improvements to existing sites, deployment and a clear handover. Starter websites from €299.",
+          p: "Custom websites and landing pages, responsive design, improvements to existing sites, deployment and a clear handover. Starter websites from €290.",
           tags: ["Custom websites", "Landing pages", "Responsive design", "Improvements", "Deployment"], link: "Web design & development" },
         { key: "law", route: "compliance", g: "§", word: "Law", title: "Websites that respect the people using them.",
           p: "Consultation and practical support on GDPR, cookies and privacy notices — including a free website check and a fix from €99.",
@@ -198,7 +198,7 @@ export default {
       pricing: {
         label: "Packages", h2: "Transparent from the start.", lead: "A defined entry-level package for small businesses, and individual quotes for everything larger.",
         incl: "Included", extra: "Not included / extra",
-        starter: { name: "Starter website", price: "from €299", unit: "one-time", svc: "web", cta: "Order a starter website",
+        starter: { name: "Starter website", price: "from €290", unit: "one-time", svc: "web", cta: "Order a starter website",
           p: "A professional one-page website for a small business, typically delivered within 48 hours after we have received all content.",
           incl: ["One responsive page with up to 6 sections", "Your texts, photos and logo, carefully laid out", "Contact section with phone, email, address and map link", "Privacy-friendly setup and links to your legal pages", "Domain included for the first year — or launch on your existing one"],
           extra: ["Domain renewal after the first year (€20 per year)", "Writing or translating your texts", "Additional pages, booking or shop functions", "Logo or photo production", "Ongoing changes after launch"] },

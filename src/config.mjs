@@ -101,4 +101,4 @@ export const FORMS = {
 // e.g. { mp4: "/assets/video/planet.mp4", webm: "/assets/video/planet.webm", mobile: "/assets/video/planet-640.mp4" }.
 // While empty, the still planet image is used with a lightweight CSS animation.
 // ---------------------------------------------------------------------------
-export const PLANET_VIDEO = { mp4: "/assets/video/planet-1000.mp4", webm: "/assets/video/planet-1000.webm", mobile: "/assets/video/planet-640.mp4", mobileWebm: "/assets/video/planet-640.webm" };
+export const EARTH = { map: "/assets/img/art/earth-map.webp", still: "/assets/img/art/earth-still.webp" };

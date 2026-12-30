@@ -3,7 +3,10 @@ import { esc, fmt, path, icon } from "../lib.mjs";
 import { SHOP, SHOP_NEW, kitUrl, BOOKS, bookUrl, FEATURED_BOOK, SITE_URL, CONTACT, FOUNDER } from "../config.mjs";
 import { articleCard } from "./article.mjs";
 import { kitHref, KIT_PAGES_UI } from "./kit.mjs";
-import { pageHero, head, features, steps, faq, band, matrix, disclaimer, table, prose, form, ml, btn, art } from "../components.mjs";
+import { pageHero, head, features, steps, faq, band, matrix, disclaimer, table, prose, form, ml, btn } from "../components.mjs";
+import { webScene, lawScene, scanScene, langScene, designScene } from "./scenes.mjs";
+import { planCard } from "./packages.mjs";
+import VOLT from "../i18n/volt.mjs";
 
 const sec = (inner, cls = "", id = "") => `<section class="section ${cls}"${id ? ` aria-labelledby="${id}"` : ""}><div class="wrap">${inner}</div></section>`;
 const crumbsFor = (t, label) => [[path(t, "home"), t.ui.home], [null, label]];
@@ -41,17 +44,12 @@ export function checkForm(t) {
 /* ---------------- Web ---------------- */
 export function web(t) {
   const p = t.pages.web;
-  const plan = (x, hl) => `<article class="plan${hl ? " hl" : ""} reveal">
-      <header><p class="ml plain">${esc(x.name)}</p><p class="price"><b>${esc(x.price)}</b><span>${esc(x.unit)}</span></p><p class="pdesc">${fmt(x.p)}</p></header>
-      <div class="pcols"><div><h4>${esc(p.pricing.incl)}</h4><ul class="tick">${x.incl.map((l) => `<li>${fmt(l)}</li>`).join("")}</ul></div>
-      ${x.extra ? `<div><h4>${esc(p.pricing.extra)}</h4><ul class="tick minus">${x.extra.map((l) => `<li>${fmt(l)}</li>`).join("")}</ul></div>` : ""}</div>
-      <footer>${btn(`${path(t, "contact")}?service=${x.svc}`, x.cta, hl)}</footer>
-    </article>`;
+  const pk = t.pages.packages;
   return [
-    pageHero({ label: p.hero.label, glyph: "</>", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.web[0]), artName: "web",
+    pageHero({ label: p.hero.label, glyph: "</>", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.web[0]), scene: webScene(),
       actions: [{ href: `${path(t, "contact")}?service=web`, label: p.hero.cta1, primary: true }, { href: path(t, "work"), label: p.hero.cta2 }] }),
     sec(`${head({ label: p.what.label, h2: p.what.h2, lead: p.what.lead, id: "w1" })}${features(p.what.items, 3)}`, "rule", "w1"),
-    sec(`${head({ label: p.pricing.label, h2: p.pricing.h2, lead: p.pricing.lead, id: "w2" })}<div class="plans">${plan(p.pricing.starter, true)}${plan(p.pricing.custom, false)}</div>${disclaimer(p.pricing.note)}`, "trust", "w2"),
+    sec(`${head({ label: p.pricing.label, h2: p.pricing.h2, lead: pk.web.lead, id: "w2" })}<div class="plans n3">${pk.web.plans.map((x) => planCard(t, x)).join("")}</div><div class="pk-foot">${disclaimer(pk.web.note + " " + pk.vat)}<a class="link" href="${path(t, "packages")}">${esc(VOLT[t.lang].prices)} ${icon("arrow", 15, 1.8)}</a></div>`, "trust pk", "w2"),
     sec(`${head({ label: t.home.process.label, h2: t.home.process.h2, lead: t.home.process.lead, id: "w3" })}${steps(t.home.process.steps)}`, "", "w3"),
     sec(`${head({ label: p.after.label, h2: p.after.h2, lead: p.after.lead, id: "w4" })}${features(p.after.items, 3)}`, "rule", "w4"),
     workStrip(t, p.work),
@@ -72,7 +70,7 @@ function workStrip(t, w) {
 export function compliance(t) {
   const p = t.pages.compliance;
   return [
-    pageHero({ label: p.hero.label, glyph: "§", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.compliance[0]), artName: "compliance",
+    pageHero({ label: p.hero.label, glyph: "§", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.compliance[0]), scene: lawScene(t),
       actions: [{ href: path(t, "check"), label: p.hero.cta1, primary: true }, { href: `${path(t, "contact")}?service=compliance`, label: p.hero.cta2 }] }),
     sec(`${head({ label: p.help.label, h2: p.help.h2, lead: p.help.lead, id: "c1" })}${features(p.help.items, 3)}`, "rule", "c1"),
     sec(`${head({ label: t.home.trust.label, h2: p.overview.h2, lead: p.overview.lead, id: "c2" })}${matrix(t.home.trust)}`, "trust", "c2"),
@@ -92,7 +90,7 @@ export function check(t) {
   return [
     pageHero({ label: p.hero.label, glyph: "✓", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.check[0]), id: "check-h",
       aside, extra: `<ul class="points rise d4">${p.hero.points.map((x) => `<li>${icon("check", 16, 2)}${esc(x)}</li>`).join("")}</ul>` }),
-    sec(`<div class="split art-split"><div>${ml(p.areas.label)}<h2 class="h2 reveal" id="k1" style="margin-top:24px">${fmt(p.areas.h2)}</h2><p class="lead reveal d1" style="margin-top:24px">${fmt(p.areas.lead)}</p></div>${art("compliance", "reveal")}</div>${features(p.areas.items, 4)}`, "rule", "k1"),
+    sec(`<div class="split art-split"><div>${ml(p.areas.label)}<h2 class="h2 reveal" id="k1" style="margin-top:24px">${fmt(p.areas.h2)}</h2><p class="lead reveal d1" style="margin-top:24px">${fmt(p.areas.lead)}</p></div>${scanScene()}</div>${features(p.areas.items, 4)}`, "rule", "k1"),
     sec(`${head({ label: p.how.label, h2: p.how.h2, lead: p.how.lead, id: "k2" })}${steps(p.how.steps)}`, "", "k2"),
     sec(`<div class="split">
       <div>${ml(ex.label)}<h2 class="h2 reveal" id="k3" style="margin-top:24px">${fmt(ex.h2)}</h2><p class="lead reveal d1" style="margin-top:24px">${fmt(ex.lead)}</p></div>
@@ -128,7 +126,7 @@ export function language(t) {
     <ul class="pl">${L.map(([c, n, d]) => `<li><span class="mono">${c}</span><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join("")}</ul>
   </div>`;
   return [
-    pageHero({ label: p.hero.label, glyph: "⇄", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.language[0]), artName: "translation",
+    pageHero({ label: p.hero.label, glyph: "⇄", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.language[0]), scene: langScene(t),
       actions: [{ href: `${path(t, "contact")}?service=translation`, label: p.hero.cta1, primary: true }, { href: "#pairs", label: p.hero.cta2 }] }),
     `<section class="section rule" id="pairs" aria-labelledby="l1"><div class="wrap"><div class="split">
       <div>${ml(p.pairs.label)}<h2 class="h2 reveal" id="l1" style="margin-top:24px">${fmt(p.pairs.h2)}</h2><p class="lead reveal d1" style="margin-top:24px">${fmt(p.pairs.lead)}</p></div>
@@ -149,7 +147,7 @@ export function language(t) {
 export function creative(t) {
   const p = t.pages.creative;
   return [
-    pageHero({ label: p.hero.label, glyph: "Aa", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.creative[0]),
+    pageHero({ label: p.hero.label, glyph: "Aa", h1: p.hero.h1, lead: p.hero.lead, crumbs: crumbsFor(t, t.nav.creative[0]), scene: designScene(),
       actions: [{ href: `${path(t, "contact")}?service=design`, label: p.hero.cta1, primary: true }, { href: path(t, "work"), label: p.hero.cta2 }] }),
     sec(`${head({ label: p.services.label, h2: p.services.h2, lead: p.services.lead, id: "d1" })}${features(p.services.items, 3)}`, "rule", "d1"),
     sec(`<div class="split">
@@ -243,11 +241,6 @@ export function journal(t) {
     band({ h2: p.band.h2, lead: p.band.lead, actions: [{ href: path(t, "check"), label: t.nav.check[0], primary: true }, { href: path(t, "compliance"), label: t.nav.compliance[0] }] })
   ].join("\n");
 }
-export const JART = [
-  `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="1" aria-hidden="true"><g stroke="rgba(245,247,242,.18)"><circle cx="420" cy="150" r="150"/><circle cx="420" cy="150" r="104"/><circle cx="420" cy="150" r="58"/></g><circle cx="570" cy="150" r="3.5" fill="#B7FF00"/><path d="M0 330H600" stroke="rgba(245,247,242,.1)"/></svg>`,
-  `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="1" aria-hidden="true"><g stroke="rgba(245,247,242,.16)">${Array.from({ length: 12 }, (_, k) => `<path d="M${-60 + k * 56} 450L${180 + k * 40} 0"/>`).join("")}</g><circle cx="452" cy="96" r="3.5" fill="#B7FF00"/></svg>`,
-  `<svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="1" aria-hidden="true"><g fill="rgba(245,247,242,.22)">${Array.from({ length: 7 }, (_, r) => Array.from({ length: 12 }, (_, c) => `<circle cx="${40 + c * 48}" cy="${40 + r * 48}" r="1.3"/>`).join("")).join("")}</g><circle cx="424" cy="136" r="3.5" fill="#B7FF00"/><path d="M40 136H424" stroke="rgba(183,255,0,.35)"/></svg>`
-];
 
 /* ---------------- Templates (Notion kits sold on Gumroad) ----------------
    Buy links are plain links to Gumroad: no Gumroad script, overlay or cookie on this site. */
@@ -437,7 +430,7 @@ export function legal(t, key) {
   const p = t.pages[key];
   const h2s = p.blocks.filter(([k]) => k === "h2").map(([, v]) => v);
   return [
-    pageHero({ label: p.label, h1: p.h1, lead: p.lead, crumbs: crumbsFor(t, p.h1) }),
+    pageHero({ label: p.label, h1: p.h1, lead: p.lead, crumbs: crumbsFor(t, p.h1), current: false }),
     `<section class="section rule"><div class="wrap legal">
       <aside class="toc"><p class="ml plain">${esc(t.ui.contents)}</p><ol>${h2s.map((h) => `<li><a href="#${slugify(h)}">${esc(h)}</a></li>`).join("")}</ol><p class="mono dim" style="margin-top:24px">${esc(p.updated)}</p></aside>
       <article class="prose">${p.draft ? `<p class="draft">${icon("info", 16, 1.6)}<span>${fmt(p.draft)}</span></p>` : ""}${prose(p.blocks)}</article>
