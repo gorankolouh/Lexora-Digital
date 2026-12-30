@@ -35,14 +35,14 @@ const crumbLd = (items) => ({ "@context": "https://schema.org", "@type": "Breadc
   itemListElement: items.map(([href, name], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(href) })) });
 const LEGAL = new Set(["privacy", "cookies", "imprint", "accessibility"]);
 const navName = (t, key) => LEGAL.has(key) ? t.footer[key] : Array.isArray(t.nav[key]) ? t.nav[key][0] : t.nav[key];
-const PRICED = new Set(["web", "check"]); // services with a public "from €99" price
+const PRICED = { web: 299, check: 99 }; // services with a public "from" price
 function serviceLd(t, key) {
   const m = t.meta[key];
   return { "@context": "https://schema.org", "@type": "Service", name: t.nav[key][0], serviceType: t.nav[key][0], description: m.desc,
     url: abs(path(t, key)), inLanguage: t.lang, areaServed: { "@type": "Place", name: "Europe" },
     availableLanguage: LANGS.filter((l) => l.ready).map((l) => l.code),
     provider: { "@type": "Organization", "@id": SITE_URL + "/#organization", name: "Lexora Digital", url: SITE_URL + "/" },
-    ...(PRICED.has(key) ? { offers: { "@type": "Offer", priceCurrency: "EUR", priceSpecification: { "@type": "PriceSpecification", minPrice: 99, priceCurrency: "EUR" } } } : {}) };
+    ...(PRICED[key] ? { offers: { "@type": "Offer", priceCurrency: "EUR", priceSpecification: { "@type": "PriceSpecification", minPrice: PRICED[key], priceCurrency: "EUR" } } } : {}) };
 }
 function pageLd(t, key, def) {
   if (key === "home" || def.canonical) return def.ld ? def.ld(t) : null;

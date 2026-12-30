@@ -21,7 +21,7 @@ export default {
   },
   meta: {
     home: { title: "Lexora Digital — websites, AVG-compliance & vertalingen", desc: "Onafhankelijke digitale studio voor websites, AVG- en cookiecompliance, vertalingen en design — voor bedrijven in heel Europa, in vijf talen." },
-    web: { title: "Webdesign voor het mkb — AVG-proof websites vanaf € 99", desc: "Websites en landingspagina's op maat voor het mkb. Startwebsite vanaf € 99, responsive, privacyvriendelijk en live op uw eigen domein." },
+    web: { title: "Webdesign voor het mkb — AVG-proof websites vanaf € 299", desc: "Websites en landingspagina's op maat voor het mkb. Startwebsite vanaf € 299, responsive, privacyvriendelijk en live op uw eigen domein." },
     compliance: { title: "Digitale compliance: AVG, cookies & EU-regels", desc: "Praktische hulp bij de AVG, cookietoestemming en privacyverklaringen voor bedrijfswebsites — informatie en uitvoering, geen juridisch advies." },
     check: { title: "Gratis AVG- & cookiecheck — opgelost vanaf € 99", desc: "GDPR, Cookies & Co.: een gratis check van toestemming, tracking en juridische pagina's op uw website. Vinden we problemen, dan lossen we ze op vanaf € 99." },
     language: { title: "Juridische & zakelijke vertalingen: Engels, Duits, Nederlands", desc: "Vertaling van websites, zakelijke en juridische teksten tussen Engels, Duits, Nederlands, Spaans en Kroatisch — nauwkeurig en natuurlijk geformuleerd." },
@@ -68,7 +68,7 @@ export default {
       caption: "Waar web, recht, taal en design elkaar overlappen: websites die er goed uitzien, goed werken, zorgvuldig met gegevens omgaan en elke klant aanspreken.",
       cards: [
         { key: "web", route: "web", g: "</>", word: "Web", title: "Websites die vertrouwen wekken.",
-          p: "Websites en landingspagina's op maat, responsive design, verbeteringen aan bestaande sites, lancering en een duidelijke overdracht. Startwebsites vanaf € 99.",
+          p: "Websites en landingspagina's op maat, responsive design, verbeteringen aan bestaande sites, lancering en een duidelijke overdracht. Startwebsites vanaf € 299.",
           tags: ["Websites op maat", "Landingspagina's", "Responsive design", "Verbeteringen", "Lancering"], link: "Webdesign & ontwikkeling" },
         { key: "law", route: "compliance", g: "§", word: "Recht", title: "Websites die hun bezoekers respecteren.",
           p: "Advies en praktische ondersteuning bij AVG, cookies en privacyverklaringen — inclusief een gratis websitecheck en een oplossing vanaf € 99.",
@@ -197,10 +197,10 @@ export default {
       pricing: {
         label: "Pakketten", h2: "Transparant vanaf het begin.", lead: "Een duidelijk instappakket voor kleine bedrijven en offertes op maat voor alles wat groter is.",
         incl: "Inbegrepen", extra: "Niet inbegrepen / extra",
-        starter: { name: "Startwebsite", price: "vanaf € 99", unit: "eenmalig", svc: "web", cta: "Startwebsite bestellen",
+        starter: { name: "Startwebsite", price: "vanaf € 299", unit: "eenmalig", svc: "web", cta: "Startwebsite bestellen",
           p: "Een professionele onepager voor een klein bedrijf, meestal binnen 48 uur klaar nadat we alle content hebben ontvangen.",
-          incl: ["Eén responsive pagina met maximaal 6 secties", "Uw teksten, foto's en logo, zorgvuldig vormgegeven", "Contactsectie met telefoon, e-mail, adres en kaartlink", "Privacyvriendelijke inrichting en links naar uw juridische pagina's", "Lancering op uw bestaande domein"],
-          extra: ["Kosten voor domein en hosting", "Schrijven of vertalen van uw teksten", "Extra pagina's, boekings- of webshopfuncties", "Logo- of fotoproductie", "Doorlopende wijzigingen na de lancering"] },
+          incl: ["Eén responsive pagina met maximaal 6 secties", "Uw teksten, foto's en logo, zorgvuldig vormgegeven", "Contactsectie met telefoon, e-mail, adres en kaartlink", "Privacyvriendelijke inrichting en links naar uw juridische pagina's", "Domein het eerste jaar inbegrepen — of lancering op uw bestaande domein"],
+          extra: ["Domeinverlenging na het eerste jaar (€ 20 per jaar)", "Schrijven of vertalen van uw teksten", "Extra pagina's, boekings- of webshopfuncties", "Logo- of fotoproductie", "Doorlopende wijzigingen na de lancering"] },
         custom: { name: "Website op maat", price: "Op aanvraag", unit: "offerte per project", svc: "web", cta: "Offerte aanvragen",
           p: "Voor bedrijven die meerdere pagina's, meer talen of speciale functies nodig hebben. Na een kort gesprek ontvangt u een vaste offerte.",
           incl: ["Kennismaking en paginastructuur", "Visueel ontwerp op maat", "Meertalige website met meerdere pagina's", "Tests op echte apparaten en browsers", "Lancering, overdracht en documentatie"] },
