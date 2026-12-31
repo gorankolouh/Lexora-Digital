@@ -225,8 +225,8 @@ export function caseStudy(t, slug) {
   ].join("\n");
 }
 export const CASES = {
-  "equalfaith-europe": { palette: ["#F3F4EF", "#161B2E", "#C9A15C", "#8B3A3A", "#6B6D74"], fonts: [["Libre Caslon Text", "display"], ["IBM Plex Sans", "body"], ["IBM Plex Mono", "mono"]], pageH: 2534 },
-  "production-hub": { palette: ["#0A0A0B", "#131316", "#C8102E", "#1C3FAE", "#C9A24A"], fonts: [["Archivo", "display"], ["Inter", "body"]], pageH: 2600 },
+  "equalfaith-europe": { url: "https://www.equalfaitheurope.org/", palette: ["#F3F4EF", "#161B2E", "#C9A15C", "#8B3A3A", "#6B6D74"], fonts: [["Libre Caslon Text", "display"], ["IBM Plex Sans", "body"], ["IBM Plex Mono", "mono"]], pageH: 2534 },
+  "production-hub": { url: "https://www.productionhub.space/", palette: ["#0A0A0B", "#131316", "#C8102E", "#1C3FAE", "#C9A24A"], fonts: [["Archivo", "display"], ["Inter", "body"]], pageH: 2600 },
   "skin-shed": { url: "https://www.skinshedbyfmz.com/", palette: ["#025053", "#10262A", "#8FBDB9", "#F2F7F6", "#F2B33D"], fonts: [["Cormorant Garamond", "display"], ["Inter", "body"], ["Cinzel", "mono"]], pageH: 2392 }
 };
 
