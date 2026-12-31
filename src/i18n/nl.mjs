@@ -158,13 +158,13 @@ export default {
       ]
     },
     about: {
-      label: "Over Lexora",
+      label: "Over Lexora Digital",
       h2: "Een onafhankelijke studio, over grenzen heen.",
       p: [
         "Lexora Digital is een onafhankelijke digitale studio voor het mkb. Wij combineren webdesign en -ontwikkeling, praktische kennis van Europese digitale regels, vertaling en creatieve productie.",
         "We houden het helder: een vastgestelde scope, eerlijk advies over wat u nodig heeft — en wat niet — en uitleg in begrijpelijke taal, in de taal waarin u werkt."
       ],
-      link: "Meer over Lexora",
+      link: "Meer over Lexora Digital",
       values: [
         ["Heldere communicatie", "Geen jargon, geen verborgen stappen. U weet altijd waar uw project staat."],
         ["Doordacht ontwerp", "Elk element heeft een reden — niets wordt alleen voor het effect toegevoegd."],
@@ -429,7 +429,7 @@ export default {
 
     about: {
       photoAlt: "Portret van Goran Kolouh, oprichter en directeur van Lexora Digital", photoCap: "Goran Kolouh — Oprichter & directeur", photoLine: "De ene helft recht en taal, de andere helft digitaal.",
-      hero: { label: "Over Lexora", h1: "Een onafhankelijke studio, *over grenzen heen.*", lead: "Lexora Digital combineert webdesign, praktische kennis van Europese digitale regels, vertaling en creatief werk — voor het mkb in heel Europa." },
+      hero: { label: "Over Lexora Digital", h1: "Een onafhankelijke studio, *over grenzen heen.*", lead: "Lexora Digital combineert webdesign, praktische kennis van Europese digitale regels, vertaling en creatief werk — voor het mkb in heel Europa." },
       story: {
         label: "Ons verhaal", h2: "Waarom web, recht, taal en design bij elkaar horen.",
         p: ["Kleine bedrijven horen dat ze een website nodig hebben, een cookiebanner, een privacyverklaring, vertaalde content en een consistente uitstraling — meestal van vier verschillende partijen die nooit met elkaar praten.",

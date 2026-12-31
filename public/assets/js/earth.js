@@ -25,13 +25,18 @@
   function start(box) {
     var gc = box.querySelector(".pl-gl"), fc = box.querySelector(".pl-fx"), g = gc && gc.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" }), x = fc && fc.getContext("2d");
     if (!g || !x) return;
+    var U = {};
     function sh(t, s) { var q = g.createShader(t); g.shaderSource(q, s); g.compileShader(q); return q; }
-    var pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr);
-    if (!g.getProgramParameter(pr, g.LINK_STATUS)) return;
+    var pr;
+    function program() {
+    pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, VS)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr);
+    if (!g.getProgramParameter(pr, g.LINK_STATUS)) return false;
     g.useProgram(pr); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, "a"); g.vertexAttribPointer(g.getAttribLocation(pr, "a"), 2, g.FLOAT, false, 0, 0);
-    var U = {}; ["s", "l", "t", "px"].forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
+ ["s", "l", "t", "px"].forEach(function (n) { U[n] = g.getUniformLocation(pr, n); }); return true;
+    }
+    var q = 1, avg = 16, lastT = 0, held = 0; // q: sharpness, lowered by itself on a slow device
     var W = 0, H = 0, D = 1, ready = false, on = false, busy = false, lost = false;
-    function size() { D = Math.min(devicePixelRatio || 1, 2); W = box.clientWidth; H = box.clientHeight; if (!W) return; [gc, fc].forEach(function (c) { c.width = Math.round(W * D); c.height = Math.round(H * D); }); if (ready && !on) draw(performance.now()); }
+    function size() { D = Math.min(devicePixelRatio || 1, matchMedia("(hover:none)").matches ? 1.5 : 2) * q; W = box.clientWidth; H = box.clientHeight; if (!W) return; [gc, fc].forEach(function (c) { c.width = Math.round(W * D); c.height = Math.round(H * D); }); if (ready && !on) draw(performance.now()); }
     function dot(q, s, al) { x.globalAlpha = al * 0.22; x.fillStyle = "#b7ff00"; x.beginPath(); x.arc(q[0], q[1], s * 3.4, 0, 7); x.fill(); x.globalAlpha = al * 0.5; x.beginPath(); x.arc(q[0], q[1], s * 1.8, 0, 7); x.fill(); x.globalAlpha = al; x.fillStyle = "#f6ffdc"; x.beginPath(); x.arc(q[0], q[1], s, 0, 7); x.fill(); }
     function draw(now) {
       var t = calm ? 0 : (now - T0) / 1000, lon = START - t * 2 * Math.PI / TURN, R = H * RAD;
@@ -41,34 +46,35 @@
       function put(v) { var X = v[0] * cl - v[2] * sl, Z = v[2] * cl + v[0] * sl; return [X * R, -(v[1] * ct - Z * st) * R, Z * ct + v[1] * st]; }
       function vis(q) { return q[2] > 0 || q[0] * q[0] + q[1] * q[1] > R * R; }
       ARC.forEach(function (a) {
-        var f = ((t + a.o) / a.d) % 1, head = f * 1.45, fade = Math.min(1, f * 8, (1 - f) * 6), n = a.P.length - 1, last = null, tip = null;
-        for (var i = 0; i <= n; i++) {
-          var u = i / n; if (u > head) break; var q = put(a.P[i]), al = Math.max(0, 1 - (head - u) / 0.5) * fade;
-          if (last && vis(q) && vis(last) && al > 0.02) { x.globalAlpha = al * 0.95; x.strokeStyle = "#d3ff66"; x.lineWidth = 1.3 * k0 + 0.3; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(q[0], q[1]); x.stroke(); }
-          last = q; tip = q;
-        }
+        var f = ((t + a.o) / a.d) % 1, head = f * 1.45, fade = Math.min(1, f * 8, (1 - f) * 6), n = a.P.length - 1, from = Math.max(0, Math.ceil((head - 0.5) * n)), to = Math.min(n, Math.floor(head * n)), tip = null;
+        x.strokeStyle = "#d3ff66"; x.lineWidth = 1.3 * k0 + 0.3;
+        for (var b = 0; b < 5; b++) { var i0 = from + Math.floor((to - from) * b / 5), i1 = from + Math.floor((to - from) * (b + 1) / 5), pen = false; if (i1 <= i0) continue; x.globalAlpha = Math.max(0.03, (b + 0.8) / 5) * fade * 0.95; x.beginPath(); for (var i = i0; i <= i1; i++) { var q = put(a.P[i]); if (vis(q)) { if (pen) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); pen = true; } else pen = false; tip = q; } x.stroke(); }
         if (tip && head < 1 && vis(tip)) dot(tip, 1.5 * k0 + 0.6, fade);
       });
       RING.forEach(function (r, j) {
-        var N = 90, ph = t * 2 * Math.PI / r[3] + j * 2, ci = Math.cos(r[1]), si = Math.sin(r[1]), cn = Math.cos(r[2]), sn = Math.sin(r[2]);
+        var ph = t * 2 * Math.PI / r[3] + j * 2, ci = Math.cos(r[1]), si = Math.sin(r[1]), cn = Math.cos(r[2]), sn = Math.sin(r[2]);
         function at(a) { var X = Math.cos(a), Y = Math.sin(a) * si, Z = Math.sin(a) * ci; return [(X * cn - Y * sn) * r[0] * R, (X * sn + Y * cn) * r[0] * R, Z]; }
-        var last = at(ph); for (var i = 1; i <= N; i++) { var q = at(ph - i / N * 6.2832), al = 0.14 + 0.6 * Math.pow(1 - i / N, 5); if (vis(q) && vis(last)) { x.globalAlpha = al; x.strokeStyle = "#b7ff00"; x.lineWidth = 0.9 * k0 + 0.25; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(q[0], q[1]); x.stroke(); } last = q; }
+        x.strokeStyle = "#b7ff00"; x.lineWidth = 0.9 * k0 + 0.25;
+        [[0, 3, 0.7], [3, 7, 0.52], [7, 12, 0.36], [12, 20, 0.24], [20, 64, 0.14]].forEach(function (s) { var pen = false; x.globalAlpha = s[2]; x.beginPath(); for (var i = s[0]; i <= s[1]; i++) { var q = at(ph - i / 64 * 6.2832); if (vis(q)) { if (pen) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); pen = true; } else pen = false; } x.stroke(); });
         var d = at(ph); if (vis(d)) dot(d, 1.9 * k0 + 0.7, 1);
       });
       x.globalAlpha = 1;
     }
-    function loop(now) { if (!on || lost || !box.isConnected) { busy = false; return; } draw(now); requestAnimationFrame(loop); }
+    function loop(now) { if (!on || lost || !box.isConnected) { busy = false; lastT = 0; return; } if (lastT) { avg += (Math.min(100, now - lastT) - avg) * 0.06; if (avg > 23 && ++held > 40 && q > 0.5) { q *= 0.75; held = 0; avg = 16; size(); } else if (avg <= 23) held = 0; } lastT = now; draw(now); requestAnimationFrame(loop); }
     function go() { if (on && ready && !busy && !calm) { busy = true; requestAnimationFrame(loop); } }
     gc.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; box.classList.remove("live"); });
-    var map = new Image(); map.decoding = "async";
-    map.onload = function () {
-      g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, map); g.generateMipmap(g.TEXTURE_2D);
+    var idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 60); };
+    var map = new Image(), asked = false; map.decoding = "async";
+    // download, unpack, compile and upload one after the other, so no single step holds up scrolling
+    function prepare() { if (asked) return; asked = true; map.onload = function () { var up = function (pic) { idle(function () { if (program()) idle(function () { show(pic); }); }); }; if (window.createImageBitmap) createImageBitmap(map).then(up, function () { up(map); }); else up(map); }; map.src = box.getAttribute("data-map"); }
+    function show(pic) {
+      g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, pic); g.generateMipmap(g.TEXTURE_2D);
       g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
       var af = g.getExtension("EXT_texture_filter_anisotropic"); if (af) g.texParameterf(g.TEXTURE_2D, af.TEXTURE_MAX_ANISOTROPY_EXT, 4);
       ready = true; size(); draw(performance.now()); box.classList.add("live"); go();
-    };
+    }
     size(); addEventListener("resize", size);
-    var want = function () { if (!map.src) map.src = box.getAttribute("data-map"); };
+    var want = prepare; if (document.readyState === "complete") setTimeout(function () { idle(prepare); }, 900); else addEventListener("load", function () { setTimeout(function () { idle(prepare); }, 900); });
     if ("IntersectionObserver" in window) { new IntersectionObserver(function (e) { if (e[0].isIntersecting) want(); }, { rootMargin: "700px" }).observe(box); new IntersectionObserver(function (e) { on = e[0].isIntersecting; go(); }).observe(box); }
     else { want(); on = true; }
     box._end = function () { on = false; lost = true; var e = g.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); };

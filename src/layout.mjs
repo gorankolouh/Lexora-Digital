@@ -17,10 +17,6 @@ function header(t, key, alt) {
   const svc = SERVICES.map((k) =>
     `<a href="${path(t, k)}"${k === key ? ' aria-current="page"' : ""}><span class="g" aria-hidden="true">${esc(n[k][2])}</span><b>${esc(n[k][0])}</b><span>${esc(n[k][1])}</span></a>`).join("");
   const links = langLinks(t, alt);
-  const langs = links.map(({ l, cur, href, dis }) =>
-    `<a href="${href}" lang="${l.code}" hreflang="${l.code}" data-lang="${l.code}"${cur ? ' aria-current="true"' : ""}${dis}><b>${esc(l.native)}</b><span>${l.ready ? l.code : esc(t.ui.soon)}</span></a>`).join("");
-  const mlangs = links.map(({ l, cur, href, dis }) =>
-    `<a href="${href}" lang="${l.code}" hreflang="${l.code}" data-lang="${l.code}"${cur ? ' aria-current="true"' : ""}${dis}>${l.code.toUpperCase()}</a>`).join("");
   const cur = (k) => (k === key || (k === "work" && String(key).startsWith("case:")) ? ' aria-current="page"' : "");
   const svcActive = SERVICES.includes(key) ? " is-active" : "";
   const mItems = [["work", n.work, ""], ...SERVICES.map((k) => [k, n[k][0], n[k][2]]), ...(t.pages.packages ? [["packages", t.pages.packages.navShort, "€"]] : []), ["shop", n.shop, ""], ["journal", n.journal, ""], ["about", n.about, ""], ["contact", n.contact, ""]];
@@ -41,19 +37,18 @@ function header(t, key, alt) {
       <a href="${path(t, "contact")}"${cur("contact")}>${esc(n.contact)}</a>
     </nav>
     <div class="hdr-r">
-      <div class="dd" data-dd>
-        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" aria-label="${esc(t.ui.language)}: ${esc(LANGS.find((l) => l.code === t.lang).native)}"><i aria-hidden="true"></i>${t.lang.toUpperCase()}<span class="chev">${icon("chev", 13, 2)}</span></button>
-        <div class="dd-menu r lang-menu">${langs}</div>
+      <div class="dd gsw" data-dd>
+        <button type="button" class="gsw-btn" aria-expanded="false" aria-haspopup="true" aria-label="${esc(t.ui.language)}: ${esc(LANGS.find((l) => l.code === t.lang).native)}"><canvas width="100" height="100" data-globe="/assets/img/art/globe-map.webp" aria-hidden="true"></canvas><b>${t.lang.toUpperCase()}</b></button>
+        <div class="dd-menu r gsw-menu">${links.map(({ l, cur, href, dis }) => `<a href="${href}" lang="${l.code}" hreflang="${l.code}" data-lang="${l.code}"${cur ? ' aria-current="true"' : ""}${dis}><b>${esc(l.native)}</b><small>${l.code.toUpperCase()}</small></a>`).join("")}</div>
       </div>
       <a class="btn btn-lime btn-sm" href="${path(t, "contact")}">${esc(t.ui.startProject)}</a>
-      <button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="${esc(t.ui.menu)}"><span></span></button>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="${esc(t.ui.menu)}"><canvas aria-hidden="true"></canvas></button>
     </div>
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
-  <ul>${mItems.map(([k, label, g], i) => `<li style="--i:${i}"><a href="${path(t, k)}">${esc(label)}<small>${esc(g)}</small></a></li>`).join("")}</ul>
+  <ul>${mItems.map(([k, label, g], i) => `<li style="--i:${i}"><a href="${path(t, k)}">${esc(label)}<small>${esc(g)}</small></a></li>`).join("")}</ul><canvas class="waves" aria-hidden="true"></canvas>
   <div class="mfoot" style="--i:${mItems.length}">
-    <div class="mlangs" role="group" aria-label="${esc(t.ui.language)}">${mlangs}</div>
     <a class="btn btn-lime" href="${path(t, "contact")}">${esc(t.ui.startProject)}<span class="arr">${icon("arrow", 14, 2)}</span></a>
   </div>
 </div>`;

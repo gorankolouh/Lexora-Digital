@@ -119,7 +119,7 @@ export default {
         { t: "Digital Services Act", s: "ctx", ref: "Regulation (EU) 2022/2065", p: "Relevant if you host user content or run an online platform or marketplace. A typical company website is usually not affected." },
         { t: "EU AI Act", s: "ctx", ref: "Regulation (EU) 2024/1689, as amended by (EU) 2026/1744", p: "Relevant if you develop or use AI systems, such as chatbots or AI-generated content. Obligations apply in phases; several dates were moved in 2026." },
         { t: "Accessible design", s: "gp", ref: "WCAG 2.2, level AA", p: "Readable contrast, keyboard navigation and clear structure help every visitor — even where not legally required." },
-        { t: "Privacy by default", s: "gp", ref: "Lexora standard", p: "No unnecessary trackers, self-hosted fonts and honest consent choices with equal Accept and Reject options." }
+        { t: "Privacy by default", s: "gp", ref: "Lexora Digital standard", p: "No unnecessary trackers, self-hosted fonts and honest consent choices with equal Accept and Reject options." }
       ]
     },
     checkBand: {
@@ -159,13 +159,13 @@ export default {
       ]
     },
     about: {
-      label: "About Lexora",
+      label: "About Lexora Digital",
       h2: "An independent studio, working across borders.",
       p: [
         "Lexora Digital is an independent digital studio for small and medium-sized businesses. We combine web design and development, practical knowledge of European digital rules, translation and creative production.",
         "We keep things clear: a defined scope, honest advice about what you need — and what you don't — and explanations in plain language, in the language you work in."
       ],
-      link: "More about Lexora",
+      link: "More about Lexora Digital",
       values: [
         ["Clear communication", "No jargon, no hidden steps. You always know where your project stands."],
         ["Considered design", "Every element has a reason to be there — nothing added just for effect."],
@@ -177,7 +177,7 @@ export default {
       label: "Start a project",
       h2: "Have a good idea? *Let's build it properly.*",
       lead: "Tell us what you want to achieve. We'll discuss your needs and the most practical next step.",
-      cta1: "Start a project", cta2: "Contact Lexora"
+      cta1: "Start a project", cta2: "Contact Lexora Digital"
     }
   },
 
@@ -430,7 +430,7 @@ export default {
 
     about: {
       photoAlt: "Portrait of Goran Kolouh, founder and director of Lexora Digital", photoCap: "Goran Kolouh — Founder & Director", photoLine: "One half law and language, the other half digital.",
-      hero: { label: "About Lexora", h1: "An independent studio, *working across borders.*", lead: "Lexora Digital brings together web design, practical knowledge of European digital rules, translation and creative work — for small and medium-sized businesses across Europe." },
+      hero: { label: "About Lexora Digital", h1: "An independent studio, *working across borders.*", lead: "Lexora Digital brings together web design, practical knowledge of European digital rules, translation and creative work — for small and medium-sized businesses across Europe." },
       story: {
         label: "Our story", h2: "Why web, law, language and design belong together.",
         p: ["Small businesses are told they need a website, a cookie banner, a privacy policy, translated content and a consistent look — usually from four different providers who never talk to each other.",

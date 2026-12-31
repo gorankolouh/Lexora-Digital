@@ -118,7 +118,7 @@ export default {
         { t: "Akt o digitalnim uslugama", s: "ctx", ref: "Uredba (EU) 2022/2065", p: "Važan je ako pohranjujete sadržaj korisnika ili vodite platformu ili tržnicu. Obična web stranica tvrtke uglavnom nije obuhvaćena." },
         { t: "Akt EU-a o umjetnoj inteligenciji", s: "ctx", ref: "Uredba (EU) 2024/1689, kako je izmijenjena Uredbom (EU) 2026/1744", p: "Važan je ako razvijate ili koristite sustave umjetne inteligencije, poput chatbotova ili sadržaja koji generira UI. Obveze se primjenjuju postupno; nekoliko rokova pomaknuto je 2026." },
         { t: "Pristupačan dizajn", s: "gp", ref: "WCAG 2.2, razina AA", p: "Čitljiv kontrast, upravljanje tipkovnicom i jasna struktura pomažu svakom posjetitelju — i ondje gdje to nije obvezno." },
-        { t: "Privatnost kao standard", s: "gp", ref: "Lexora standard", p: "Bez nepotrebnih alata za praćenje, s fontovima na vlastitom poslužitelju i poštenim izborom uz jednako istaknute gumbe Prihvati i Odbij." }
+        { t: "Privatnost kao standard", s: "gp", ref: "Lexora Digital standard", p: "Bez nepotrebnih alata za praćenje, s fontovima na vlastitom poslužitelju i poštenim izborom uz jednako istaknute gumbe Prihvati i Odbij." }
       ]
     },
     checkBand: {

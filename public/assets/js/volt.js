@@ -47,8 +47,6 @@
     sparks.forEach(function (s) { var k = dt / 1000, x = s.x, y = s.y; s.vy += 620 * k; s.x += s.vx * k; s.y += s.vy * k; line([[x, y], [s.x + s.vx * 0.018, s.y + s.vy * 0.018]], 1.5, "rgba(220,255,122," + (1 - s.t / s.l) + ")"); });
     if (bolts.length || sparks.length) requestAnimationFrame(draw); else { running = false; cx.clearRect(0, 0, W, H); cv.style.display = "none"; }
   }
-  var lastScroll = 0; addEventListener("scroll", function () { lastScroll = performance.now(); }, { passive: true });
-  function moving() { return performance.now() - lastScroll < 140; }
   // drawings rest while they are off screen
   if ("IntersectionObserver" in window) { var rest = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("still", !e.isIntersecting); }); }); $$(".scene,.phero-bg,.post .art").forEach(function (e) { e.classList.add("still"); rest.observe(e); }); }
   function seen(e) { var r = e.getBoundingClientRect(); return e.isConnected && r.height > 0 && r.bottom > 40 && r.top < H - 20; }
@@ -67,7 +65,7 @@
     var bo = new IntersectionObserver(function (es) { es.forEach(function (e) { near = near.filter(function (b) { return b !== e.target; }); if (e.isIntersecting) near.push(e.target); }); });
     arcs.forEach(function (b) { bo.observe(b); });
     setInterval(function () {
-      if (document.hidden || moving()) return;
+      if (document.hidden) return;
       near.forEach(function (b) {
         var z = $(".z", b); if (!z || !z.clientWidth) return;
         var w = z.clientWidth, h = z.clientHeight, hot = b.classList.contains("hot") || b.matches(":hover");
@@ -142,6 +140,73 @@
     lb0.forEach(function (b) { b.addEventListener("click", function () { clearInterval(lt); say2(b); }); });
     if (!calm) lt = setInterval(function () { if (!lang.isConnected) return clearInterval(lt); if (!document.hidden && seen(lang)) say2(lb0[(lb0.findIndex(function (x) { return x.getAttribute("aria-pressed") === "true"; }) + 1) % lb0.length]); }, 3400);
   }
+
+
+  /* ---- language switch: the earth spins once and lands on the country, then the page follows ---- */
+  (function () {
+    var box = $(".gsw"); if (!box) return;
+    var cv2 = $("canvas", box), g = cv2.getContext("2d"), code = $("b", box), N = 100, C = N / 2, r = 46.5, W2 = 512, H2 = 256, P = { en: [-1.5, 52.5], de: [10.4, 51], nl: [5.3, 52.2], es: [-3.7, 40.2], hr: [16, 45.2] };
+    var cur = (($("a[aria-current]", box) || {}).lang) || "en", lo = P[cur][0], la = P[cur][1], tex = null, out = g.createImageData(N, N), px = [], pla = null, trip = null, tick = 0;
+    // which point of the earth each pixel shows; only changes when the globe tilts
+    function tilt() {
+      if (pla === la) return; pla = la; px = []; var p0 = (la - 14) * Math.PI / 180, cp = Math.cos(p0), sp = Math.sin(p0);
+      for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) { var u = (i + 0.5 - C) / r, v = (C - j - 0.5) / r, q = u * u + v * v; if (q > 1.09) continue; var o = (j * N + i) * 4; if (q > 1) { out.data[o] = 150; out.data[o + 1] = 230; out.data[o + 3] = 150 * (1.09 - q) / 0.09; continue; } var z = Math.sqrt(1 - q); px.push([o, (0.5 - Math.asin(v * cp + z * sp) / Math.PI) * H2 | 0, Math.atan2(u, z * cp - v * sp) / 6.28318, 0.4 + 0.6 * z, Math.pow(1 - z, 4) * 0.7]); }
+    }
+    function paint(l, ring) {
+      tilt(); var d = out.data, b = l / 360 + 0.5; for (var i = 0; i < px.length; i++) { var p = px[i], a = b + p[2]; a -= Math.floor(a); var s = Math.min(1, (0.1 + tex[(p[1] * W2 + (a * W2 | 0)) * 4] / 255 * 0.95) * p[3] + p[4]), o = p[0], h = s > 0.6 ? s - 0.6 : 0; d[o] = 170 * s + 60 * h; d[o + 1] = 250 * s; d[o + 2] = 90 * h; d[o + 3] = 255; }
+      g.putImageData(out, 0, 0); if (ring < 0) return;
+      var c = P[cur], A = c[1] * Math.PI / 180, B = (c[0] - l) * Math.PI / 180, p1 = (la - 14) * Math.PI / 180, X = C + Math.cos(A) * Math.sin(B) * r, Y = C - (Math.sin(A) * Math.cos(p1) - Math.cos(A) * Math.sin(p1) * Math.cos(B)) * r;
+      g.strokeStyle = "rgba(246,255,220," + (1 - ring) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 4 + ring * 17, 0, 7); g.stroke(); g.fillStyle = "#f6ffdc"; g.beginPath(); g.arc(X, Y, 4.4, 0, 7); g.fill();
+    }
+    function frame(n) {
+      if (!box.isConnected) return; requestAnimationFrame(frame); if (document.hidden) return; var t = n / 1000;
+      if (trip) { var k = Math.min(1, (n - trip.t) / 950), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; lo = trip.a[0] + (trip.b[0] - trip.a[0]) * e; la = trip.a[1] + (trip.b[1] - trip.a[1]) * e; paint(lo, k > 0.86 ? 0 : -1); if (k === 1) { var f = trip.f; lo = P[cur][0]; trip = null; f(); } return; }
+      if (tick++ % 2) return; paint(lo + Math.sin(t * 0.7) * 5, t * 0.55 % 1); // resting: half speed
+    }
+    var im = new Image(); im.onload = function () { var c = document.createElement("canvas"); c.width = W2; c.height = H2; var q = c.getContext("2d"); q.drawImage(im, 0, 0, W2, H2); tex = q.getImageData(0, 0, W2, H2).data; if (calm) paint(lo, 0); else requestAnimationFrame(frame); }; im.src = cv2.getAttribute("data-globe");
+    $$("a", box).forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (a._go || calm || !tex || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault(); e.stopPropagation(); box.classList.remove("open"); $("button", box).setAttribute("aria-expanded", "false"); if (trip || a.lang === cur) return;
+        var from = [lo, la], to = P[a.lang]; cur = a.lang; melt(code, cur.toUpperCase());
+        trip = { t: performance.now(), a: from, b: [to[0] - 360, to[1]], f: function () { var b = cv2.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, 10); setTimeout(function () { a._go = true; a.click(); a._go = false; }, 160); } };
+      });
+      a.addEventListener("pointerenter", function () { if (a.getAttribute("aria-current")) return; var l = document.createElement("link"); l.rel = "prefetch"; l.href = a.href; document.head.appendChild(l); }, { once: true });
+    });
+    addEventListener("pageshow", function (e) { if (e.persisted) { cur = $("a[aria-current]", box).lang; lo = P[cur][0]; la = P[cur][1]; trip = null; code.textContent = cur.toUpperCase(); } });
+  })();
+
+  /* ---- menu: three live waves; they swell across the page and settle as the lines of the menu ---- */
+  (function () {
+    var bt = $(".burger"), nav = $("#mnav"); if (!bt || !nav) return;
+    var c = $("canvas", bt), w = $(".waves", nav), lis = $$("li", nav), x = c.getContext("2d"), y = w.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1), k = 0, am = 1, was = false, rows = [], cw = 0, bx = 0, by = 0, last = 0, tick = 0;
+    c.width = c.height = 50 * dpr;
+    function wave(q, x0, x1, Y, A, f, t, i, col, lw) { q.strokeStyle = col; q.lineWidth = lw; q.lineCap = "round"; q.beginPath(); for (var u = 0; u <= 48; u++) { var v = u / 48, e = Math.sin(v * Math.PI), yy = Y + Math.sin(v * f + t * (5 + i % 3) + i * 1.7) * Math.sin(v * 3 + t * 1.4 + i) * A * e; if (u) q.lineTo(x0 + (x1 - x0) * v, yy); else q.moveTo(x0, yy); } q.stroke(); }
+    function lay() {
+      var n = nav.getBoundingClientRect(), b = bt.getBoundingClientRect(), h = nav.scrollHeight, d = Math.min(1.5, dpr); cw = nav.clientWidth; w.style.height = h + "px"; w.width = cw * d; w.height = h * d; y.setTransform(d, 0, 0, d, 0, 0);
+      bx = b.left - n.left + 9; by = b.top - n.top + 25 + nav.scrollTop; rows = lis.map(function (l) { var r = l.getBoundingClientRect(); return [r.left - n.left, r.right - n.left, r.bottom - n.top + nav.scrollTop - 1]; });
+    }
+    function frame(now) {
+      if (!bt.isConnected) return; requestAnimationFrame(frame); var o = document.documentElement.classList.contains("menu-open");
+      if (!bt.offsetWidth || document.hidden) return; if (!o && k < 0.01 && tick++ % 2) return; // resting: half speed
+      var t = now / 1000, dl = Math.min(0.05, t - last); last = t; if (o !== was) { was = o; if (o) { lay(); am = 9; } }
+      k += ((o ? 1 : 0) - k) * (calm ? 1 : Math.min(1, dl * (o ? 5.5 : 9))); am += ((o ? 0.3 : 1) - am) * Math.min(1, dl * 2.6); if (!o && k < 0.004) k = 0;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, 50, 50);
+      if (k < 0.4) for (var i = 0; i < 3; i++) { x.globalAlpha = 1 - k / 0.4; wave(x, 9, 41, 15 + i * 10, calm ? 0 : 2.2, 7, t, i, "rgba(183,255,0,.18)", 7); wave(x, 9, 41, 15 + i * 10, calm ? 0 : 2.2, 7, t, i, "#b7ff00", 2.2); }
+      if (k > 0.35) { var a = (k - 0.35) / 0.65; [-1, 1].forEach(function (s) { [[8, "rgba(183,255,0,.2)"], [2.4, "#dcff7a"]].forEach(function (m) { x.globalAlpha = a; x.strokeStyle = m[1]; x.lineWidth = m[0]; x.lineCap = "round"; x.beginPath(); for (var u = 0; u <= 20; u++) { var f = u / 10 - 1, z = calm ? 0 : Math.sin(f * 5 + t * 6) * 1.2 * (1 - f * f); x[u ? "lineTo" : "moveTo"](25 + f * 11 * a + z, 25 + s * (f * 11 * a - z)); } x.stroke(); }); }); }
+      x.globalAlpha = 1; if (!rows.length) return; y.clearRect(0, 0, cw, nav.scrollHeight); if (k === 0) return void (rows = []);
+      rows.forEach(function (r, i) { var j = i % 3, x0 = bx + (r[0] - bx) * k, x1 = bx + 32 + (r[1] - bx - 32) * k, y0 = by + (j - 1) * 10, Y = y0 + (r[2] - y0) * k, A = calm ? 0 : (2 + k * 3) * am; wave(y, x0, x1, Y, A, 7 + k * 14, t, i, "rgba(183,255,0,.13)", 7); wave(y, x0, x1, Y, A, 7 + k * 14, t, i, k > 0.6 ? "#5f9604" : "#b7ff00", 1.8); });
+    }
+    addEventListener("resize", function () { if (was) lay(); }); requestAnimationFrame(frame);
+
+    // wide screens: the same signal hums under the open page and follows the mouse
+    var bar = $(".hdr .nav"); if (!bar || calm) return; var h = document.createElement("canvas"), q = h.getContext("2d"), P = 0, S = 0, to = null, on = 0; h.className = "hum"; bar.appendChild(h);
+    var act = $("[aria-current=page],.is-active", bar); bar.addEventListener("pointerover", function (e) { var a = e.target.closest(".nav > a,.nav > .dd"); if (a) to = a; }); bar.addEventListener("pointerleave", function () { to = null; });
+    requestAnimationFrame(function hum(now) {
+      if (!bar.isConnected) return; requestAnimationFrame(hum); if (!bar.offsetWidth || document.hidden) return; var a = to || act; on += ((a ? 1 : 0) - on) * 0.12; if (on < 0.01 && !a) return; if (a) { var c0 = a.offsetLeft + a.offsetWidth / 2; if (!P) { P = c0; S = a.offsetWidth; } P += (c0 - P) * 0.16; S += (a.offsetWidth - S) * 0.16; }
+      var hw = bar.clientWidth; if (h.width !== Math.round(hw * dpr)) { h.width = Math.round(hw * dpr); h.height = 14 * dpr; } q.setTransform(dpr, 0, 0, dpr, 0, 0); q.clearRect(0, 0, hw, 14); q.globalAlpha = on; wave(q, P - S / 2, P + S / 2, 7, to ? 5 : 2.6, 13, now / 1000, 1, "rgba(183,255,0,.2)", 6); wave(q, P - S / 2, P + S / 2, 7, to ? 5 : 2.6, 13, now / 1000, 1, "#b7ff00", 1.8);
+    });
+  })();
 
   if (!home) return;
 
@@ -220,13 +285,13 @@
   var own = Math.max(0, tongues.findIndex(function (b) { return b.getAttribute("aria-pressed") === "true"; })), step = 0;
   layLang(); if ("ResizeObserver" in window) new ResizeObserver(layLang).observe(home); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layLang);
   if ("IntersectionObserver" in window) { var li = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { li.disconnect(); if (!live) feedFrom(tongues.findIndex(function (b) { return b.getAttribute("aria-pressed") === "true"; })); } }, { threshold: 0.35 }); li.observe(lw); } else feedFrom(own);
-  if (!calm) auto = setInterval(function () { if (!h1.isConnected) return clearInterval(auto); if (document.hidden || moving() || !(seen(h1) || seen(tongues[0]))) return; step++; speak(tongues[(own + step) % tongues.length]); if (step >= tongues.length * 2) clearInterval(auto); }, 4600);
+  if (!calm) auto = setInterval(function () { if (!h1.isConnected) return clearInterval(auto); if (document.hidden || !(seen(h1) || seen(tongues[0]))) return; step++; speak(tongues[(own + step) % tongues.length]); if (step >= tongues.length * 2) clearInterval(auto); }, 4600);
 
   /* ---- four switches ---- */
   var board = $(".x-board", home), scr = $(".x-scr", home), J = function (k) { return JSON.parse(board.getAttribute("data-" + k)); };
   var say = J("say"), best = J("best"), raw = J("raw"), trk = J("trk"), slots = $$("[data-s]", scr), codes = Object.keys(best), own2 = document.documentElement.lang, sl, si;
   function put(a) { slots.forEach(function (e, i) { if (a[i] === undefined) return; if (i < 3) melt(e, a[i]); else e.textContent = a[i]; }); }
-  function tour() { clearInterval(sl); if (!calm) sl = setInterval(function () { if (seen(scr) && !document.hidden && !moving()) { si = (si + 1) % codes.length; put(best[codes[si]]); } }, 3200); }
+  function tour() { clearInterval(sl); if (!calm) sl = setInterval(function () { if (seen(scr) && !document.hidden) { si = (si + 1) % codes.length; put(best[codes[si]]); } }, 3200); }
   si = Math.max(0, codes.indexOf(own2)); tour(); // all four start switched on
   $$(".x-sw button", home).forEach(function (b) {
     b.addEventListener("click", function () {

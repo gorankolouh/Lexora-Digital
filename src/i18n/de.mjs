@@ -158,13 +158,13 @@ export default {
       ]
     },
     about: {
-      label: "Über Lexora",
+      label: "Über Lexora Digital",
       h2: "Ein unabhängiges Studio, grenzüberschreitend tätig.",
       p: [
         "Lexora Digital ist ein unabhängiges Digitalstudio für kleine und mittlere Unternehmen. Wir verbinden Webdesign und -entwicklung, praktisches Wissen über europäisches Digitalrecht, Übersetzung und kreative Produktion.",
         "Wir halten die Dinge klar: ein festgelegter Umfang, ehrliche Beratung darüber, was Sie brauchen — und was nicht — und Erklärungen in einfacher Sprache, in der Sprache, in der Sie arbeiten."
       ],
-      link: "Mehr über Lexora",
+      link: "Mehr über Lexora Digital",
       values: [
         ["Klare Kommunikation", "Kein Fachjargon, keine versteckten Schritte. Sie wissen immer, wo Ihr Projekt steht."],
         ["Durchdachtes Design", "Jedes Element hat einen Grund — nichts wird nur für den Effekt hinzugefügt."],
@@ -176,7 +176,7 @@ export default {
       label: "Projekt starten",
       h2: "Sie haben eine gute Idee? *Bauen wir sie richtig.*",
       lead: "Erzählen Sie uns, was Sie erreichen möchten. Wir besprechen Ihren Bedarf und den sinnvollsten nächsten Schritt.",
-      cta1: "Projekt starten", cta2: "Lexora kontaktieren"
+      cta1: "Projekt starten", cta2: "Lexora Digital kontaktieren"
     }
   },
 
@@ -429,7 +429,7 @@ export default {
 
     about: {
       photoAlt: "Porträt von Goran Kolouh, Gründer und Geschäftsführer von Lexora Digital", photoCap: "Goran Kolouh — Gründer & Geschäftsführer", photoLine: "Eine Hälfte Recht und Sprache, die andere digital.",
-      hero: { label: "Über Lexora", h1: "Ein unabhängiges Studio, *grenzüberschreitend tätig.*", lead: "Lexora Digital verbindet Webdesign, praktisches Wissen über europäisches Digitalrecht, Übersetzung und kreative Arbeit — für kleine und mittlere Unternehmen in ganz Europa." },
+      hero: { label: "Über Lexora Digital", h1: "Ein unabhängiges Studio, *grenzüberschreitend tätig.*", lead: "Lexora Digital verbindet Webdesign, praktisches Wissen über europäisches Digitalrecht, Übersetzung und kreative Arbeit — für kleine und mittlere Unternehmen in ganz Europa." },
       story: {
         label: "Unsere Geschichte", h2: "Warum Web, Recht, Sprache und Design zusammengehören.",
         p: ["Kleinen Unternehmen wird gesagt, sie bräuchten eine Website, ein Cookie-Banner, eine Datenschutzerklärung, übersetzte Inhalte und einen einheitlichen Auftritt — meist von vier verschiedenen Anbietern, die nie miteinander sprechen.",

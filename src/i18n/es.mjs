@@ -118,7 +118,7 @@ export default {
         { t: "Ley de Servicios Digitales", s: "ctx", ref: "Reglamento (UE) 2022/2065", p: "Relevante si aloja contenido de usuarios o gestiona una plataforma o un marketplace. Una web de empresa típica no suele estar afectada." },
         { t: "Ley de IA de la UE", s: "ctx", ref: "Reglamento (UE) 2024/1689, modificado por el (UE) 2026/1744", p: "Relevante si desarrolla o utiliza sistemas de IA, como chatbots o contenido generado por IA. Las obligaciones se aplican por fases; varias fechas se aplazaron en 2026." },
         { t: "Diseño accesible", s: "gp", ref: "WCAG 2.2, nivel AA", p: "Un contraste legible, la navegación con teclado y una estructura clara ayudan a todos los visitantes — aunque no sea obligatorio." },
-        { t: "Privacidad por defecto", s: "gp", ref: "Estándar Lexora", p: "Sin rastreadores innecesarios, fuentes alojadas en el propio servidor y opciones de consentimiento honestas, con Aceptar y Rechazar al mismo nivel." }
+        { t: "Privacidad por defecto", s: "gp", ref: "Estándar Lexora Digital", p: "Sin rastreadores innecesarios, fuentes alojadas en el propio servidor y opciones de consentimiento honestas, con Aceptar y Rechazar al mismo nivel." }
       ]
     },
     checkBand: {
@@ -158,13 +158,13 @@ export default {
       ]
     },
     about: {
-      label: "Sobre Lexora",
+      label: "Sobre Lexora Digital",
       h2: "Un estudio independiente que trabaja sin fronteras.",
       p: [
         "Lexora Digital es un estudio digital independiente para pequeñas y medianas empresas. Combinamos diseño y desarrollo web, conocimiento práctico de las normas digitales europeas, traducción y producción creativa.",
         "Hablamos claro: un alcance definido, consejos honestos sobre lo que necesita — y lo que no — y explicaciones sencillas, en el idioma en que usted trabaja."
       ],
-      link: "Más sobre Lexora",
+      link: "Más sobre Lexora Digital",
       values: [
         ["Comunicación clara", "Sin jerga ni pasos ocultos. Siempre sabe en qué punto está su proyecto."],
         ["Diseño cuidado", "Cada elemento tiene un motivo — nada se añade solo para impresionar."],
@@ -176,7 +176,7 @@ export default {
       label: "Iniciar un proyecto",
       h2: "¿Tiene una buena idea? *Construyámosla bien.*",
       lead: "Cuéntenos qué quiere conseguir. Hablaremos de sus necesidades y del siguiente paso más práctico.",
-      cta1: "Iniciar un proyecto", cta2: "Contactar con Lexora"
+      cta1: "Iniciar un proyecto", cta2: "Contactar con Lexora Digital"
     }
   },
 
@@ -429,7 +429,7 @@ export default {
 
     about: {
       photoAlt: "Retrato de Goran Kolouh, fundador y director de Lexora Digital", photoCap: "Goran Kolouh — Fundador y director", photoLine: "Una mitad derecho e idiomas, la otra mitad digital.",
-      hero: { label: "Sobre Lexora", h1: "Un estudio independiente que *trabaja sin fronteras.*", lead: "Lexora Digital une diseño web, conocimiento práctico de las normas digitales europeas, traducción y trabajo creativo — para pequeñas y medianas empresas de toda Europa." },
+      hero: { label: "Sobre Lexora Digital", h1: "Un estudio independiente que *trabaja sin fronteras.*", lead: "Lexora Digital une diseño web, conocimiento práctico de las normas digitales europeas, traducción y trabajo creativo — para pequeñas y medianas empresas de toda Europa." },
       story: {
         label: "Nuestra historia", h2: "Por qué web, derecho, idioma y diseño van juntos.",
         p: ["A las pequeñas empresas se les dice que necesitan una web, un banner de cookies, una política de privacidad, contenido traducido y una imagen coherente — normalmente de cuatro proveedores distintos que nunca hablan entre sí.",
