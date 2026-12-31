@@ -101,4 +101,6 @@ export const FORMS = {
 // e.g. { mp4: "/assets/video/planet.mp4", webm: "/assets/video/planet.webm", mobile: "/assets/video/planet-640.mp4" }.
 // While empty, the still planet image is used with a lightweight CSS animation.
 // ---------------------------------------------------------------------------
+// Header film of the homepage. The last 30 frames repeat the first 30, so volt.js can hand over to a second copy without a visible restart.
+export const GLOBE_FILM = { mp4: "/assets/video/globe-1000.mp4", mobile: "/assets/video/globe-720.mp4", still: "/assets/img/art/globe-poster.webp", turn: 431 / 24 };
 export const EARTH = { map: "/assets/img/art/earth-map.webp", still: "/assets/img/art/earth-still.webp" };

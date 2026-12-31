@@ -265,3 +265,6 @@ main:not(.x-home) > .x-wire,.x-inner .x-wire{height:clamp(96px,10vw,150px)}
 .still .s-traces .p,.still .scene *{animation-play-state:paused!important}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+
+/* header film: a second copy takes over before the first one ends */
+.planet .pl-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.planet .pl-vid.next{opacity:0}.planet .pl-vid.next.up{opacity:1;transition:opacity .5s linear}

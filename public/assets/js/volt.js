@@ -144,6 +144,26 @@
   }
 
   if (!home) return;
+
+  /* ---- header film: the end repeats the beginning, so a second copy fades in on identical pictures ---- */
+  (function () {
+    var a = $("video[data-turn]", home); if (!a || calm) return;
+    var turn = +a.getAttribute("data-turn"), box = a.parentNode, b = a.cloneNode(true), busy = false, vis = true; b.removeAttribute("autoplay"); b.removeAttribute("poster"); b.className = "pl-vid next"; b.muted = a.muted = true; box.appendChild(b);
+    function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function tick() {
+      if (!box.isConnected) return; if (!vis) return void (busy = false);
+      if (!busy && a.currentTime >= turn) {
+        busy = true; var from = a; b.currentTime = a.currentTime - turn; go(b);
+        var show = function () { box.appendChild(b); void b.offsetWidth; b.classList.add("up"); setTimeout(function () { from.pause(); from.className = "pl-vid next"; from.currentTime = 0; b.className = "pl-vid"; a = b; b = from; busy = false; }, 560); };
+        if ("requestVideoFrameCallback" in b) b.requestVideoFrameCallback(show); else setTimeout(show, 90);
+      }
+      requestAnimationFrame(tick);
+    }
+    $$("video", box).forEach(function (v) { v.addEventListener("ended", function () { if (v === a && !busy) { v.currentTime = 0; go(v); } }); });
+    ["touchstart", "pointerdown", "scroll"].forEach(function (n) { addEventListener(n, function () { if (vis && a.paused && !busy) go(a); }, { passive: true }); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { var was = vis; vis = e[0].isIntersecting; if (!vis) { a.pause(); b.pause(); } else { go(a); if (!was) requestAnimationFrame(tick); } }).observe(box);
+    go(a); requestAnimationFrame(tick);
+  })();
   /* ---- a touch on the globe draws one thin, quiet line of light ---- */
   var city = [[0.5, 0.2], [0.4, 0.5], [0.33, 0.3], [0.47, 0.36], [0.66, 0.66], [0.6, 0.33], [0.36, 0.64], [0.7, 0.4], [0.45, 0.7]]; // points on the globe
   function from(g) { var r = g.getBoundingClientRect(), c = city[Math.random() * city.length | 0]; return [r.left + r.width * c[0], r.top + r.height * c[1]]; }
@@ -206,13 +226,15 @@
   var board = $(".x-board", home), scr = $(".x-scr", home), J = function (k) { return JSON.parse(board.getAttribute("data-" + k)); };
   var say = J("say"), best = J("best"), raw = J("raw"), trk = J("trk"), slots = $$("[data-s]", scr), codes = Object.keys(best), own2 = document.documentElement.lang, sl, si;
   function put(a) { slots.forEach(function (e, i) { if (a[i] === undefined) return; if (i < 3) melt(e, a[i]); else e.textContent = a[i]; }); }
+  function tour() { clearInterval(sl); if (!calm) sl = setInterval(function () { if (seen(scr) && !document.hidden && !moving()) { si = (si + 1) % codes.length; put(best[codes[si]]); } }, 3200); }
+  si = Math.max(0, codes.indexOf(own2)); tour(); // all four start switched on
   $$(".x-sw button", home).forEach(function (b) {
     b.addEventListener("click", function () {
       var on = b.getAttribute("aria-pressed") !== "true", k = b.getAttribute("data-k"), r = scr.getBoundingClientRect();
       b.setAttribute("aria-pressed", String(on)); scr.classList.toggle("k-" + k, on);
       if (on) { var i = $("i", b).getBoundingClientRect(); strike(i.left + i.width / 2, i.top + 16, r.left + r.width * R(0.3, 0.7), Math.min(Math.max(r.top + r.height * 0.4, 90), H - 60), { life: 420, w: 2.8, br: 4, hit: 20 }); }
       if (k === "law") $("[data-trk]", scr).textContent = trk[on ? 1 : 0];
-      if (k === "language") { clearInterval(sl); if (on) { si = Math.max(0, codes.indexOf(own2)); put(best[codes[si]]); sl = setInterval(function () { if (seen(scr) && !document.hidden) { si = (si + 1) % codes.length; put(best[codes[si]]); } }, 3200); } else put(raw.concat(best[own2].slice(3))); }
+      if (k === "language") { if (on) { si = Math.max(0, codes.indexOf(own2)); put(best[codes[si]]); tour(); } else { clearInterval(sl); put(raw.concat(best[own2].slice(3))); } }
       var n = $$('.x-sw [aria-pressed="true"]', home).length, done = $(".x-done", home); $("p", done).textContent = say[n]; scr.classList.toggle("full", n === 4);
       if (n === 4) setTimeout(function () { var t = $(".btn", done).getBoundingClientRect(); r = scr.getBoundingClientRect(); strike(r.left, r.top, r.right, r.top, { w: 2, hit: 8, r: 0.05 }); strike(r.right, r.top, r.right, r.bottom, { w: 2, hit: 8, r: 0.05 }); strike(r.right - 80, r.bottom, t.left + t.width / 2, t.top + 20, { w: 2.6, hit: 24 }); }, 160);
     });

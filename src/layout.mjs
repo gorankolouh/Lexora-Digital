@@ -1,4 +1,4 @@
-import { LANGS, SITE_URL, BRAND, TAGLINE, SERVICES, FORMS, EARTH, ORG_PROFILES, FOUNDER, DEFAULT_LANG, CONTACT, SHOP_URL } from "./config.mjs";
+import { LANGS, SITE_URL, BRAND, TAGLINE, SERVICES, FORMS, EARTH, GLOBE_FILM, ORG_PROFILES, FOUNDER, DEFAULT_LANG, CONTACT, SHOP_URL } from "./config.mjs";
 import { esc, fmt, path, abs, LOGO, icon, readyLangs } from "./lib.mjs";
 
 const V = Date.now().toString(36); // cache-busting for assets
@@ -204,6 +204,9 @@ ${formCfg}
 /* The Lexora earth: drawn live by earth.js from one map (made from the studio's globe film), so it turns without a restart.
    The still picture is there first and stays if a browser cannot draw it. */
 export function globeCanvas(opts = {}) {
+  if (opts.film) { const v = GLOBE_FILM; return `<div class="planet has-video${opts.cls ? " " + opts.cls : ""}" aria-hidden="true">
+  <video class="pl-vid" muted playsinline autoplay preload="auto" poster="${v.still}" width="1000" height="720" data-planet-video data-turn="${v.turn.toFixed(4)}"><source src="${v.mobile}" type="video/mp4" media="(max-width: 760px)"><source src="${v.mp4}" type="video/mp4"></video>
+</div>`; }
   if (EARTH.map) return `<div class="planet has-video${opts.cls ? " " + opts.cls : ""}" data-map="${EARTH.map}" aria-hidden="true">
   <img class="pl-still" src="${EARTH.still}" width="1000" height="720" alt="" decoding="async"${opts.lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>
   <canvas class="pl-gl"></canvas><canvas class="pl-fx"></canvas>

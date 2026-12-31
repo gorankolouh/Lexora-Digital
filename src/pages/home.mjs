@@ -17,7 +17,7 @@ export default function home(t) {
   const best = Object.fromEntries(Object.entries(VOLT).map(([c, d]) => [c, d.best]));
 
   const hero = `<section class="hero x-hero" aria-labelledby="hero-h">
-  <div class="hero-globe">${globeCanvas({ cls: "pl-hero" })}</div>
+  <div class="hero-globe">${globeCanvas({ cls: "pl-hero", film: true })}</div>
   <div class="wrap hero-in">
     <div class="hero-txt">
       <p class="ml rise d1"><span>${h.hero.eyebrow.split(" · ").map((x, i) => i ? `<span class="hide-s"> · ${esc(x)}</span>` : esc(x)).join("")}</span></p>
@@ -38,19 +38,19 @@ export default function home(t) {
   <div class="wrap">
     <div class="head"><h2 class="h2" id="pw-h">${fmt(v.h2)}</h2><p class="lead">${esc(v.lead)}</p></div>
     <div class="x-board" data-say="${data(v.say)}" data-best="${data(best)}" data-raw="${data(v.raw)}" data-trk="${data([v.bad, v.ok])}">
-      <div class="x-sw">${cards.map((c) => `<button type="button" aria-pressed="false" data-k="${c.key}"><i aria-hidden="true"></i><span><b>${esc(c.word)}</b><small>${esc(c.title)}</small></span></button>`).join("")}</div>
-      <div class="x-scr">
-        <div class="x-bar"><span>${esc(v.sample)}</span><b data-trk>${esc(v.bad)}</b></div>
+      <div class="x-sw">${cards.map((c) => `<button type="button" aria-pressed="true" data-k="${c.key}"><i aria-hidden="true"></i><span><b>${esc(c.word)}</b><small>${esc(c.title)}</small></span></button>`).join("")}</div>
+      <div class="x-scr full ${cards.map((c) => "k-" + c.key).join(" ")}">
+        <div class="x-bar"><span>${esc(v.sample)}</span><b data-trk>${esc(v.ok)}</b></div>
         <div class="x-site">
           <div class="n"><u>Marin</u>${v.nav.map((x) => `<u>${esc(x)}</u>`).join("")}</div>
-          <div class="c"><p class="t" data-s>${esc(v.raw[0])}</p><p class="p" data-s>${esc(v.raw[1])}</p><span class="k" data-s>${esc(v.raw[2])}</span></div>
+          <div class="c"><p class="t" data-s>${esc(v.best[0])}</p><p class="p" data-s>${esc(v.best[1])}</p><span class="k" data-s>${esc(v.best[2])}</span></div>
           <div class="art">${art}</div>
           <div class="ck">${v.tr.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
           <div class="cb"><span data-s>${esc(v.best[3])}</span><div><span data-s>${esc(v.best[4])}</span><span data-s>${esc(v.best[5])}</span></div></div>
         </div>
       </div>
     </div>
-    <div class="x-done"><p aria-live="polite">${esc(v.say[0])}</p><a class="btn btn-lime" href="${path(t, "contact")}?service=web">${esc(v.cta)}<span class="arr">${icon("arrow", 14, 2)}</span></a></div>
+    <div class="x-done"><p aria-live="polite">${esc(v.say[4])}</p><a class="btn btn-lime" href="${path(t, "contact")}?service=web">${esc(v.cta)}<span class="arr">${icon("arrow", 14, 2)}</span></a></div>
     <nav class="x-links" aria-label="${esc(t.ui.services)}">${cards.map((c) => `<a class="link" href="${path(t, c.route || c.key)}">${esc(c.link)} ${icon("arrow", 15, 1.8)}</a>`).join("")}</nav>
   </div>
 </section>`;
