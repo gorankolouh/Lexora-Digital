@@ -6,14 +6,13 @@ import { wire } from "./scenes.mjs";
 
 const ml = (s, cls = "") => `<p class="ml ${cls}">${esc(s)}</p>`;
 
-// the headline in every language: [line 1, line 2 before the accent, accent]
+// the headline: [line 1, line 2 before the accent, accent]
 const headline = (t) => { const [a, b] = t.home.hero.h1, m = b.match(/^(.*?)\*(.+?)\*$/); return [a, m[1], m[2]]; };
 // attribute-safe JSON
 const data = (o) => esc(JSON.stringify(o)).replace(/'/g, "&#39;");
 
 export default function home(t) {
   const h = t.home, v = VOLT[t.lang], H = headline(t);
-  const heads = Object.fromEntries(Object.entries(t.__all).map(([c, d]) => [c, headline(d)]));
   const best = Object.fromEntries(Object.entries(VOLT).map(([c, d]) => [c, d.best]));
 
   const hero = `<section class="hero x-hero" aria-labelledby="hero-h">
@@ -21,13 +20,13 @@ export default function home(t) {
   <div class="wrap hero-in">
     <div class="hero-txt">
       <p class="ml rise d1"><span>${h.hero.eyebrow.split(" · ").map((x, i) => i ? `<span class="hide-s"> · ${esc(x)}</span>` : esc(x)).join("")}</span></p>
-      <h1 class="display" id="hero-h" data-heads="${data(heads)}"><span class="ln"><span class="lni d2" data-p>${esc(H[0])}</span></span><span class="ln"><span class="lni d3"><span data-p>${esc(H[1])}</span><span class="serif accent" data-p>${esc(H[2])}</span></span></span></h1>
+      <h1 class="display" id="hero-h"><span class="ln"><span class="lni d2" data-p>${esc(H[0])}</span></span><span class="ln"><span class="lni d3"><span data-p>${esc(H[1])}</span><span class="serif accent" data-p>${esc(H[2])}</span></span></span></h1>
       <p class="lead rise d4">${esc(h.hero.lead)}</p>
       <div class="hero-cta rise d5">
         <a class="btn btn-lime" href="#work">${esc(h.hero.cta1)}<span class="arr">${icon("arrow", 14, 2)}</span></a>
         <a class="btn btn-ghost" href="${path(t, "contact")}">${esc(h.hero.cta2)}</a>
       </div>
-      <div class="x-tongues rise d6" role="group" aria-label="${esc(v.tongues)}">${Object.keys(t.__all).map((c) => `<button type="button" lang="${c}" aria-pressed="${c === t.lang}">${c.toUpperCase()}</button>`).join("")}</div>
+      <div class="x-tongues rise d6" role="group" aria-label="${esc(t.ui.language)}">${Object.entries(t.__all).map(([c, d]) => `<a href="${path(d, "home")}" lang="${c}" hreflang="${c}" data-lang="${c}"${c === t.lang ? ' aria-current="true"' : ""}>${c.toUpperCase()}</a>`).join("")}</div>
     </div>
   </div>
 </section>`;

@@ -256,8 +256,8 @@
     box.addEventListener("pointerdown", function (e) { t0 = performance.now(); shot(g1, e.clientX, e.clientY, { life: 300, w: 1.3, br: 1, hit: 3, r: 0.11 }); });
   }
 
-  /* ---- a strike changes the language of the headline: once through all languages, then it rests in the page's own ---- */
-  var h1 = $("#hero-h", home), tongues = $$(".x-tongues button", home), heads = JSON.parse(h1.getAttribute("data-heads")), auto;
+  /* ---- the language lines switch the whole site; a strike turns the headline from white to green ---- */
+  var h1 = $("#hero-h", home), tongues = $$(".x-tongues a", home), leaving = false;
   /* one line from every language button; the chosen language sends the current down to the next section */
   var lw = $(".x-lang", home), lsec = lw.nextElementSibling, lines = [], live = null, NS = "http://www.w3.org/2000/svg";
   lw.innerHTML = tongues.map(function () { return '<path class="g"/>'; }).join("") + '<g></g><rect class="pad" width="16" height="16"/>';
@@ -290,18 +290,25 @@
       if (k < 1) requestAnimationFrame(step); else { if (old) old.g.remove(); if (live === now) arrive(); }
     })(t1);
   }
-  function speak(b) {
-    var c = b.lang, ps = $$("[data-p]", h1), r = ps[2].getBoundingClientRect(), vis = seen(h1);
-    tongues.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); h1.lang = c;
-    if (vis) { flash(g1); shot(g1, r.left + r.width * 0.6, r.top + r.height * 0.5, { life: 460, w: 3, br: 4, hit: 22 }); var m = mid(b); strike(r.left + 20, r.bottom, m[0], m[1], { life: 300, w: 1.3, br: 0, hit: 5, r: 0.08 }); }
-    setTimeout(function () { ps.forEach(function (p, i) { melt(p, heads[c][i]); }); }, calm ? 0 : 70);
-    setTimeout(function () { feedFrom(tongues.indexOf(b)); }, calm || !vis ? 0 : 200);
+  function zap() {
+    var r = $$("[data-p]", h1)[2].getBoundingClientRect();
+    flash(g1); shot(g1, r.left + r.width * 0.6, r.top + r.height * 0.5, { life: 460, w: 3, br: 4, hit: 22 });
+    setTimeout(function () { h1.classList.add("zap"); }, 70); setTimeout(function () { h1.classList.remove("zap"); }, 1900);
   }
-  tongues.forEach(function (b) { b.addEventListener("click", function () { clearInterval(auto); speak(b); }); });
-  var own = Math.max(0, tongues.findIndex(function (b) { return b.getAttribute("aria-pressed") === "true"; })), step = 0;
+  function mark(i) { tongues.forEach(function (x, j) { if (i === j) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); }); feedFrom(i); }
+  var own = Math.max(0, tongues.findIndex(function (b) { return b.hasAttribute("aria-current"); }));
+  // the current runs down the chosen line while the header globe turns to the country, then the page opens in that language
+  tongues.forEach(function (b, i) {
+    b.addEventListener("click", function (e) {
+      var go = $('.gsw a[lang="' + b.lang + '"]'); if (!go || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); e.stopPropagation(); if (leaving || i === own) return;
+      leaving = true; mark(i); go.click();
+    });
+  });
+  addEventListener("pageshow", function (e) { if (e.persisted && h1.isConnected) { leaving = false; mark(own); } });
   layLang(); if ("ResizeObserver" in window) new ResizeObserver(layLang).observe(home); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layLang);
-  if ("IntersectionObserver" in window) { var li = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { li.disconnect(); if (!live) feedFrom(tongues.findIndex(function (b) { return b.getAttribute("aria-pressed") === "true"; })); } }, { threshold: 0.35 }); li.observe(lw); } else feedFrom(own);
-  if (!calm) auto = setInterval(function () { if (!h1.isConnected) return clearInterval(auto); if (document.hidden || !(seen(h1) || seen(tongues[0]))) return; step++; speak(tongues[(own + step) % tongues.length]); if (step >= tongues.length * 2) clearInterval(auto); }, 4600);
+  if ("IntersectionObserver" in window) { var li = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { li.disconnect(); if (!live) feedFrom(own); } }, { threshold: 0.35 }); li.observe(lw); } else feedFrom(own);
+  if (!calm) var storm = setInterval(function () { if (!h1.isConnected) return clearInterval(storm); if (!document.hidden && !leaving && seen(h1)) zap(); }, 4600);
 
   /* ---- four switches ---- */
   var board = $(".x-board", home), scr = $(".x-scr", home), J = function (k) { return JSON.parse(board.getAttribute("data-" + k)); };
