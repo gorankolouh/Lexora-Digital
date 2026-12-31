@@ -158,13 +158,13 @@ export default {
       ]
     },
     about: {
-      label: "O Lexori",
+      label: "O studiju Lexora Digital",
       h2: "Neovisni studio koji radi preko granica.",
       p: [
         "Lexora Digital je neovisni digitalni studio za mala i srednja poduzeća. Spajamo web dizajn i razvoj, praktično znanje o europskim digitalnim pravilima, prevođenje i kreativnu produkciju.",
         "Držimo stvari jasnima: dogovoren opseg, iskren savjet o tome što Vam treba — i što ne — te objašnjenja jednostavnim jezikom, na jeziku na kojem radite."
       ],
-      link: "Više o Lexori",
+      link: "Više o studiju Lexora Digital",
       values: [
         ["Jasna komunikacija", "Bez žargona i skrivenih koraka. Uvijek znate gdje je Vaš projekt."],
         ["Promišljen dizajn", "Svaki element ima razlog — ništa nije dodano samo radi efekta."],
@@ -176,7 +176,7 @@ export default {
       label: "Pokrenite projekt",
       h2: "Imate dobru ideju? *Izgradimo je kako treba.*",
       lead: "Recite nam što želite postići. Razgovarat ćemo o Vašim potrebama i najpraktičnijem sljedećem koraku.",
-      cta1: "Pokrenite projekt", cta2: "Kontaktirajte Lexoru"
+      cta1: "Pokrenite projekt", cta2: "Kontaktirajte nas"
     }
   },
 
@@ -429,7 +429,7 @@ export default {
 
     about: {
       photoAlt: "Portret Gorana Kolouha, osnivača i direktora tvrtke Lexora Digital", photoCap: "Goran Kolouh — Osnivač i direktor", photoLine: "Jedna polovica pravo i jezik, druga polovica digitalno.",
-      hero: { label: "O Lexori", h1: "Neovisni studio koji *radi preko granica.*", lead: "Lexora Digital spaja web dizajn, praktično znanje o europskim digitalnim pravilima, prevođenje i kreativni rad — za mala i srednja poduzeća diljem Europe." },
+      hero: { label: "O studiju Lexora Digital", h1: "Neovisni studio koji *radi preko granica.*", lead: "Lexora Digital spaja web dizajn, praktično znanje o europskim digitalnim pravilima, prevođenje i kreativni rad — za mala i srednja poduzeća diljem Europe." },
       story: {
         label: "Naša priča", h2: "Zašto web, pravo, jezik i dizajn idu zajedno.",
         p: ["Malim tvrtkama kažu da im treba web stranica, banner za kolačiće, izjava o privatnosti, prevedeni sadržaj i dosljedan izgled — obično od četiri različita pružatelja koji nikad ne razgovaraju međusobno.",
