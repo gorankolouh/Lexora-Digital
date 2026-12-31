@@ -40,6 +40,31 @@
   ],
   "redirects": [
     {
+      "source": "/en/work/visabridge/",
+      "destination": "/en/work/",
+      "permanent": true
+    },
+    {
+      "source": "/de/arbeiten/visabridge/",
+      "destination": "/de/arbeiten/",
+      "permanent": true
+    },
+    {
+      "source": "/nl/werk/visabridge/",
+      "destination": "/nl/werk/",
+      "permanent": true
+    },
+    {
+      "source": "/es/proyectos/visabridge/",
+      "destination": "/es/proyectos/",
+      "permanent": true
+    },
+    {
+      "source": "/hr/radovi/visabridge/",
+      "destination": "/hr/radovi/",
+      "permanent": true
+    },
+    {
       "source": "/en/templates/",
       "destination": "/en/shop/",
       "permanent": true

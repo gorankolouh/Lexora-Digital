@@ -26,7 +26,7 @@ export default {
     check: { title: "Gratis AVG- & cookiecheck — opgelost vanaf € 99", desc: "GDPR, Cookies & Co.: een gratis check van toestemming, tracking en juridische pagina's op uw website. Vinden we problemen, dan lossen we ze op vanaf € 99." },
     language: { title: "Juridische & zakelijke vertalingen: Engels, Duits, Nederlands", desc: "Vertaling van websites, zakelijke en juridische teksten tussen Engels, Duits, Nederlands, Spaans en Kroatisch — nauwkeurig en natuurlijk geformuleerd." },
     creative: { title: "Creatieve diensten: identiteit & ontwerp — Lexora Digital", desc: "Visuele identiteit, merkmiddelen, grafisch ontwerp en geselecteerde foto-, video-, audio- en stembewerking voor bedrijven." },
-    work: { title: "Werk — geselecteerde websiteprojecten | Lexora Digital", desc: "Websites ontworpen en gebouwd door Lexora Digital: een juridische non-profit, een Londens productiebureau en een visum- en relocatieservice." },
+    work: { title: "Werk — geselecteerde websiteprojecten | Lexora Digital", desc: "Websites ontworpen en gebouwd door Lexora Digital: een juridische non-profit, een Londens productiebureau en een Ierse huidkliniek." },
     journal: { title: "Journal — gidsen over AVG, DSA en AI Act | Lexora Digital", desc: "Heldere gidsen over de Europese regels voor bedrijfswebsites: AVG en cookies, de Digital Services Act en de EU AI Act." },
     about: { title: "Over ons — Lexora Digital", desc: "Een onafhankelijke digitale studio die webdesign, praktische kennis van Europese digitale regels, vertaling en creatief werk combineert." },
     contact: { title: "Contact — Lexora Digital", desc: "Vertel ons over uw project: website, design, AVG- en cookiecompliance of vertaling. Wij antwoorden in uw taal." },
@@ -86,7 +86,7 @@ export default {
     work: {
       label: "Geselecteerd werk",
       h2: "Echte projecten, met zorg gebouwd.",
-      p: "Drie websites die we hebben ontworpen en gebouwd — voor een juridisch initiatief, een productiebureau en een kleine dienstverlener. Elk is echt werk, geen template.",
+      p: "Drie websites die we hebben ontworpen en gebouwd — voor een juridisch initiatief, een productiebureau en een huidkliniek. Elk is echt werk, geen template.",
       all: "Al het werk", badge: "Echt project", count: "3 projecten · meer in voorbereiding", cta: "Bekijk de case",
       items: [
         { slug: "equalfaith-europe", img: "equalfaith", cat: "Juridisch & non-profit", title: "EqualFaith Europe",
@@ -95,9 +95,9 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Bureau & media", title: "Production Hub",
           p: "Een gedurfde, donkere website voor een Londens productiebureau: sterke koppen, filmische kleuren en tien diensten gepresenteerd als één team.",
           svc: ["Webdesign", "Art direction", "Responsive bouw"], alt: "Website van bureau Production Hub op desktop en mobiel" },
-        { slug: "visabridge", img: "visabridge", cat: "Kleinbedrijf & dienstverlening", title: "VisaBridge",
-          p: "Een heldere, vriendelijke website voor een visum- en relocatieservice: gewone taal, een proces in vijf stappen en één aanvraagformulier dat naar een aanbod met vaste prijs leidt.",
-          svc: ["Webdesign", "Conversiestructuur", "Responsive bouw"], alt: "Website van visum- en relocatieservice VisaBridge op desktop en mobiel" }
+        { slug: "skin-shed", img: "skin-shed", cat: "Beauty & huidverzorging", title: "Skin Shed by FMZ",
+          p: "Een rustige, elegante onepager voor een particuliere huidkliniek in het Ierse Kildare: behandelingen met prijzen, een kleine shop, pakketten en cadeaubonnen, alles te boeken via WhatsApp.",
+          svc: ["Webdesign", "Boeken via WhatsApp", "AVG & cookies"], alt: "Website van huidkliniek Skin Shed by FMZ op desktop en mobiel" }
       ]
     },
     trust: {
@@ -380,13 +380,13 @@ export default {
     },
 
     work: {
-      hero: { label: "Werk", h1: "Echte projecten, *met zorg gebouwd.*", lead: "Websites die we hebben ontworpen en gebouwd voor een juridische non-profit, een Londens productiebureau en een kleine dienstverlener — elk met een eigen toon, structuur en doelgroep." },
+      hero: { label: "Werk", h1: "Echte projecten, *met zorg gebouwd.*", lead: "Websites die we hebben ontworpen en gebouwd voor een juridische non-profit, een Londens productiebureau en een Ierse huidkliniek — elk met een eigen toon, structuur en doelgroep." },
       filter: "Filter op branche", all: "Alles", empty: "Nog geen projecten in deze categorie.",
       soon: { label: "In voorbereiding", items: ["Vakantieverblijven", "Zakelijke dienstverlening", "Creatieve & digitale projecten"], p: "Nieuwe projecten worden toegevoegd zodra ze klaar zijn." },
       band: { h2: "Een website zoals deze *voor uw bedrijf?*", lead: "Elk project begint bij uw bedrijf — met uw content, uw merk en uw talen." }
     },
 
-    caseUi: {
+    caseUi: { visit: "Bekijk de live website",
       overview: "Overzicht", goals: "Bedrijfsdoelen", approach: "Ontwerpaanpak", system: "Designsysteem", palette: "Kleurenpalet", type2: "Typografie",
       roles: { display: "Koppen", body: "Lopende tekst", both: "Koppen & lopende tekst", mono: "Labels & verwijzingen" },
       type: "Type", sector: "Branche", services: "Diensten", lang: "Taal",
@@ -411,12 +411,12 @@ export default {
         goals: ["Meteen op het eerste scherm een sterke indruk maken", "Tien diensten tonen zonder de bezoeker te overladen", "De mensen en de plek achter het bureau laten zien", "Duidelijk naar een projectaanvraag leiden"],
         approach: ["Een bijna zwart podium met accenten in rood, koningsblauw en goud verwijst naar de Britse wortels van het bureau zonder een vlag te worden. Zware Archivo-koppen voeren het woord; Inter houdt de details leesbaar.", "De pagina loopt als een showreel: een hero met studioportret, kerncijfers, een kleurrijk dienstenraster, redenen om voor het bureau te kiezen, het proces en een kort aanvraagformulier."]
       },
-      "visabridge": {
-        lead: "Een heldere, geruststellende website voor een visum-, immigratie- en relocatieservice — gebouwd om van een stressvolle vraag één eenvoudige aanvraag te maken.", lang: "Engels",
-        svc: ["Webdesign", "Conversiestructuur", "Responsive bouw"],
-        overview: "VisaBridge helpt mensen met visa, verblijf en verhuizen in Europa en Azië. Bezoekers komen met een stressvolle vraag, dus de site moest drie dingen snel beantwoorden: kunt u mij helpen, hoe werkt het en wat kost het?",
-        goals: ["De dienst in gewone taal uitleggen, zonder juridisch jargon", "Het proces in vijf duidelijke stappen tonen", "De prijsbelofte zichtbaar maken voordat iemand zich vastlegt", "Interesse omzetten in een aanvraag met één kort formulier"],
-        approach: ["Een palet van wit en zacht blauw met diepblauwe tekst voelt rustig en officieel zonder kil te zijn. Afgeronde kaarten, checklists en ruime witruimte maken lange content makkelijk scanbaar op een telefoon.", "De aanvraagknop blijft op elk scherm binnen bereik, een WhatsApp-snelkoppeling is altijd zichtbaar, en de juridische pagina's — privacy, cookies, voorwaarden en disclaimer — horen bij de bouw en zijn geen bijzaak."]
+      "skin-shed": {
+        lead: "Een rustige, elegante website voor een huidkliniek van één specialist in Sallins, Ierland, gemaakt om van een eerste blik een afspraak te maken.", lang: "Engels",
+        svc: ["Webdesign", "Boeken via WhatsApp", "AVG & cookies"],
+        overview: "Skin Shed by FMZ is een particuliere huidkliniek bij Naas in het Ierse graafschap Kildare, gerund door de eigenaresse zelf. Klanten kiezen net zo goed voor de persoon als voor de behandeling. De website moest dus haar zorg en ervaring laten zien, de gebruikelijke vragen beantwoorden en boeken eenvoudig maken.",
+        goals: ["Behandelingen en vanafprijzen duidelijk tonen", "Boeken met één tik via WhatsApp", "Pakketten, verzorgingsproducten en cadeaubonnen presenteren", "Gevonden worden voor huidbehandelingen in Kildare"],
+        approach: ["Diep petrol, zacht wit en een elegante schreefletter geven de pagina de rust van een behandelkamer. Een film van dichtbij opent de pagina, en veel witruimte houdt de lange inhoud ook op een telefoon goed leesbaar.", "Elke behandeling, elk product en elk pakket heeft een eigen WhatsApp-knop. Kaarten, weblettertypen en de reviewwidget laden pas na toestemming, en de privacypagina hoorde bij de bouw."]
       }
     },
 

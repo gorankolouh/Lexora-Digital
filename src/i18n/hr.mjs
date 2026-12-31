@@ -26,7 +26,7 @@ export default {
     check: { title: "Besplatna provjera GDPR-a i kolačića — Lexora Digital", desc: "GDPR, Cookies & Co.: besplatna provjera privole, praćenja i pravnih stranica Vaše web stranice. Ako pronađemo nedostatke, ispravljamo ih po cijeni od 99 €." },
     language: { title: "Pravni i poslovni prijevodi: engleski, njemački, nizozemski", desc: "Prijevod web stranica, poslovnih i pravnih tekstova između engleskog, njemačkog, nizozemskog, španjolskog i hrvatskog — precizno i prirodno." },
     creative: { title: "Kreativne usluge: identitet i grafički dizajn — Lexora Digital", desc: "Vizualni identitet, materijali brenda, grafički dizajn te odabrana obrada fotografija, videa, zvuka i glasa za tvrtke." },
-    work: { title: "Radovi — odabrani web projekti | Lexora Digital", desc: "Web stranice koje je dizajnirala i izradila Lexora Digital: pravna neprofitna inicijativa, londonska produkcijska agencija i servis za vize i preseljenje." },
+    work: { title: "Radovi — odabrani web projekti | Lexora Digital", desc: "Web stranice koje je dizajnirala i izradila Lexora Digital: pravna neprofitna inicijativa, londonska produkcijska agencija i irski studio za kožu." },
     journal: { title: "Journal — vodiči o GDPR-u, DSA-u i Aktu o UI | Lexora Digital", desc: "Razumljivi vodiči o europskim pravilima za poslovne web stranice: GDPR i kolačići, Akt o digitalnim uslugama i Akt EU-a o umjetnoj inteligenciji." },
     about: { title: "O nama — Lexora Digital", desc: "Neovisni digitalni studio koji spaja web dizajn, praktično znanje o europskim digitalnim pravilima, prevođenje i kreativni rad." },
     contact: { title: "Kontakt — Lexora Digital", desc: "Recite nam o svom projektu: web stranica, dizajn, usklađenost s GDPR-om i kolačićima ili prijevod. Odgovaramo na Vašem jeziku." },
@@ -86,7 +86,7 @@ export default {
     work: {
       label: "Odabrani radovi",
       h2: "Stvarni projekti, izrađeni s pažnjom.",
-      p: "Tri web stranice koje smo dizajnirali i izradili — za pravnu inicijativu, produkcijsku agenciju i malu uslužnu tvrtku. Svaka je stvaran rad, a ne predložak.",
+      p: "Tri web stranice koje smo dizajnirali i izradili — za pravnu inicijativu, produkcijsku agenciju i studio za kožu. Svaka je stvaran rad, a ne predložak.",
       all: "Svi radovi", badge: "Stvarni projekt", count: "3 projekta · još u pripremi", cta: "Pogledajte studiju slučaja",
       items: [
         { slug: "equalfaith-europe", img: "equalfaith", cat: "Pravo i neprofitni sektor", title: "EqualFaith Europe",
@@ -95,9 +95,9 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Agencija i mediji", title: "Production Hub",
           p: "Odvažna, tamna web stranica za londonsku produkcijsku agenciju: snažni naslovi, filmske boje i deset usluga predstavljenih kao jedan tim.",
           svc: ["Web dizajn", "Umjetničko vodstvo", "Responzivna izrada"], alt: "Web stranica agencije Production Hub na računalu i mobitelu" },
-        { slug: "visabridge", img: "visabridge", cat: "Mala tvrtka i usluge", title: "VisaBridge",
-          p: "Jasna, pristupačna web stranica za servis za vize i preseljenje: jednostavan jezik, proces u pet koraka i jedan obrazac za zahtjev koji vodi do ponude s fiksnom cijenom.",
-          svc: ["Web dizajn", "Struktura konverzije", "Responzivna izrada"], alt: "Web stranica servisa za vize i preseljenje VisaBridge na računalu i mobitelu" }
+        { slug: "skin-shed", img: "skin-shed", cat: "Ljepota i njega kože", title: "Skin Shed by FMZ",
+          p: "Mirna, elegantna web stranica na jednoj stranici za privatni studio za kožu u irskom Kildareu: tretmani s cijenama, mala trgovina, paketi i poklon-bonovi, a sve se rezervira putem WhatsAppa.",
+          svc: ["Web dizajn", "Rezervacije putem WhatsAppa", "GDPR i kolačići"], alt: "Web stranica studija za kožu Skin Shed by FMZ na računalu i mobitelu" }
       ]
     },
     trust: {
@@ -380,13 +380,13 @@ export default {
     },
 
     work: {
-      hero: { label: "Radovi", h1: "Stvarni projekti, *izrađeni s pažnjom.*", lead: "Web stranice koje smo dizajnirali i izradili za pravnu neprofitnu inicijativu, londonsku produkcijsku agenciju i malu uslužnu tvrtku — svaka s vlastitim tonom, strukturom i publikom." },
+      hero: { label: "Radovi", h1: "Stvarni projekti, *izrađeni s pažnjom.*", lead: "Web stranice koje smo dizajnirali i izradili za pravnu neprofitnu inicijativu, londonsku produkcijsku agenciju i irski studio za kožu — svaka s vlastitim tonom, strukturom i publikom." },
       filter: "Filtriraj po djelatnosti", all: "Svi", empty: "U ovoj kategoriji još nema projekata.",
       soon: { label: "U pripremi", items: ["Smještaj za odmor", "Stručne usluge", "Kreativni i digitalni projekti"], p: "Nove projekte dodajemo čim budu gotovi." },
       band: { h2: "Ovakva web stranica *za Vašu tvrtku?*", lead: "Svaki projekt polazi od Vaše tvrtke — s Vašim sadržajem, brendom i jezicima." }
     },
 
-    caseUi: {
+    caseUi: { visit: "Pogledaj stranicu uživo",
       overview: "Pregled", goals: "Poslovni ciljevi", approach: "Pristup dizajnu", system: "Sustav dizajna", palette: "Paleta boja", type2: "Tipografija",
       roles: { display: "Naslovi", body: "Tekst", both: "Naslovi i tekst", mono: "Oznake i reference" },
       type: "Vrsta", sector: "Djelatnost", services: "Usluge", lang: "Jezik",
@@ -411,12 +411,12 @@ export default {
         goals: ["Ostaviti snažan dojam već na prvom zaslonu", "Predstaviti deset usluga bez zatrpavanja posjetitelja", "Pokazati ljude i mjesto iza agencije", "Jasno voditi do upita za projekt"],
         approach: ["Gotovo crna pozornica s naglascima crvene, kraljevsko plave i zlatne upućuje na britanske korijene agencije, a da se ne pretvori u zastavu. Snažni naslovi u pismu Archivo vode riječ; Inter održava detalje čitljivima.", "Stranica teče poput showreela: uvodni dio s portretom iz studija, ključne brojke, šarena mreža usluga, razlozi za odabir agencije, proces i kratak obrazac za upit."]
       },
-      "visabridge": {
-        lead: "Jasna, umirujuća web stranica za servis za vize, imigraciju i preseljenje — izrađena da stresno pitanje pretvori u jedan jednostavan zahtjev.", lang: "Engleski",
-        svc: ["Web dizajn", "Struktura konverzije", "Responzivna izrada"],
-        overview: "VisaBridge pomaže ljudima s vizama, boravkom i preseljenjem u Europi i Aziji. Posjetitelji dolaze sa stresnim pitanjem, pa je stranica morala brzo odgovoriti na tri stvari: možete li mi pomoći, kako to funkcionira i koliko košta?",
-        goals: ["Objasniti uslugu jednostavnim jezikom, bez pravnog žargona", "Prikazati proces u pet jasnih koraka", "Učiniti obećanje o cijeni vidljivim prije bilo kakve obveze", "Pretvoriti interes u zahtjev jednim kratkim obrascem"],
-        approach: ["Paleta bijele i nježno plave s tamnoplavim tekstom djeluje mirno i službeno, a da nije hladna. Zaobljene kartice, kontrolni popisi i velikodušni razmaci čine dug sadržaj lako preglednim na mobitelu.", "Gumb za zahtjev ostaje nadohvat ruke na svakom zaslonu, prečac za WhatsApp uvijek je vidljiv, a pravne stranice — privatnost, kolačići, uvjeti i odricanje od odgovornosti — dio su izrade, a ne naknadna misao."]
+      "skin-shed": {
+        lead: "Mirna, elegantna web stranica za studio za kožu koji vodi sama vlasnica u Sallinsu u Irskoj, izrađena da prvi pogled pretvori u rezervaciju.", lang: "Engleski",
+        svc: ["Web dizajn", "Rezervacije putem WhatsAppa", "GDPR i kolačići"],
+        overview: "Skin Shed by FMZ privatni je studio za kožu blizu Naasa u irskoj grofoviji Kildare, a vodi ga vlasnica. Klijentice biraju osobu jednako kao i tretman, pa je stranica trebala pokazati njezinu brigu i iskustvo, odgovoriti na uobičajena pitanja i pojednostaviti rezervaciju.",
+        goals: ["Jasno prikazati tretmane i početne cijene", "Omogućiti rezervaciju jednim dodirom putem WhatsAppa", "Predstaviti pakete, proizvode za kućnu njegu i poklon-bonove", "Biti vidljiva u pretragama tretmana kože u Kildareu"],
+        approach: ["Duboka petrolej boja, meka bijela i elegantno serifno pismo daju stranici mir prostorije za tretmane. Stranicu otvara film snimljen izbliza, a puno praznog prostora olakšava čitanje na mobitelu.", "Svaki tretman, proizvod i paket ima vlastiti gumb za WhatsApp. Karte, web fontovi i widget s recenzijama učitavaju se tek uz pristanak posjetitelja, a stranica o privatnosti bila je dio izrade."]
       }
     },
 

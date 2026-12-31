@@ -26,7 +26,7 @@ export default {
     check: { title: "Kostenloser DSGVO- & Cookie-Check — Behebung ab 99 €", desc: "GDPR, Cookies & Co.: kostenloser Check von Einwilligung, Tracking und Rechtstexten Ihrer Website. Finden wir Mängel, beheben wir sie ab 99 €." },
     language: { title: "Fachübersetzungen Recht & Business: DE, EN, NL, ES, HR", desc: "Übersetzung von Websites, Geschäfts- und Rechtstexten zwischen Englisch, Deutsch, Niederländisch, Spanisch und Kroatisch — präzise und natürlich formuliert." },
     creative: { title: "Kreativleistungen: Identität & Grafikdesign — Lexora Digital", desc: "Visuelle Identität, Markenmaterialien, Grafikdesign sowie ausgewählte Foto-, Video-, Audio- und Sprachbearbeitung für Unternehmen." },
-    work: { title: "Arbeiten — Ausgewählte Website-Projekte | Lexora Digital", desc: "Websites, gestaltet und umgesetzt von Lexora Digital: eine juristische Non-Profit-Initiative, eine Londoner Produktionsagentur und ein Visa- und Relocation-Service." },
+    work: { title: "Arbeiten — Ausgewählte Website-Projekte | Lexora Digital", desc: "Websites, gestaltet und umgesetzt von Lexora Digital: eine juristische Non-Profit-Initiative, eine Londoner Produktionsagentur und ein irisches Hautstudio." },
     journal: { title: "Journal — Leitfäden zu DSGVO, DSA und AI Act | Lexora Digital", desc: "Verständliche Leitfäden zu den europäischen Regeln für Unternehmenswebsites: DSGVO und Cookies, Digital Services Act und EU AI Act." },
     about: { title: "Über uns — Lexora Digital", desc: "Ein unabhängiges Digitalstudio, das Webdesign, praktisches Wissen über europäisches Digitalrecht, Übersetzung und Gestaltung verbindet." },
     contact: { title: "Kontakt — Lexora Digital", desc: "Erzählen Sie uns von Ihrem Projekt: Website, Design, DSGVO- und Cookie-Compliance oder Übersetzung. Wir antworten in Ihrer Sprache." },
@@ -86,7 +86,7 @@ export default {
     work: {
       label: "Ausgewählte Arbeiten",
       h2: "Echte Projekte, mit Sorgfalt umgesetzt.",
-      p: "Drei Websites, die wir gestaltet und umgesetzt haben — für eine juristische Initiative, eine Produktionsagentur und ein kleines Dienstleistungsunternehmen. Jede ist echte Arbeit, keine Vorlage.",
+      p: "Drei Websites, die wir gestaltet und umgesetzt haben — für eine juristische Initiative, eine Produktionsagentur und ein Hautstudio. Jede ist echte Arbeit, keine Vorlage.",
       all: "Alle Arbeiten", badge: "Echtes Projekt", count: "3 Projekte · weitere in Vorbereitung", cta: "Fallstudie ansehen",
       items: [
         { slug: "equalfaith-europe", img: "equalfaith", cat: "Recht & Non-Profit", title: "EqualFaith Europe",
@@ -95,9 +95,9 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Agentur & Medien", title: "Production Hub",
           p: "Eine mutige, dunkle Website für eine Londoner Produktionsagentur: starke Überschriften, filmische Farben und zehn Leistungen, präsentiert als ein Team.",
           svc: ["Webdesign", "Art Direction", "Responsive Umsetzung"], alt: "Website der Agentur Production Hub auf Desktop und Smartphone" },
-        { slug: "visabridge", img: "visabridge", cat: "Kleinunternehmen & Dienstleistung", title: "VisaBridge",
-          p: "Eine klare, freundliche Website für einen Visa- und Relocation-Service: einfache Sprache, ein Ablauf in fünf Schritten und ein Anfrageformular, das zu einem Festpreisangebot führt.",
-          svc: ["Webdesign", "Conversion-Struktur", "Responsive Umsetzung"], alt: "Website des Visa- und Relocation-Service VisaBridge auf Desktop und Smartphone" }
+        { slug: "skin-shed", img: "skin-shed", cat: "Beauty & Hautpflege", title: "Skin Shed by FMZ",
+          p: "Eine ruhige, elegante One-Page-Website für ein privates Hautstudio im irischen Kildare: Behandlungen mit Preisen, kleiner Shop, Pakete und Gutscheine, alles über WhatsApp buchbar.",
+          svc: ["Webdesign", "WhatsApp-Buchung", "DSGVO & Cookies"], alt: "Website des Hautstudios Skin Shed by FMZ auf Desktop und Smartphone" }
       ]
     },
     trust: {
@@ -380,13 +380,13 @@ export default {
     },
 
     work: {
-      hero: { label: "Arbeiten", h1: "Echte Projekte, *mit Sorgfalt umgesetzt.*", lead: "Websites, die wir für eine juristische Non-Profit-Initiative, eine Londoner Produktionsagentur und ein kleines Dienstleistungsunternehmen gestaltet und umgesetzt haben — jede mit eigenem Ton, eigener Struktur und eigener Zielgruppe." },
+      hero: { label: "Arbeiten", h1: "Echte Projekte, *mit Sorgfalt umgesetzt.*", lead: "Websites, die wir für eine juristische Non-Profit-Initiative, eine Londoner Produktionsagentur und ein irisches Hautstudio gestaltet und umgesetzt haben — jede mit eigenem Ton, eigener Struktur und eigener Zielgruppe." },
       filter: "Nach Branche filtern", all: "Alle", empty: "In dieser Kategorie gibt es noch keine Projekte.",
       soon: { label: "In Vorbereitung", items: ["Ferienunterkünfte", "Freie Berufe & Dienstleister", "Kreativ- & Digitalprojekte"], p: "Neue Projekte kommen hinzu, sobald sie fertig sind." },
       band: { h2: "Eine Website wie diese *für Ihr Unternehmen?*", lead: "Jedes Projekt beginnt bei Ihrem Unternehmen — mit Ihren Inhalten, Ihrer Marke und Ihren Sprachen." }
     },
 
-    caseUi: {
+    caseUi: { visit: "Live-Website ansehen",
       overview: "Überblick", goals: "Unternehmensziele", approach: "Gestaltungsansatz", system: "Designsystem", palette: "Farbpalette", type2: "Typografie",
       roles: { display: "Überschriften", body: "Fließtext", both: "Überschriften & Fließtext", mono: "Labels & Verweise" },
       type: "Art", sector: "Branche", services: "Leistungen", lang: "Sprache",
@@ -411,12 +411,12 @@ export default {
         goals: ["Schon auf dem ersten Bildschirm einen starken Eindruck hinterlassen", "Zehn Leistungen zeigen, ohne zu überfordern", "Die Menschen und den Ort hinter der Agentur zeigen", "Klar zur Projektanfrage führen"],
         approach: ["Eine fast schwarze Bühne mit Akzenten in Rot, Königsblau und Gold verweist auf die britischen Wurzeln der Agentur, ohne zur Flagge zu werden. Kräftige Archivo-Überschriften führen das Wort; Inter hält die Details lesbar.", "Die Seite läuft ab wie ein Showreel: ein Hero mit Studioporträt, Kennzahlen, ein farbiges Leistungsraster, Gründe für die Agentur, der Ablauf und ein kurzes Anfrageformular."]
       },
-      "visabridge": {
-        lead: "Eine klare, beruhigende Website für einen Visa-, Einwanderungs- und Relocation-Service — gebaut, um aus einer belastenden Frage eine einfache Anfrage zu machen.", lang: "Englisch",
-        svc: ["Webdesign", "Conversion-Struktur", "Responsive Umsetzung"],
-        overview: "VisaBridge unterstützt Menschen bei Visa, Aufenthalt und Umzug in Europa und Asien. Besucherinnen und Besucher kommen mit einer belastenden Frage, deshalb musste die Website drei Dinge schnell beantworten: Können Sie mir helfen, wie läuft es ab und was kostet es?",
-        goals: ["Die Leistung in klarer Sprache erklären, ohne Juristendeutsch", "Den Ablauf in fünf klaren Schritten zeigen", "Das Preisversprechen sichtbar machen, bevor man sich festlegt", "Interesse mit einem kurzen Formular in eine Anfrage verwandeln"],
-        approach: ["Eine Palette aus Weiß und sanftem Blau mit tiefblauem Text wirkt ruhig und offiziell, ohne kühl zu sein. Abgerundete Karten, Checklisten und großzügige Abstände machen lange Inhalte auf dem Smartphone leicht erfassbar.", "Der Anfrage-Button bleibt auf jedem Bildschirm in Reichweite, eine WhatsApp-Verknüpfung ist immer sichtbar, und die Rechtsseiten — Datenschutz, Cookies, AGB und Haftungsausschluss — sind Teil der Umsetzung, kein Nachgedanke."]
+      "skin-shed": {
+        lead: "Eine ruhige, elegante Website für ein inhabergeführtes Hautstudio in Sallins, Irland, die aus dem ersten Blick eine Buchung macht.", lang: "Englisch",
+        svc: ["Webdesign", "WhatsApp-Buchung", "DSGVO & Cookies"],
+        overview: "Skin Shed by FMZ ist ein privates Hautstudio bei Naas in der irischen Grafschaft Kildare, geführt von der Inhaberin. Kundinnen wählen den Menschen ebenso wie die Behandlung. Die Website sollte deshalb Sorgfalt und Erfahrung zeigen, die üblichen Fragen beantworten und das Buchen einfach machen.",
+        goals: ["Behandlungen und Einstiegspreise klar zeigen", "Buchung mit einem Tippen über WhatsApp ermöglichen", "Pakete, Pflegeprodukte und Gutscheine vorstellen", "Für Hautbehandlungen in Kildare gefunden werden"],
+        approach: ["Tiefes Petrol, weiches Weiß und eine elegante Serifenschrift geben der Seite die Ruhe eines Behandlungsraums. Ein Film in Nahaufnahme eröffnet die Seite, und viel Weißraum macht die Inhalte auch auf dem Handy leicht lesbar.", "Jede Behandlung, jedes Produkt und jedes Paket hat einen eigenen WhatsApp-Button. Karten, Webschriften und das Bewertungs-Widget laden erst nach Zustimmung, und die Datenschutzseite war Teil der Umsetzung."]
       }
     },
 

@@ -27,7 +27,7 @@ export default {
     check: { title: "Free GDPR & Cookie Website Check — Fixes from €99", desc: "GDPR, Cookies & Co.: a free check of your website's consent, tracking and legal pages. If we find issues, we fix them from €99." },
     language: { title: "Legal & Business Translation: English, German, Dutch, Croatian", desc: "Business, legal and website translation between English, German, Dutch, Spanish and Croatian — with a focus on clear, natural language." },
     creative: { title: "Creative Services: Identity & Graphic Design — Lexora Digital", desc: "Visual identity, brand assets, graphic design and selected photo, video, audio and voice editing for businesses." },
-    work: { title: "Work — Selected Website Projects | Lexora Digital", desc: "Websites designed and built by Lexora Digital: a legal non-profit, a London production agency and a visa and relocation service." },
+    work: { title: "Work — Selected Website Projects | Lexora Digital", desc: "Websites designed and built by Lexora Digital: a legal non-profit, a London production agency and an Irish skin clinic." },
     journal: { title: "Journal — Guides to GDPR, the DSA and the AI Act | Lexora Digital", desc: "Plain-language guides to the European rules that shape business websites: GDPR and cookies, the Digital Services Act and the EU AI Act." },
     about: { title: "About — Lexora Digital", desc: "An independent digital studio combining web design, practical knowledge of European digital rules, translation and creative work." },
     contact: { title: "Contact — Lexora Digital", desc: "Tell us about your project: websites, design, GDPR and cookie compliance or translation. We reply in your language." },
@@ -87,7 +87,7 @@ export default {
     work: {
       label: "Selected work",
       h2: "Real projects, built with care.",
-      p: "Three websites we designed and built — for a legal initiative, a production agency and a small service business. Each one is real work, not a template.",
+      p: "Three websites we designed and built — for a legal initiative, a production agency and a skin clinic. Each one is real work, not a template.",
       all: "View all work", badge: "Real project", count: "3 projects · more in preparation", cta: "View case study",
       items: [
         { slug: "equalfaith-europe", img: "equalfaith", cat: "Legal & non-profit", title: "EqualFaith Europe",
@@ -96,9 +96,9 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Agency & media", title: "Production Hub",
           p: "A bold, dark website for a London production agency: strong headlines, cinematic colour and ten services presented as one team.",
           svc: ["Web design", "Art direction", "Responsive build"], alt: "Production Hub agency website on desktop and mobile" },
-        { slug: "visabridge", img: "visabridge", cat: "Small business & services", title: "VisaBridge",
-          p: "A clear, friendly website for a visa and relocation service: plain language, a five-step process and one request form that leads to a fixed-price offer.",
-          svc: ["Web design", "Conversion structure", "Responsive build"], alt: "VisaBridge visa and relocation website on desktop and mobile" }
+        { slug: "skin-shed", img: "skin-shed", cat: "Beauty & skin care", title: "Skin Shed by FMZ",
+          p: "A calm, elegant one-page website for a private skin clinic in County Kildare: treatments with prices, a small shop, packages and gift vouchers, all bookable on WhatsApp.",
+          svc: ["Web design", "WhatsApp booking", "GDPR & cookies"], alt: "Skin Shed by FMZ skin clinic website on desktop and mobile" }
       ]
     },
     trust: {
@@ -381,13 +381,13 @@ export default {
     },
 
     work: {
-      hero: { label: "Work", h1: "Real projects, *built with care.*", lead: "Websites we designed and built for a legal non-profit, a London production agency and a small service business — each with its own tone, structure and audience." },
+      hero: { label: "Work", h1: "Real projects, *built with care.*", lead: "Websites we designed and built for a legal non-profit, a London production agency and an Irish skin clinic — each with its own tone, structure and audience." },
       filter: "Filter by industry", all: "All", empty: "No projects in this category yet.",
       soon: { label: "In preparation", items: ["Holiday accommodation", "Professional services", "Creative & digital projects"], p: "New projects are added as they are completed." },
       band: { h2: "Want a website like this *for your business?*", lead: "Every project starts from your business — your content, your brand and your languages." }
     },
 
-    caseUi: {
+    caseUi: { visit: "Visit the live website",
       overview: "Overview", goals: "Business goals", approach: "Design approach", system: "Design system", palette: "Colour palette", type2: "Typography",
       roles: { display: "Headings", body: "Body text", both: "Headings & body", mono: "Labels & references" },
       type: "Type", sector: "Industry", services: "Services", lang: "Language",
@@ -412,12 +412,12 @@ export default {
         goals: ["Make a strong impression on the first screen", "Present ten services without overwhelming the visitor", "Show the people and the place behind the agency", "Lead clearly to a project enquiry"],
         approach: ["A near-black stage with red, royal blue and gold accents nods to the agency's British roots without turning into a flag. Heavy Archivo headlines do the talking; Inter keeps the details readable.", "The page moves like a showreel: a hero with a studio portrait, key figures, a colourful service grid, reasons to choose the agency, the process and a short enquiry form."]
       },
-      "visabridge": {
-        lead: "A clear, reassuring website for a visa, immigration and relocation service — built to turn a stressful question into one simple request.", lang: "English",
-        svc: ["Web design", "Conversion structure", "Responsive build"],
-        overview: "VisaBridge helps people with visas, residency and relocation across Europe and Asia. Visitors arrive with a stressful question, so the site had to answer three things quickly: can you help me, how does it work, and what will it cost.",
-        goals: ["Explain the service in plain language, without legal jargon", "Show the process in five clear steps", "Make the price promise visible before any commitment", "Turn interest into a request with one short form"],
-        approach: ["A white and soft-blue palette with deep navy text feels calm and official without being cold. Rounded cards, checklists and generous spacing make long content easy to scan on a phone.", "The request button stays within reach on every screen, a WhatsApp shortcut is always visible, and the legal pages — privacy, cookies, terms and disclaimer — are part of the build, not an afterthought."]
+      "skin-shed": {
+        lead: "A calm, elegant website for a one-woman skin clinic in Sallins, Ireland, built to turn a first look into a booking.", lang: "English",
+        svc: ["Web design", "WhatsApp booking", "GDPR & cookies"],
+        overview: "Skin Shed by FMZ is a private skin clinic near Naas in County Kildare, run by its owner. Clients choose a person as much as a treatment, so the website had to show her care and experience, answer the usual questions and make booking simple.",
+        goals: ["Show treatments and starting prices clearly", "Make booking possible with one tap on WhatsApp", "Present packages, home care products and gift vouchers", "Be found for skin treatments in Kildare"],
+        approach: ["Deep teal, soft white and an elegant serif give the page the calm of a treatment room. A close-up film opens the page, and generous spacing keeps the long content easy to read on a phone.", "Every treatment, product and package has its own WhatsApp button. Maps, web fonts and the review widget load only after the visitor agrees, and the privacy page was part of the build."]
       }
     },
 

@@ -59,7 +59,7 @@ export default function home(t) {
 </section>`;
 
   // client work first
-  const order = ["production-hub", "visabridge", "equalfaith-europe"], items = order.map((k) => h.work.items.find((x) => x.slug === k)).filter(Boolean);
+  const order = ["production-hub", "skin-shed", "equalfaith-europe"], items = order.map((k) => h.work.items.find((x) => x.slug === k)).filter(Boolean);
   const work = `<section class="section x-sec x-pw" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="head"><h2 class="h2" id="work-h">${fmt(h.work.h2)}</h2><p class="lead">${esc(h.work.p)}</p></div>

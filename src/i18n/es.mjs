@@ -26,7 +26,7 @@ export default {
     check: { title: "Revisión RGPD y cookies gratuita, corrección desde 99 €", desc: "GDPR, Cookies & Co.: revisión gratuita del consentimiento, el seguimiento y los textos legales de su web. Si encontramos problemas, los corregimos desde 99 €." },
     language: { title: "Traducción jurídica y empresarial: inglés, alemán, neerlandés", desc: "Traducción de webs, documentos empresariales y textos jurídicos entre inglés, alemán, neerlandés, español y croata — precisa y natural." },
     creative: { title: "Servicios creativos: identidad y diseño gráfico — Lexora Digital", desc: "Identidad visual, materiales de marca, diseño gráfico y edición seleccionada de foto, vídeo, audio y voz para empresas." },
-    work: { title: "Proyectos — webs seleccionadas | Lexora Digital", desc: "Webs diseñadas y desarrolladas por Lexora Digital: una organización jurídica sin ánimo de lucro, una agencia de producción de Londres y un servicio de visados y reubicación." },
+    work: { title: "Proyectos — webs seleccionadas | Lexora Digital", desc: "Webs diseñadas y desarrolladas por Lexora Digital: una organización jurídica sin ánimo de lucro, una agencia de producción de Londres y una clínica de la piel irlandesa." },
     journal: { title: "Journal — guías sobre RGPD, DSA y Ley de IA | Lexora Digital", desc: "Guías claras sobre las normas europeas que afectan a las webs de empresa: RGPD y cookies, la Ley de Servicios Digitales y la Ley de IA de la UE." },
     about: { title: "Sobre nosotros — Lexora Digital", desc: "Un estudio digital independiente que combina diseño web, conocimiento práctico de las normas digitales europeas, traducción y trabajo creativo." },
     contact: { title: "Contacto — Lexora Digital", desc: "Cuéntenos su proyecto: web, diseño, cumplimiento del RGPD y de cookies o traducción. Respondemos en su idioma." },
@@ -86,7 +86,7 @@ export default {
     work: {
       label: "Proyectos seleccionados",
       h2: "Proyectos reales, hechos con cuidado.",
-      p: "Tres webs que hemos diseñado y desarrollado — para una iniciativa jurídica, una agencia de producción y una pequeña empresa de servicios. Cada una es trabajo real, no una plantilla.",
+      p: "Tres webs que hemos diseñado y desarrollado — para una iniciativa jurídica, una agencia de producción y una clínica de la piel. Cada una es trabajo real, no una plantilla.",
       all: "Ver todos los proyectos", badge: "Proyecto real", count: "3 proyectos · más en preparación", cta: "Ver caso",
       items: [
         { slug: "equalfaith-europe", img: "equalfaith", cat: "Jurídico y sin ánimo de lucro", title: "EqualFaith Europe",
@@ -95,9 +95,9 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Agencia y medios", title: "Production Hub",
           p: "Una web oscura y con carácter para una agencia de producción de Londres: titulares potentes, color cinematográfico y diez servicios presentados como un solo equipo.",
           svc: ["Diseño web", "Dirección de arte", "Desarrollo adaptable"], alt: "Web de la agencia Production Hub en escritorio y móvil" },
-        { slug: "visabridge", img: "visabridge", cat: "Pequeña empresa y servicios", title: "VisaBridge",
-          p: "Una web clara y cercana para un servicio de visados y reubicación: lenguaje sencillo, un proceso en cinco pasos y un único formulario de solicitud que lleva a una oferta a precio fijo.",
-          svc: ["Diseño web", "Estructura de conversión", "Desarrollo adaptable"], alt: "Web del servicio de visados y reubicación VisaBridge en escritorio y móvil" }
+        { slug: "skin-shed", img: "skin-shed", cat: "Belleza y cuidado de la piel", title: "Skin Shed by FMZ",
+          p: "Una web de una página, serena y elegante, para una clínica privada de la piel en Kildare, Irlanda: tratamientos con precios, pequeña tienda, paquetes y vales regalo, todo reservable por WhatsApp.",
+          svc: ["Diseño web", "Reservas por WhatsApp", "RGPD y cookies"], alt: "Web de la clínica de la piel Skin Shed by FMZ en escritorio y móvil" }
       ]
     },
     trust: {
@@ -380,13 +380,13 @@ export default {
     },
 
     work: {
-      hero: { label: "Proyectos", h1: "Proyectos reales, *hechos con cuidado.*", lead: "Webs que hemos diseñado y desarrollado para una organización jurídica sin ánimo de lucro, una agencia de producción de Londres y una pequeña empresa de servicios — cada una con su propio tono, estructura y público." },
+      hero: { label: "Proyectos", h1: "Proyectos reales, *hechos con cuidado.*", lead: "Webs que hemos diseñado y desarrollado para una organización jurídica sin ánimo de lucro, una agencia de producción de Londres y una clínica de la piel irlandesa — cada una con su propio tono, estructura y público." },
       filter: "Filtrar por sector", all: "Todos", empty: "Todavía no hay proyectos en esta categoría.",
       soon: { label: "En preparación", items: ["Alojamientos vacacionales", "Servicios profesionales", "Proyectos creativos y digitales"], p: "Añadiremos nuevos proyectos a medida que los terminemos." },
       band: { h2: "¿Una web como esta *para su empresa?*", lead: "Cada proyecto parte de su empresa — con su contenido, su marca y sus idiomas." }
     },
 
-    caseUi: {
+    caseUi: { visit: "Ver la web en directo",
       overview: "Resumen", goals: "Objetivos de negocio", approach: "Enfoque de diseño", system: "Sistema de diseño", palette: "Paleta de colores", type2: "Tipografía",
       roles: { display: "Títulos", body: "Texto", both: "Títulos y texto", mono: "Etiquetas y referencias" },
       type: "Tipo", sector: "Sector", services: "Servicios", lang: "Idioma",
@@ -411,12 +411,12 @@ export default {
         goals: ["Causar una impresión fuerte desde la primera pantalla", "Presentar diez servicios sin abrumar al visitante", "Mostrar a las personas y el lugar que hay detrás de la agencia", "Conducir con claridad a la solicitud de un proyecto"],
         approach: ["Un escenario casi negro con acentos en rojo, azul real y dorado alude a las raíces británicas de la agencia sin convertirse en una bandera. Los titulares en Archivo de gran peso llevan la voz; Inter mantiene legibles los detalles.", "La página avanza como un showreel: una cabecera con un retrato en el estudio, cifras clave, una cuadrícula de servicios llena de color, razones para elegir la agencia, el proceso y un breve formulario de contacto."]
       },
-      "visabridge": {
-        lead: "Una web clara y tranquilizadora para un servicio de visados, inmigración y reubicación — pensada para convertir una pregunta estresante en una solicitud sencilla.", lang: "Inglés",
-        svc: ["Diseño web", "Estructura de conversión", "Desarrollo adaptable"],
-        overview: "VisaBridge ayuda a las personas con visados, residencia y reubicación en Europa y Asia. Los visitantes llegan con una pregunta estresante, así que la web debía responder rápido a tres cosas: ¿pueden ayudarme?, ¿cómo funciona? y ¿cuánto cuesta?",
-        goals: ["Explicar el servicio en un lenguaje claro, sin jerga jurídica", "Mostrar el proceso en cinco pasos claros", "Hacer visible la promesa de precio antes de cualquier compromiso", "Convertir el interés en una solicitud con un formulario breve"],
-        approach: ["Una paleta de blanco y azul suave con texto en azul marino resulta tranquila y oficial sin ser fría. Las tarjetas redondeadas, las listas de comprobación y los espacios generosos hacen que el contenido largo sea fácil de recorrer en el móvil.", "El botón de solicitud queda al alcance en todas las pantallas, un acceso directo a WhatsApp está siempre visible y las páginas legales — privacidad, cookies, condiciones y aviso legal — forman parte del desarrollo, no son un añadido de última hora."]
+      "skin-shed": {
+        lead: "Una web serena y elegante para una clínica de la piel atendida por su dueña en Sallins, Irlanda, creada para convertir la primera visita en una reserva.", lang: "Inglés",
+        svc: ["Diseño web", "Reservas por WhatsApp", "RGPD y cookies"],
+        overview: "Skin Shed by FMZ es una clínica privada de la piel cerca de Naas, en el condado irlandés de Kildare, atendida por su propietaria. Las clientas eligen a la persona tanto como el tratamiento, así que la web debía mostrar su cuidado y experiencia, responder a las preguntas habituales y hacer fácil la reserva.",
+        goals: ["Mostrar con claridad los tratamientos y los precios desde", "Permitir reservar con un toque por WhatsApp", "Presentar paquetes, productos de cuidado en casa y vales regalo", "Aparecer en las búsquedas de tratamientos de la piel en Kildare"],
+        approach: ["El verde azulado profundo, el blanco suave y una serifa elegante dan a la página la calma de una sala de tratamiento. Un vídeo en primer plano abre la página y los espacios amplios facilitan la lectura en el móvil.", "Cada tratamiento, producto y paquete tiene su propio botón de WhatsApp. Los mapas, las fuentes web y el widget de reseñas se cargan solo con el consentimiento del visitante, y la página de privacidad formó parte del proyecto."]
       }
     },
 

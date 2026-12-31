@@ -192,7 +192,7 @@ export function caseStudy(t, slug) {
   const data = CASES[slug];
   return [
     pageHero({ label: `${w.badge} · ${x.cat}`, h1: x.title, lead: c.lead, crumbs: [[path(t, "home"), t.ui.home], [path(t, "work"), t.nav.work], [null, x.title]],
-      actions: [{ href: `${path(t, "contact")}?service=web`, label: cs.cta, primary: true }] }),
+      actions: [{ href: `${path(t, "contact")}?service=web`, label: cs.cta, primary: true }, ...(data.url ? [{ href: data.url, label: cs.visit }] : [])] }),
     `<section class="section rule cs" aria-label="${esc(cs.overview)}"><div class="wrap">
       <div class="media cs-hero reveal"><img src="/assets/img/work/${x.img}-feat-1600.webp" srcset="/assets/img/work/${x.img}-feat-900.webp 900w, /assets/img/work/${x.img}-feat-1600.webp 1600w" sizes="(max-width:1320px) 100vw, 1220px" width="1600" height="1000" alt="${esc(x.alt)}" decoding="async"></div>
       <dl class="cs-facts reveal">
@@ -227,7 +227,7 @@ export function caseStudy(t, slug) {
 export const CASES = {
   "equalfaith-europe": { palette: ["#F3F4EF", "#161B2E", "#C9A15C", "#8B3A3A", "#6B6D74"], fonts: [["Libre Caslon Text", "display"], ["IBM Plex Sans", "body"], ["IBM Plex Mono", "mono"]], pageH: 2534 },
   "production-hub": { palette: ["#0A0A0B", "#131316", "#C8102E", "#1C3FAE", "#C9A24A"], fonts: [["Archivo", "display"], ["Inter", "body"]], pageH: 2600 },
-  "visabridge": { palette: ["#0B2A55", "#0B5CAD", "#0384A3", "#F2F6FB", "#E3E9F3"], fonts: [["System UI", "both"]], pageH: 2600 }
+  "skin-shed": { url: "https://www.skinshedbyfmz.com/", palette: ["#025053", "#10262A", "#8FBDB9", "#F2F7F6", "#F2B33D"], fonts: [["Cormorant Garamond", "display"], ["Inter", "body"], ["Cinzel", "mono"]], pageH: 2435 }
 };
 
 /* ---------------- Journal ---------------- */
