@@ -85,6 +85,10 @@ export const DEFAULT_LANG = "en";
 
 // Service pages, in menu order
 export const SERVICES = ["web", "compliance", "check", "language", "creative"];
+// Newer pages (texts in src/i18n/ventures.mjs). While DRAFTS lists a page, search engines are asked not to list it.
+export const VENTURES = ["apps", "company", "agora"];
+export const AGORA_URL = "https://verumagora.eu";
+export const DRAFTS = ["apps", "company", "agora"];
 
 // ---------------------------------------------------------------------------
 // FORMS — paste your Formspree form IDs here (formspree.io → New form → ID like "xyzabcd").
@@ -93,7 +97,8 @@ export const SERVICES = ["web", "compliance", "check", "language", "creative"];
 // ---------------------------------------------------------------------------
 export const FORMS = {
   contact: "mzedwzrr",   // general contact & project enquiries
-  check: "xgaoqval"    // GDPR, Cookies & Co. website check
+  check: "xgaoqval",   // GDPR, Cookies & Co. website check
+  company: "mzedwzrr"  // company formation: same inbox as contact for now, with its own subject line; a separate Formspree ID can go here
 };
 
 // ---------------------------------------------------------------------------

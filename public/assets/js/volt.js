@@ -208,6 +208,22 @@
     });
   })();
 
+  /* ---- countries: a bolt from the globe (phones: from the circle into its facts) ---- */
+  (function () {
+    var m = $("[data-countries]"); if (!m || calm) return;
+    m.addEventListener("lx-pick", function (e) {
+      var b = $("img", e.target), g = $(".ct-globe", m), i = $("#ct-info", m).getBoundingClientRect(), q = mid(b);
+      if (g.offsetWidth) { var c = mid(g); strike(c[0], c[1], q[0], q[1], { life: 460, w: 2.8, br: 4, hit: 26 }); strike(q[0], q[1], i.left + 40, i.top + 40, { life: 420, w: 2, hit: 14 }); }
+      else strike(q[0], q[1] + 30, i.left + i.width * 0.5, i.top + 34, { life: 420, w: 2.6, br: 4, hit: 22 });
+    });
+  })();
+
+  /* ---- Verum Agora: each step strikes the new sign in the example ---- */
+  (function () {
+    var m = $("[data-demo]"); if (!m || calm) return;
+    m.addEventListener("lx-step", function (e) { var s = $(".s" + e.detail, m), i = $("i", e.target); if (!s) return; setTimeout(function () { var a = mid(i), r = s.getBoundingClientRect(); strike(a[0], a[1], r.left + 26, r.top + 14, { life: 420, w: 2.4, br: 3, hit: 20 }); }, 60); });
+  })();
+
   if (!home) return;
 
   /* ---- header film: the end repeats the beginning, so a second copy fades in on identical pictures ---- */

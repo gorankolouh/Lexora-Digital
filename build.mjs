@@ -3,7 +3,7 @@
 import { promises as fs } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE_URL, LANGS, DEFAULT_LANG, SERVICES } from "./src/config.mjs";
+import { SITE_URL, LANGS, DEFAULT_LANG, SERVICES, VENTURES, DRAFTS } from "./src/config.mjs";
 import { page, globeCanvas } from "./src/layout.mjs";
 import { esc, fmt, path, abs, icon } from "./src/lib.mjs";
 import home from "./src/pages/home.mjs";
@@ -15,6 +15,9 @@ import { kitPage, kitLd, kitText, kitHref, kitLangs, KIT_KEYS } from "./src/page
 import { BOOKS, bookPage } from "./src/pages/book.mjs";
 import { packages } from "./src/pages/packages.mjs";
 import PACKAGES from "./src/i18n/packages.mjs";
+import AGORA_TEXT from "./src/i18n/agora.mjs";
+import { venture, company, agora } from "./src/pages/ventures.mjs";
+import VENTURE_TEXT from "./src/i18n/ventures.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, "dist");
@@ -24,6 +27,7 @@ const PAGES = {
   home: { r: home },
   web: { r: P.web }, compliance: { r: P.compliance }, check: { r: P.check }, language: { r: P.language }, creative: { r: P.creative },
   packages: { r: packages },
+  ...Object.fromEntries(VENTURES.map((k) => [k, { r: k === "company" ? company : k === "agora" ? agora : venture(k) }])),
   work: { r: P.work }, shop: { r: P.shop, ld: P.shopLd }, journal: { r: P.journal }, about: { r: P.about }, contact: { r: P.contact },
   privacy: { r: (t) => P.legal(t, "privacy") }, cookies: { r: (t) => P.legal(t, "cookies") },
   imprint: { r: (t) => P.legal(t, "imprint") }, accessibility: { r: (t) => P.legal(t, "accessibility") },
@@ -31,7 +35,7 @@ const PAGES = {
   // its canonical points to the Templates page, so Google ranks one page for the kits instead of splitting between two
   kits: { r: landing, ld: landingLd, og: { src: "/assets/img/og-kits.jpg", w: 1200, h: 630 }, canonical: "shop" }
 };
-const NOINDEX = new Set([]);
+const NOINDEX = new Set(DRAFTS);
 
 // Structured data: breadcrumbs on every inner page, and a Service description on each service page
 const crumbLd = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -63,6 +67,8 @@ async function loadDicts() {
   for (const code in all) { all[code].pages.kits = LANDING[code]; all[code].meta.kits = LANDING[code].meta; all[code].slugs.kits = "eu-compliance-kits/"; }
   // packages & prices: texts, prices and address per language in src/i18n/packages.mjs
   for (const code in all) { const k = PACKAGES[code]; all[code].pages.packages = k; all[code].meta.packages = k.meta; all[code].slugs.packages = k.slug; all[code].nav.packages = k.nav; }
+  for (const code in all) for (const key of VENTURES) { const k = key === "agora" ? AGORA_TEXT[code] : VENTURE_TEXT[code][key], a = all[code]; a.ui.prep = VENTURE_TEXT[code].status; a.pages[key] = k; a.meta[key] = { title: k.title, desc: k.desc }; a.slugs[key] = k.slug; a.nav[key] = k.nav;
+    const s = a.form.contact.services; if (k.opt) s.splice(s.length - 1, 0, [key, k.opt]); }
   return all;
 }
 async function write(rel, html) {
@@ -92,7 +98,7 @@ async function build() {
       if (!m) throw new Error(`Missing meta.${key} for ${l.code}`);
       const html = page({ t, key, title: m.title, desc: m.desc, body: def.r(t), globe: !!def.globe, noindex: NOINDEX.has(key), ld: pageLd(t, key, def), og: def.og, canonical: def.canonical ? path(t, def.canonical) : null });
       await write(join(path(t, key), "index.html"), html);
-      if (l.code === DEFAULT_LANG && !def.canonical) urls.push({ alt: (c) => path(all[c], key) });
+      if (l.code === DEFAULT_LANG && !def.canonical && !NOINDEX.has(key)) urls.push({ alt: (c) => path(all[c], key) });
     }
     // journal articles share their slug across languages; an article may exist in only some languages
     // (hreflang + sitemap list only those; the language switcher falls back to that language's journal)

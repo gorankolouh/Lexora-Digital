@@ -1,4 +1,4 @@
-import { LANGS, SITE_URL, BRAND, TAGLINE, SERVICES, FORMS, EARTH, GLOBE_FILM, ORG_PROFILES, FOUNDER, DEFAULT_LANG, CONTACT, SHOP_URL } from "./config.mjs";
+import { LANGS, SITE_URL, BRAND, TAGLINE, SERVICES, VENTURES, FORMS, EARTH, GLOBE_FILM, ORG_PROFILES, FOUNDER, DEFAULT_LANG, CONTACT, SHOP_URL } from "./config.mjs";
 import { esc, fmt, path, abs, LOGO, icon, readyLangs } from "./lib.mjs";
 
 const V = Date.now().toString(36); // cache-busting for assets
@@ -14,12 +14,13 @@ function langLinks(t, alt) {
 
 function header(t, key, alt) {
   const n = t.nav;
-  const svc = SERVICES.map((k) =>
+  const svc = [...SERVICES, ...VENTURES].map((k) =>
     `<a href="${path(t, k)}"${k === key ? ' aria-current="page"' : ""}><span class="g" aria-hidden="true">${esc(n[k][2])}</span><b>${esc(n[k][0])}</b><span>${esc(n[k][1])}</span></a>`).join("");
   const links = langLinks(t, alt);
   const cur = (k) => (k === key || (k === "work" && String(key).startsWith("case:")) ? ' aria-current="page"' : "");
-  const svcActive = SERVICES.includes(key) ? " is-active" : "";
-  const mItems = [["work", n.work, ""], ...SERVICES.map((k) => [k, n[k][0], n[k][2]]), ...(t.pages.packages ? [["packages", t.pages.packages.navShort, "€"]] : []), ["shop", n.shop, ""], ["journal", n.journal, ""], ["about", n.about, ""], ["contact", n.contact, ""]];
+  const svcActive = [...SERVICES, ...VENTURES].includes(key) ? " is-active" : "";
+  // full lines first, then the short ones two by two (4th value = half line)
+  const mItems = [...[...SERVICES, ...VENTURES].map((k) => [k, n[k][0], n[k][2]]), ...(t.pages.packages ? [["packages", t.pages.packages.navShort, "€"]] : []), ["work", n.work, "", 1], ["shop", n.shop, "", 1], ["journal", n.journal, "", 1], ["about", n.about, "", 1], ["contact", n.contact, "", 1], ["home", t.ui.home, "", 1]];
   return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
 <header class="hdr">
   <div class="wrap">
@@ -47,7 +48,7 @@ function header(t, key, alt) {
   </div>
 </header>
 <div class="mnav" id="mnav" aria-hidden="true">
-  <ul>${mItems.map(([k, label, g], i) => `<li style="--i:${i}"><a href="${path(t, k)}">${esc(label)}<small>${esc(g)}</small></a></li>`).join("")}</ul><canvas class="waves" aria-hidden="true"></canvas>
+  <ul>${mItems.map(([k, label, g, half], i) => `<li${half ? ' class="half"' : ""} style="--i:${i}"><a href="${path(t, k)}">${esc(label)}<small>${esc(g)}</small></a></li>`).join("")}</ul><canvas class="waves" aria-hidden="true"></canvas>
   <div class="mfoot" style="--i:${mItems.length}">
     <a class="btn btn-lime" href="${path(t, "contact")}">${esc(t.ui.startProject)}<span class="arr">${icon("arrow", 14, 2)}</span></a>
   </div>
@@ -70,9 +71,10 @@ function footer(t, alt) {
       <li><a href="${path(t, "work")}">${esc(n.work)}</a></li>
       <li><a href="${path(t, "shop")}">${esc(n.shop)}</a></li>
       <li><a href="${path(t, "journal")}">${esc(n.journal)}</a></li>
+      <li><a href="${path(t, "agora")}">${esc(n.agora[0])}</a></li>
       <li><a href="${path(t, "about")}">${esc(n.about)}</a></li>
       <li><a href="${path(t, "contact")}">${esc(n.contact)}</a></li></ul></div>
-    <div><h4>${esc(f.services)}</h4><ul>${SERVICES.map((k) => `<li><a href="${path(t, k)}">${esc(n[k][0])}</a></li>`).join("")}${t.pages.packages ? `<li><a href="${path(t, "packages")}">${esc(t.pages.packages.nav)}</a></li>` : ""}</ul></div>
+    <div><h4>${esc(f.services)}</h4><ul>${[...SERVICES, "apps", "company"].map((k) => `<li><a href="${path(t, k)}">${esc(n[k][0])}</a></li>`).join("")}${t.pages.packages ? `<li><a href="${path(t, "packages")}">${esc(t.pages.packages.nav)}</a></li>` : ""}</ul></div>
     <div><h4>${esc(f.legal)}</h4><ul>
       <li><a href="${path(t, "privacy")}">${esc(f.privacy)}</a></li>
       <li><a href="${path(t, "cookies")}">${esc(f.cookies)}</a></li>

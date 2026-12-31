@@ -194,6 +194,43 @@
   });
 
 
+  // company formation: a country button opens its facts (phones: right under its row) and fills in the form
+  var cmap = document.querySelector("[data-countries]");
+  if (cmap) {
+    var cts = [].slice.call(cmap.querySelectorAll(".ct")), info = document.getElementById("ct-info"), ring = cmap.querySelector(".ct-ring"), csel = document.getElementById("company-country"), narrow = window.matchMedia("(max-width:1000px)");
+    var subj = document.querySelector("form[data-form=company] [name=_subject]"), sub0 = subj && subj.value;
+    var subject = function () { if (subj) subj.value = csel.value ? sub0 + ": " + csel.options[csel.selectedIndex].text : sub0; };
+    var place = function () {
+      var on = cmap.querySelector('.ct[aria-pressed="true"]'); if (!on) return;
+      if (!narrow.matches) { if (info.parentNode !== cmap) cmap.appendChild(info); return; }
+      if (info.parentNode === ring) ring.removeChild(info);
+      var i = cts.indexOf(on), last = on; while (cts[i + 1] && Math.abs(cts[i + 1].offsetTop - on.offsetTop) < 8) last = cts[++i];
+      ring.insertBefore(info, last.nextSibling);
+    };
+    var pick = function (c) {
+      cts.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-c") === c)); });
+      Array.prototype.forEach.call(info.querySelectorAll(".ci"), function (x) { x.hidden = x.getAttribute("data-c") !== c; });
+      place();
+    };
+    cts.forEach(function (b) { b.addEventListener("click", function () { var y = b.getBoundingClientRect().top; pick(b.getAttribute("data-c")); window.scrollBy({ top: b.getBoundingClientRect().top - y, behavior: "instant" }); b.dispatchEvent(new CustomEvent("lx-pick", { bubbles: true })); }); });
+    info.addEventListener("click", function (e) { if (!e.target.closest("a[href='#ask']")) return; csel.value = e.target.closest(".ci").getAttribute("data-c"); subject(); });
+    csel.addEventListener("change", subject); window.addEventListener("resize", place);
+    var want = params.get("country"); if (want && cts.some(function (b) { return b.getAttribute("data-c") === want; })) { pick(want); csel.value = want; subject(); } else place();
+  }
+
+  // Verum Agora: the example of a false claim, step by step, and the install steps per device
+  var demo = document.querySelector("[data-demo]");
+  if (demo) {
+    var dbs = [].slice.call(demo.querySelectorAll("[data-n]")), go = function (n) { demo.setAttribute("data-s", n); dbs.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-n") === n)); }); demo.querySelector(".ag-cap").textContent = dbs[n - 1].querySelector("small").textContent; };
+    dbs.forEach(function (b) { b.addEventListener("click", function () { var old = +demo.getAttribute("data-s"), n = +b.getAttribute("data-n"); go(n); if (n > old) b.dispatchEvent(new CustomEvent("lx-step", { bubbles: true, detail: n })); }); });
+  }
+  var tabsBox = document.querySelector("[data-tabs]");
+  if (tabsBox) {
+    var show = function (k) { Array.prototype.forEach.call(tabsBox.querySelectorAll("[data-k]"), function (x) { var on = x.getAttribute("data-k") === k; if (x.tagName === "BUTTON") x.setAttribute("aria-pressed", String(on)); else x.hidden = !on; }); };
+    tabsBox.addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (b) show(b.getAttribute("data-k")); });
+    show(/iPhone|iPad/.test(navigator.userAgent) ? "ios" : /Android/.test(navigator.userAgent) || window.matchMedia("(max-width:760px)").matches ? "android" : "pc");
+  }
+
   // planet: respect reduced motion for SMIL orbits and video
   if (RM) {
     Array.prototype.forEach.call(document.querySelectorAll(".pl-orbits"), function (svg) { if (svg.pauseAnimations) svg.pauseAnimations(); });
