@@ -96,7 +96,7 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Agency & media", title: "Production Hub",
           p: "A bold, dark website for a London production agency: strong headlines, cinematic colour and ten services presented as one team.",
           svc: ["Web design", "Art direction", "Responsive build"], alt: "Production Hub agency website on desktop and mobile" },
-        { slug: "skin-shed", img: "skin-shed", cat: "Beauty & skin care", title: "Skin Shed by FMZ",
+        { slug: "skin-shed", img: "skin-shed-v2", cat: "Beauty & skin care", title: "Skin Shed by FMZ",
           p: "A calm, elegant one-page website for a private skin clinic in County Kildare: treatments with prices, a small shop, packages and gift vouchers, all bookable on WhatsApp.",
           svc: ["Web design", "WhatsApp booking", "GDPR & cookies"], alt: "Skin Shed by FMZ skin clinic website on desktop and mobile" }
       ]

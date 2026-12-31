@@ -95,7 +95,7 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Agencija i mediji", title: "Production Hub",
           p: "Odvažna, tamna web stranica za londonsku produkcijsku agenciju: snažni naslovi, filmske boje i deset usluga predstavljenih kao jedan tim.",
           svc: ["Web dizajn", "Umjetničko vodstvo", "Responzivna izrada"], alt: "Web stranica agencije Production Hub na računalu i mobitelu" },
-        { slug: "skin-shed", img: "skin-shed", cat: "Ljepota i njega kože", title: "Skin Shed by FMZ",
+        { slug: "skin-shed", img: "skin-shed-v2", cat: "Ljepota i njega kože", title: "Skin Shed by FMZ",
           p: "Mirna, elegantna web stranica na jednoj stranici za privatni studio za kožu u irskom Kildareu: tretmani s cijenama, mala trgovina, paketi i poklon-bonovi, a sve se rezervira putem WhatsAppa.",
           svc: ["Web dizajn", "Rezervacije putem WhatsAppa", "GDPR i kolačići"], alt: "Web stranica studija za kožu Skin Shed by FMZ na računalu i mobitelu" }
       ]

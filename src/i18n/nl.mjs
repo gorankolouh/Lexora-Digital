@@ -95,7 +95,7 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Bureau & media", title: "Production Hub",
           p: "Een gedurfde, donkere website voor een Londens productiebureau: sterke koppen, filmische kleuren en tien diensten gepresenteerd als één team.",
           svc: ["Webdesign", "Art direction", "Responsive bouw"], alt: "Website van bureau Production Hub op desktop en mobiel" },
-        { slug: "skin-shed", img: "skin-shed", cat: "Beauty & huidverzorging", title: "Skin Shed by FMZ",
+        { slug: "skin-shed", img: "skin-shed-v2", cat: "Beauty & huidverzorging", title: "Skin Shed by FMZ",
           p: "Een rustige, elegante onepager voor een particuliere huidkliniek in het Ierse Kildare: behandelingen met prijzen, een kleine shop, pakketten en cadeaubonnen, alles te boeken via WhatsApp.",
           svc: ["Webdesign", "Boeken via WhatsApp", "AVG & cookies"], alt: "Website van huidkliniek Skin Shed by FMZ op desktop en mobiel" }
       ]

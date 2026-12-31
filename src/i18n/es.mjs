@@ -95,7 +95,7 @@ export default {
         { slug: "production-hub", img: "production-hub", cat: "Agencia y medios", title: "Production Hub",
           p: "Una web oscura y con carácter para una agencia de producción de Londres: titulares potentes, color cinematográfico y diez servicios presentados como un solo equipo.",
           svc: ["Diseño web", "Dirección de arte", "Desarrollo adaptable"], alt: "Web de la agencia Production Hub en escritorio y móvil" },
-        { slug: "skin-shed", img: "skin-shed", cat: "Belleza y cuidado de la piel", title: "Skin Shed by FMZ",
+        { slug: "skin-shed", img: "skin-shed-v2", cat: "Belleza y cuidado de la piel", title: "Skin Shed by FMZ",
           p: "Una web de una página, serena y elegante, para una clínica privada de la piel en Kildare, Irlanda: tratamientos con precios, pequeña tienda, paquetes y vales regalo, todo reservable por WhatsApp.",
           svc: ["Diseño web", "Reservas por WhatsApp", "RGPD y cookies"], alt: "Web de la clínica de la piel Skin Shed by FMZ en escritorio y móvil" }
       ]
