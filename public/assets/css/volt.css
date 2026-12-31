@@ -378,3 +378,14 @@ main:not(.x-home) > .x-wire,.x-inner .x-wire{height:clamp(96px,10vw,150px)}
   .ag-demo{gap:14px}.ag-cap{display:block;min-height:5.6em;font-size:16px;line-height:1.4;color:#c9d8b4}.ag-phone{min-height:0;padding:14px}.ag-steps{grid-template-columns:1fr 1fr;gap:8px}.ag-steps button{grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:10px 12px;min-height:56px;height:100%}.ag-steps i{width:30px;height:30px;font-size:16px}.ag-steps b{font-size:16px}.ag-steps small{display:none}
 }
 @media (max-width:620px){.js .ag-demo:is([data-s="3"],[data-s="4"]) .s2,.js .ag-demo[data-s="4"] .s3{display:none}}
+/* small screens: the picture comes first and its buttons below it, where the thumb reaches them. The picture keeps its height, so the buttons never move */
+@media (max-width:960px){.x-scr{order:-1}}
+@media (max-width:900px){
+  .ag-phone{order:-2}.ag-cap{order:-1}
+  .js .ag-demo[data-s] .s2{display:grid;visibility:hidden}.js .ag-demo[data-s] :is(.s3,.s4){display:block;visibility:hidden}.ag-demo :is(.s2,.s3,.s4){animation:none}
+  .js .ag-demo:is([data-s="2"],[data-s="3"],[data-s="4"]) .s2,.js .ag-demo:is([data-s="3"],[data-s="4"]) .s3,.js .ag-demo[data-s="4"] .s4{visibility:visible;animation:ag-in .5s ease-out}
+}
+@media (max-width:620px){
+  .ag-phone > :is(.s2,.s3,.s4){grid-area:3/1;align-self:start}
+  .js .ag-demo:is([data-s="3"],[data-s="4"]) .s2,.js .ag-demo[data-s="4"] .s3{visibility:hidden}
+}
