@@ -182,7 +182,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : canonical ? `<link rel="c
 <script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("lx-intro"))d.classList.add("seen");else sessionStorage.setItem("lx-intro","1");if(sessionStorage.getItem("lx-at")){var l=document.createElement("link");l.rel="expect";l.href="#lx-end";l.blocking="render";document.head.appendChild(l)}}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
 <link rel="stylesheet" href="/assets/css/volt.css?v=${V}">
-${jsonld}
+${body.includes("data-bx") ? `<link rel="stylesheet" href="/assets/css/books.css?v=${V}">\n` : ""}${jsonld}
 </head>
 <body>
 ${header(t, key, altFn)}
@@ -194,7 +194,7 @@ ${formCfg}
 <script src="/assets/js/site.js?v=${V}" defer></script>
 <script src="/assets/js/earth.js?v=${V}" defer></script>
 <script src="/assets/js/volt.js?v=${V}" defer></script>
-</body>
+${body.includes("data-bx") ? `<script src="/assets/js/books.js?v=${V}" defer></script>\n` : ""}</body>
 </html>`;
 }
 
