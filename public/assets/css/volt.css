@@ -338,6 +338,15 @@ main:not(.x-home) > .x-wire,.x-inner .x-wire{height:clamp(96px,10vw,150px)}
 @media (max-width:760px){.ct-book{grid-template-columns:1fr}.ct-cover{width:min(70vw,300px);margin:0 auto}}
 /* Verum Agora */
 .ph{margin:0}.ph img{display:block;width:100%;height:auto;border:1px solid var(--g3);border-radius:26px;box-shadow:0 0 60px -18px rgba(183,255,0,.4)}.ph figcaption{margin-top:14px;text-align:center;color:var(--text-2);font-size:15px}
+/* Verum Agora: the app icon as it looks on a phone, and buttons built around it */
+.ag-ic{display:block;flex:none;width:52px;height:52px;border-radius:27%;box-shadow:0 0 0 1px rgba(198,244,50,.28)}
+.ag-app{display:flex;align-items:center;gap:22px;margin-bottom:26px}.ag-app .big{width:132px;height:132px;box-shadow:0 0 0 1px rgba(198,244,50,.45),0 0 60px -8px rgba(183,255,0,.5)}
+.ag-app b{display:block;font:300 clamp(26px,2.6vw,36px)/1.1 var(--f-display);letter-spacing:-.035em}.ag-app span{display:block;margin-top:8px;font-size:16px;color:var(--text-2)}
+.ag-btn{display:inline-flex;align-items:center;gap:14px;min-height:72px;padding:9px 26px 9px 10px;border-radius:21px;border:1px solid var(--g5,#6fae00);background:#0a0b0a;color:var(--text);text-decoration:none;text-align:left;transition:box-shadow .25s,border-color .25s,transform .25s}
+.ag-btn small{display:block;font-size:14px;line-height:1.2;color:var(--text-2)}.ag-btn b{display:block;margin-top:3px;font:500 19px/1.15 var(--f-body);letter-spacing:-.01em}
+.ag-btn.on{background:#c6f432;border-color:#c6f432;color:#0a0b0a}.ag-btn.on small{color:#26330a}
+.ag-btn:hover{border-color:#c6f432;box-shadow:0 0 34px -6px rgba(198,244,50,.65)}.ag-btn:active{transform:scale(.98)}.ag-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:620px){.ag-app{gap:18px;margin-bottom:22px}.ag-app .big{width:112px;height:112px}.ag-btn{width:100%}}
 .ag-hero{display:grid;justify-content:center}.ag-hero .ph{width:min(300px,64vw)}.ag-hero figcaption{display:none}
 .ag-look{display:grid;grid-template-columns:repeat(3,minmax(0,280px));justify-content:center;gap:clamp(18px,4vw,60px)}
 .ag-demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,440px);gap:clamp(24px,5vw,80px);align-items:center}

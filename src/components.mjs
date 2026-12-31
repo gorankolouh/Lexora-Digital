@@ -11,17 +11,17 @@ export const btn = (href, label, primary = false) =>
 /* Inner-page hero: micro-label, headline, lead, actions; optional aside (e.g. a form or facts). */
 export const art = (name, cls = "", eager = false) => `<figure class="art ${cls}" aria-hidden="true"><img src="/assets/img/art/${name}-900.webp" srcset="/assets/img/art/${name}-900.webp 900w, /assets/img/art/${name}-1536.webp 1536w" sizes="(max-width:960px) 100vw, 55vw" width="1536" height="1024" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`;
 
-export function pageHero({ label, h1, lead, glyph, actions = [], aside = "", crumbs = [], id = "page-h", extra = "", scene = "", current = true }) {
+export function pageHero({ label, h1, lead, glyph, actions = [], aside = "", badge = "", crumbs = [], id = "page-h", extra = "", scene = "", current = true }) {
   if (scene) aside = scene;
   return `<section class="phero${aside ? " has-aside" : ""}${scene ? " has-scene" : ""}" aria-labelledby="${id}">
   <div class="phero-bg" aria-hidden="true">${traces(h1, scene || aside ? 7 : 12)}</div>
   <div class="wrap phero-in">
     <div class="phero-main">
       ${crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([h, l]) => h ? `<li><a href="${h}">${esc(l)}</a></li>` : `<li aria-current="page">${esc(l)}</li>`).join("")}</ol></nav>` : ""}
-      <div class="phero-label">${glyph ? `<span class="glyph" aria-hidden="true">${esc(glyph)}</span>` : ""}${ml(label)}</div>
+      ${badge || `<div class="phero-label">${glyph ? `<span class="glyph" aria-hidden="true">${esc(glyph)}</span>` : ""}${ml(label)}</div>`}
       <h1 class="ptitle rise d2" id="${id}">${fmt(h1)}</h1>
       ${lead ? `<p class="lead rise d3">${fmt(lead)}</p>` : ""}
-      ${actions.length ? `<div class="hero-cta rise d4">${actions.map((a) => btn(a.href, a.label, a.primary)).join("")}</div>` : ""}
+      ${actions.length ? `<div class="hero-cta rise d4">${actions.map((a) => (a.html || btn(a.href, a.label, a.primary))).join("")}</div>` : ""}
       ${extra}
     </div>
     ${aside ? `<div class="phero-aside rise d4">${aside}</div>` : ""}
@@ -62,7 +62,7 @@ export function band({ label, h2, lead, actions = [], id = "band-h" }) {
     ${label ? `<p class="ml reveal">${esc(label)}</p>` : ""}
     <h2 class="reveal" id="${id}">${fmt(h2)}</h2>
     ${lead ? `<p class="lead reveal">${fmt(lead)}</p>` : ""}
-    <div class="hero-cta reveal">${actions.map((a) => btn(a.href, a.label, a.primary)).join("")}</div>
+    <div class="hero-cta reveal">${actions.map((a) => (a.html || btn(a.href, a.label, a.primary))).join("")}</div>
   </div>
   <div class="band-earth">${globeCanvas({ lazy: true, quiet: true })}</div>
 </section>`;
