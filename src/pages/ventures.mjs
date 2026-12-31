@@ -56,6 +56,9 @@ const QR = `<svg viewBox="-2 -2 29 29" role="img" aria-label="QR: verumagora.eu"
 // Verum Agora's own app icon and the buttons made from it
 const AG_ICON = (size, cls = "") => `<img class="ag-ic${cls}" src="/assets/img/agora/icon.webp" width="${size}" height="${size}" alt="" decoding="async">`;
 const appBtn = (href, label, primary = false) => `<a class="ag-btn${primary ? " on" : ""}" href="${href}">${AG_ICON(52)}<span><small>Verum Agora</small><b>${esc(label)}</b></span></a>`;
+// Header film: starts silent (browsers block sound that starts by itself), the button plays it from the beginning with sound. Script: site.js
+const agFilm = ([on, off, pause, play, alt]) => `<div class="ag-film" data-film><video muted playsinline autoplay preload="auto" width="1280" height="720" poster="/assets/img/agora/film.webp" aria-label="${esc(alt)}"><source src="/assets/video/verum-agora.mp4" type="video/mp4"></video>
+    <div class="ag-ctl"><button type="button" data-snd data-on="${esc(on)}" data-off="${esc(off)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="m16 9.500 5 5m0-5-5 5"/></svg><span>${esc(on)}</span></button><button type="button" data-pp data-pause="${esc(pause)}" data-play="${esc(play)}" aria-label="${esc(pause)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ps" d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div></div>`;
 export function agora(t) {
   const p = AG[t.lang], d = p.demo, ap = p.app;
   const shot = (n, alt, cls = "") => `<figure class="ph${cls}"><img src="/assets/img/agora/${n}.webp" width="500" height="960" alt="Verum Agora: ${esc(alt)}" loading="lazy" decoding="async"><figcaption>${esc(alt)}</figcaption></figure>`;
@@ -68,7 +71,7 @@ export function agora(t) {
         <div class="ag-sig rd s4"><b>${esc(d.red)}</b><p>${esc(d.fix)}</p></div></div></div>`;
   const keys = ["android", "ios", "pc"];
   return [
-    pageHero({ label: p.label, badge: `<div class="ag-app rise d1">${AG_ICON(132, " big")}<div><b>Verum Agora</b><span>${esc(p.label)}</span></div></div>`, h1: p.h1, lead: p.lead, crumbs: [[path(t, "home"), t.ui.home], [null, "Verum Agora"]], aside: `<div class="ag-hero">${shot("start", p.look[2][0], " solo")}</div>`,
+    pageHero({ label: p.label, badge: `<div class="ag-app rise d1">${AG_ICON(132, " big")}<div><b>Verum Agora</b><span>${esc(p.label)}</span></div></div>`, h1: p.h1, lead: p.lead, crumbs: [[path(t, "home"), t.ui.home], [null, "Verum Agora"]], film: agFilm(p.film),
       actions: [{ html: appBtn(`${AGORA_URL}/signup`, p.join, true) }, { html: appBtn("#app", p.get) }] }),
     `<section class="section rule" aria-labelledby="ag-h"><div class="wrap">${head({ label: p.how[0], h2: p.how[1], lead: p.how[2], id: "ag-h" })}${demo}</div></section>`,
     `<section class="section trust ag-get" id="app" aria-labelledby="ag-a"><div class="wrap">${head({ label: ap[0], h2: ap[1], lead: ap[2], id: "ag-a" })}

@@ -11,9 +11,10 @@ export const btn = (href, label, primary = false) =>
 /* Inner-page hero: micro-label, headline, lead, actions; optional aside (e.g. a form or facts). */
 export const art = (name, cls = "", eager = false) => `<figure class="art ${cls}" aria-hidden="true"><img src="/assets/img/art/${name}-900.webp" srcset="/assets/img/art/${name}-900.webp 900w, /assets/img/art/${name}-1536.webp 1536w" sizes="(max-width:960px) 100vw, 55vw" width="1536" height="1024" alt="" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`;
 
-export function pageHero({ label, h1, lead, glyph, actions = [], aside = "", badge = "", crumbs = [], id = "page-h", extra = "", scene = "", current = true }) {
+export function pageHero({ label, h1, lead, glyph, actions = [], aside = "", badge = "", film = "", crumbs = [], id = "page-h", extra = "", scene = "", current = true }) {
   if (scene) aside = scene;
-  return `<section class="phero${aside ? " has-aside" : ""}${scene ? " has-scene" : ""}" aria-labelledby="${id}">
+  return `<section class="phero${aside ? " has-aside" : ""}${scene ? " has-scene" : ""}${film ? " has-film" : ""}" aria-labelledby="${id}">
+  ${film}
   <div class="phero-bg" aria-hidden="true">${traces(h1, scene || aside ? 7 : 12)}</div>
   <div class="wrap phero-in">
     <div class="phero-main">

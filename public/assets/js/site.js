@@ -218,6 +218,22 @@
     var want = params.get("country"); if (want && cts.some(function (b) { return b.getAttribute("data-c") === want; })) { pick(want); csel.value = want; subject(); } else place();
   }
 
+  // Verum Agora: header film. Silent and repeating; with sound it plays once from the beginning, then goes on silently.
+  var film = document.querySelector("[data-film]");
+  if (film) {
+    var fv = film.querySelector("video"), snd = film.querySelector("[data-snd]"), pp = film.querySelector("[data-pp]"), held = false, fseen = true, wait;
+    fv.muted = true;
+    var fplay = function () { var q = fv.play(); if (q) q.catch(function () { state(); }); };
+    var state = function () { var s = !fv.muted; film.classList.toggle("snd", s); snd.querySelector("span").textContent = snd.getAttribute(s ? "data-off" : "data-on"); film.classList.toggle("off", held); pp.setAttribute("aria-label", pp.getAttribute(held ? "data-play" : "data-pause")); };
+    var again = function () { clearTimeout(wait); film.classList.remove("cut"); fv.currentTime = 0; if (!held && fseen) fplay(); };
+    if (RM) { held = true; fv.removeAttribute("autoplay"); fv.pause(); }
+    snd.addEventListener("click", function () { fv.muted = !fv.muted; if (!fv.muted) { held = false; again(); } state(); });
+    pp.addEventListener("click", function () { held = !held; if (held) { clearTimeout(wait); film.classList.remove("cut"); fv.pause(); } else if (fv.ended) again(); else fplay(); state(); });
+    fv.addEventListener("ended", function () { fv.muted = true; state(); wait = setTimeout(function () { film.classList.add("cut"); wait = setTimeout(again, 520); }, 1800); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { fseen = e[0].isIntersecting; if (!fseen) fv.pause(); else if (!held && !fv.ended) fplay(); else if (!held) again(); }).observe(film);
+    state();
+  }
+
   // Verum Agora: the example of a false claim, step by step, and the install steps per device
   var demo = document.querySelector("[data-demo]");
   if (demo) {
