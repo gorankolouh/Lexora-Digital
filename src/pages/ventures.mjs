@@ -2,16 +2,19 @@
 import { path, esc, fmt } from "../lib.mjs";
 import { BOOKS, bookUrl, AGORA_URL } from "../config.mjs";
 import { pageHero, head, features, steps, band, disclaimer, form, btn } from "../components.mjs";
+import { planCard } from "./packages.mjs";
 import AG from "../i18n/agora.mjs";
 import TEXT, { COUNTRIES } from "../i18n/countries.mjs";
 
 const plan = (p) => `<section class="section rule" aria-labelledby="v1"><div class="wrap">${head({ label: p.f[0], h2: p.f[1], lead: p.f[2], id: "v1" })}${features(p.f[3].map(([a, b], i) => ({ g: String(i + 1).padStart(2, "0"), t: a, p: b })), 3)}</div></section>`;
 const way = (p) => `<section class="section trust" aria-labelledby="v2"><div class="wrap">${head({ label: p.s[0], h2: p.s[1], id: "v2" })}${steps(p.s[2])}${disclaimer(p.note)}</div></section>`;
+// Rent or buy: also shown on the packages page
+export const appPrices = (t, cls = "") => { const g = t.pages.apps.price; return `<section class="section pk ${cls}" id="apps" aria-labelledby="pk-apps"><div class="wrap">${head({ label: g.label, h2: g.h2, lead: g.lead, id: "pk-apps" })}<div class="plans n2">${g.plans.map((x) => planCard(t, x)).join("")}</div>${disclaimer(t.pages.packages.vat)}</div></section>`; };
 const hero = (t, p, actions) => pageHero({ label: t.ui.prep, glyph: p.nav[2], h1: p.h1, lead: p.lead, crumbs: [[path(t, "home"), t.ui.home], [null, p.nav[0]]], actions });
 
 export const venture = (key) => (t) => {
   const p = t.pages[key], href = path(t, "contact") + (p.opt ? `?service=${key}` : "");
-  return [hero(t, p, [{ href, label: p.cta, primary: true }]), plan(p), way(p), band({ h2: p.b[0], lead: p.b[1], actions: [{ href, label: p.cta, primary: true }] })].join("\n");
+  return [hero(t, p, [{ href, label: p.cta, primary: true }]), plan(p), p.price ? appPrices(t) : "", way(p), band({ h2: p.b[0], lead: p.b[1], actions: [{ href, label: p.cta, primary: true }] })].join("\n");
 };
 
 /* numbers in the notation of the page language: 12.5% → 12,5 % */
