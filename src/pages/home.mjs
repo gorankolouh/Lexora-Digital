@@ -11,6 +11,10 @@ const headline = (t) => { const [a, b] = t.home.hero.h1, m = b.match(/^(.*?)\*(.
 // attribute-safe JSON
 const data = (o) => esc(JSON.stringify(o)).replace(/'/g, "&#39;");
 
+// After a tap on a language line the page opens with these lines at the same height of the screen. It runs before the first paint
+// (layout.mjs holds the paint until #lx-end) and corrects itself while fonts load, until the visitor scrolls.
+const keepPlace = `<script>(function(){try{var at=JSON.parse(sessionStorage.getItem("lx-at"));sessionStorage.removeItem("lx-at");if(!at||at.l!==document.documentElement.lang||Date.now()-at.t>15000)return;var e=document.querySelector(".x-tongues"),off=false,stop=function(){off=true},pin=function(){if(!off)scrollBy({top:e.getBoundingClientRect().top-at.y,behavior:"instant"})};window.LX_AT=1;history.scrollRestoration="manual";["touchstart","wheel","keydown","pointerdown"].forEach(function(n){addEventListener(n,stop,{passive:true,once:true})});pin();document.fonts.ready.then(pin);addEventListener("load",function(){pin();setTimeout(function(){pin();stop();history.scrollRestoration="auto"},300)})}catch(x){}})()</script><i id="lx-end" hidden></i>`;
+
 export default function home(t) {
   const h = t.home, v = VOLT[t.lang], H = headline(t);
   const best = Object.fromEntries(Object.entries(VOLT).map(([c, d]) => [c, d.best]));
@@ -129,5 +133,5 @@ export default function home(t) {
   <div class="final-globe">${globeCanvas({ lazy: true, quiet: true })}</div>
 </section>`;
 
-  return `<div class="x-home">${[hero, `<svg class="x-wire x-lang" data-b="0.115" aria-hidden="true"></svg>`, power, wire(0.12, 0.84), work, wire(0.84, 0.3), checkBand, process, about, journal, wire(0.3, 0.5), final].join("\n")}</div>`;
+  return `<div class="x-home">${[hero, `<svg class="x-wire x-lang" data-b="0.115" aria-hidden="true"></svg>`, power, wire(0.12, 0.84), work, wire(0.84, 0.3), checkBand, process, about, journal, wire(0.3, 0.5), final].join("\n")}</div>${keepPlace}`;
 }

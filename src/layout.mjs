@@ -179,7 +179,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : canonical ? `<link rel="c
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/sora-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("lx-intro"))d.classList.add("seen");else sessionStorage.setItem("lx-intro","1")}catch(e){}})(document.documentElement)</script>
+<script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("lx-intro"))d.classList.add("seen");else sessionStorage.setItem("lx-intro","1");if(sessionStorage.getItem("lx-at")){var l=document.createElement("link");l.rel="expect";l.href="#lx-end";l.blocking="render";document.head.appendChild(l)}}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=${V}">
 <link rel="stylesheet" href="/assets/css/volt.css?v=${V}">
 ${jsonld}

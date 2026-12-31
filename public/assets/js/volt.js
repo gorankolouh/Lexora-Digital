@@ -302,12 +302,15 @@
     b.addEventListener("click", function (e) {
       var go = $('.gsw a[lang="' + b.lang + '"]'); if (!go || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault(); e.stopPropagation(); if (leaving || i === own) return;
+      // remember where the lines are on the screen at the moment the page changes
+      go.addEventListener("click", function () { try { sessionStorage.setItem("lx-at", JSON.stringify({ l: b.lang, y: b.parentNode.getBoundingClientRect().top, t: Date.now() })); } catch (x) {} });
       leaving = true; mark(i); go.click();
     });
   });
   addEventListener("pageshow", function (e) { if (e.persisted && h1.isConnected) { leaving = false; mark(own); } });
   layLang(); if ("ResizeObserver" in window) new ResizeObserver(layLang).observe(home); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layLang);
-  if ("IntersectionObserver" in window) { var li = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { li.disconnect(); if (!live) feedFrom(own); } }, { threshold: 0.35 }); li.observe(lw); } else feedFrom(own);
+  if (window.LX_AT) { live = current(own); live.show(1, 0); arrive(); }
+  else if ("IntersectionObserver" in window) { var li = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { li.disconnect(); if (!live) feedFrom(own); } }, { threshold: 0.35 }); li.observe(lw); } else feedFrom(own);
   if (!calm) var storm = setInterval(function () { if (!h1.isConnected) return clearInterval(storm); if (!document.hidden && !leaving && seen(h1)) zap(); }, 4600);
 
   /* ---- four switches ---- */
