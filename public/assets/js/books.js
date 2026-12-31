@@ -3,10 +3,14 @@
 const box=document.querySelector('[data-bx]');if(!box)return;
 const $=i=>document.getElementById('bx-'+i),{books:B,ui}=JSON.parse($('data').textContent);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,big=$('big'),N=B.length;let cur=0,show=!calm,last=Date.now(),busy=0;
-// the covers load one after the other once the page is ready, the first one at once
-B.forEach(b=>{b.im=new Image();b.src=`/assets/img/books/${b.img}-1200.webp`});B[0].im.src=B[0].src;
-const more=()=>{const b=B.find(x=>!x.im.src);if(b){b.im.onload=b.im.onerror=more;b.im.src=b.src}};if(document.readyState==='complete')more();else addEventListener('load',more);
-function fill(){const b=B[cur];big.style.setProperty('--r',b.r);const im=big.querySelector('img');im.src=b.src;im.alt=b.t;big.querySelector('b').textContent=b.t;
+// Covers: b.px is set only when a picture has arrived completely and is decoded; until then a book is never shown in 3D.
+// Order: first book, then a small version of every cover, then the sharp versions.
+B.forEach(b=>{b.src=`/assets/img/books/${b.img}-1200.webp`;b.small=`/assets/img/books/${b.img}-600.webp`});
+const got={};
+function load(b,url){return got[url]||(got[url]=new Promise((ok,no)=>{const im=new Image();im.onload=()=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(!b.px||im.naturalWidth>b.px.naturalWidth)b.px=im;ok()});im.onerror=()=>{delete got[url];no()};im.src=url}))}
+async function all(){for(const k of ['small','src'])for(const b of B)try{await load(b,b[k])}catch(e){}}
+load(B[0],B[0].small).catch(()=>{});if(document.readyState==='complete')all();else addEventListener('load',all);
+function fill(){const b=B[cur];big.style.setProperty('--r',b.r);const im=big.querySelector('img');im.src=b.px?b.px.src:b.small;im.alt=b.t;big.querySelector('b').textContent=b.t;
  $('title').textContent=b.t;$('title').lang=b.l;$('meta').textContent=b.m;$('desc').innerHTML=(b.b?`<b>${b.b}</b> `:'')+b.d;$('buy').href=b.u;$('count').textContent=cur+1+' / '+N}
 const words=()=>['title','meta','desc'].forEach((x,i)=>{const e=$(x);e.classList.remove('say');void e.offsetWidth;e.style.animationDelay=i*70+'ms';e.classList.add('say')});
 // Each book is a solid 3D object (WebGL). It is presented for about 9 seconds: cover, spine, cover, page edges, cover.
@@ -44,8 +48,8 @@ function setup(){const p=gl.createProgram();for(const [y,x] of [[gl.VERTEX_SHADE
  G={u,an:gl.getExtension('EXT_texture_filter_anisotropic')}}
 function tex(c){const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);if(G.an)gl.texParameterf(gl.TEXTURE_2D,G.an.TEXTURE_MAX_ANISOTROPY_EXT,8);return x}
 // cover and spine of a book as textures, made once
-function skin(b){if(b.tx||!b.im.naturalWidth)return b.tx;const c=document.createElement('canvas');c.width=760;c.height=Math.round(760*b.r);c.getContext('2d').drawImage(b.im,0,0,c.width,c.height);
- const z=document.createElement('canvas');z.width=128;z.height=Math.round(984*b.r);const q=z.getContext('2d'),l=q.createLinearGradient(0,0,128,0);l.addColorStop(0,'#0a1503');l.addColorStop(.55,'#1c3008');l.addColorStop(1,'#0d1804');q.fillStyle=l;q.fillRect(0,0,128,z.height);
+function skin(b){if(!b.px||(b.tx&&(b.from===b.px||busy)))return b.tx;const c=document.createElement('canvas');c.width=760;c.height=Math.round(760*b.r);c.getContext('2d',{willReadFrequently:true}).drawImage(b.px,0,0,c.width,c.height);b.from=b.px;if(b.tx){gl.deleteTexture(b.tx[0]);b.tx[0]=tex(c);return b.tx}
+ const z=document.createElement('canvas');z.width=128;z.height=Math.round(984*b.r);const q=z.getContext('2d',{willReadFrequently:true}),l=q.createLinearGradient(0,0,128,0);l.addColorStop(0,'#0a1503');l.addColorStop(.55,'#1c3008');l.addColorStop(1,'#0d1804');q.fillStyle=l;q.fillRect(0,0,128,z.height);
  q.fillStyle='#b7ff00';q.fillRect(0,34,128,5);q.fillRect(0,z.height-39,128,5);q.translate(64,z.height/2);q.rotate(Math.PI/2);q.textAlign='center';q.textBaseline='middle';let f=66;do q.font='500 '+f+'px Sora,sans-serif';while(q.measureText(b.t).width>z.height*.84&&--f>20);q.fillText(b.t,0,4);
  return b.tx=[tex(c),tex(z)]}
 // angle of the book over its 9 seconds: [time 0..1, angle]; positive shows the spine, negative the page edges
@@ -65,9 +69,13 @@ function draw(n){const st=$('stage'),W=st.clientWidth+40,H=st.clientHeight*1.12,
  else one(B[cur],pose(ms),0,0,1);
  return true}
 function loop(n){if(!G)return;requestAnimationFrame(loop);if(document.hidden||$('dlg').open||$('stage').getBoundingClientRect().bottom<0)return;if(draw(n))$('stage').parentNode.classList.add('gl')}
-if(gl){try{setup();document.fonts.load('500 40px Sora').finally(()=>{requestAnimationFrame(loop);const up=setInterval(()=>{const b=B.find(x=>!x.tx&&x.im.naturalWidth);if(!G||B.every(x=>x.tx))clearInterval(up);else if(b&&!busy)skin(b)},250)});cv.addEventListener('webglcontextlost',()=>{G=null;busy=0;fill();$('stage').parentNode.classList.remove('gl');cv.hidden=true})}catch(e){console.error(e);G=null}}
-function to(i,d=1){if(busy)return;const x=(i+N)%N;last=Date.now();if(!G||!skin(B[x])){cur=x;return fill()}
- const n=performance.now();old=cur;oldA=pose(Math.max(0,n-born));cur=x;dir=d;born=n;said=0;busy=1}
+if(gl){try{setup();document.fonts.load('500 40px Sora').finally(()=>{requestAnimationFrame(loop);setInterval(()=>{if(G&&!busy){const b=B.find(x=>x.px&&x.from!==x.px);if(b)skin(b)}},250)});cv.addEventListener('webglcontextlost',()=>{G=null;busy=0;fill();$('stage').parentNode.classList.remove('gl');cv.hidden=true})}catch(e){console.error(e);G=null}}
+let want=-1;
+function to(i,d=1){if(busy)return;const x=(i+N)%N,b=B[x];last=Date.now();
+ if(!G){cur=x;return fill()}
+ if(!skin(b)){want=x;load(b,b.small).then(()=>{if(want===x)to(x,d)},()=>{});return} // the cover is still on its way: change as soon as it is complete
+ want=-1;const n=performance.now();if(!skin(B[cur])){cur=x;born=n;fill();return words()}
+ old=cur;oldA=pose(Math.max(0,n-born));cur=x;dir=d;born=n;said=0;busy=1}
 const hold=v=>{show=v;$('hold').textContent=v?'❚❚':'▶';$('hold').setAttribute('aria-label',v?ui.stop:ui.start)};
 setInterval(()=>{if(show&&!document.hidden&&!$('dlg').open&&Date.now()-last>SHOW-CHANGE+100&&$('stage').getBoundingClientRect().bottom>0)to(cur+1)},300);
 $('prev').onclick=()=>{hold(false);to(cur-1,-1)};$('next').onclick=()=>{hold(false);to(cur+1)};$('hold').onclick=()=>hold(!show);

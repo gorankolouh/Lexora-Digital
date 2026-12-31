@@ -50,3 +50,5 @@
 .bx-dlg .df{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px;padding:12px 20px 16px}.bx-dlg .df .bx-b{flex:1 1 100%;max-width:440px;order:9}.bx-dlg .df span{min-width:6.5em;text-align:center}.bx-dlg .df button{min-width:52px;min-height:50px;border:1px solid #5f9708;background:#0a1303;color:var(--lime);font-size:20px}.bx-dlg .df button:disabled{opacity:.3}
 @media (prefers-reduced-motion:reduce){.bx *,.bx-dlg *,.bx-cv img{animation:none!important;transition:none!important}}
 .bx-dlg .pg h4{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:0}.bx-dlg .pg .o li::before{content:"•"}
+/* while the first cover is on its way the book is dark, never see-through */
+.bx-stage .bk3 .f{background:#070c03}
